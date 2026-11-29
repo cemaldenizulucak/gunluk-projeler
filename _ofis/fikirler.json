@@ -16,7 +16,7 @@
    "kategori": "finans",
    "ozet": "Coin ve adet gir, canlı fiyatla toplam değer, kâr/zarar ve pasta grafiği.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, TanStack Query, Recharts, Zustand, CoinGecko API",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "react"
   },
   {

@@ -12,5 +12,19 @@
   "durum": "yayinda",
   "ozet_en": "Drag-and-drop task board in React + TypeScript with keyboard support, filters, undo, dark mode and JSON import/export.",
   "yigin": "react"
+ },
+ {
+  "tarih": "2026-11-29",
+  "id": "kripto-portfoy",
+  "ad": "Crypto Portfolio Tracker",
+  "kategori": "finans",
+  "ozet": "Canlı fiyatlı kripto portföy takipçisi (React + TypeScript): toplam değer, kâr/zarar, 24 saat değişimi, dağılım pastası, 7 günlük değer grafiği, 4 para birimi, JSON içe/dışa aktarma.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand, Recharts, CoinGecko API, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/kripto-portfoy",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/kripto-portfoy/",
+  "test": "41/41 geçti",
+  "durum": "yayinda",
+  "ozet_en": "Crypto portfolio tracker in React + TypeScript with live CoinGecko prices, profit/loss, 24h change, allocation donut, 7-day value chart and 4 currencies.",
+  "yigin": "react"
  }
 ]
