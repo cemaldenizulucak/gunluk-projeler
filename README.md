@@ -1,19 +1,46 @@
 # Daily Projects
 
-One small but complete web app, built and shipped every day. Each project is a standalone, dependency-free static site with unit tests and a live demo on GitHub Pages.
+[![Build, test & deploy](https://github.com/cemaldenizulucak/gunluk-projeler/actions/workflows/deploy.yml/badge.svg)](https://github.com/cemaldenizulucak/gunluk-projeler/actions/workflows/deploy.yml)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Angular](https://img.shields.io/badge/Angular-signals-DD0031?logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white)
+
+One small but complete web app, built and shipped every day with the stacks companies hire for: **React + TypeScript** and **Angular**. Every project has tests, a CI pipeline and a live demo on GitHub Pages.
 
 **Gallery:** https://cemaldenizulucak.github.io/gunluk-projeler/
 
 | Date | Project | What it does | Tech | Live demo | Code |
 |---|---|---|---|---|---|
-| 2026-11-29 | **Kanban Board** | Drag-and-drop task board with keyboard support, filters, undo, dark mode and JSON import/export | HTML, CSS, Vanilla JS (ES modules), node --test | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/kanban-pano/) | [kanban-pano](kanban-pano/) |
+| 2026-11-29 | **Kanban Board** | Drag-and-drop task board with keyboard support, filters, undo, dark mode and JSON import/export | React 19, TypeScript, Vite, Tailwind CSS, dnd-kit, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/kanban-pano/) | [kanban-pano](kanban-pano/) |
+
+## Stacks
+| | React projects | Angular projects |
+|---|---|---|
+| Language | TypeScript (strict) | TypeScript (strict) |
+| Framework | React 19, hooks | Angular (standalone components, signals, new control flow) |
+| Build | Vite | Angular CLI (esbuild) |
+| Styling | Tailwind CSS | Tailwind CSS |
+| State / data | useReducer, Zustand, TanStack Query | signals, RxJS, HttpClient |
+| Tests | Vitest + React Testing Library | Vitest (Angular unit-test builder) |
 
 ## How each project is made
-1. Pick an idea from the backlog (`_ofis/fikirler.json`), never repeating a category two days in a row.
-2. Define a small MVP that still feels like a real product: persistence or live data, empty/error states, mobile layout, keyboard access.
-3. Build it with plain HTML, CSS and modern JavaScript: no build step, no backend.
-4. Test the logic with Node's built-in test runner and check the UI in a headless browser. No green tests, no release.
+1. Pick an idea from the backlog (`_ofis/fikirler.json`); each idea says whether it is a React or an Angular project. Never the same category two days in a row.
+2. Define a small MVP that still feels like a real product: persistence or live data, loading/empty/error states, mobile layout, keyboard access.
+3. Build it as a typed, component-based single-page app. No backend; only free, key-less public APIs.
+4. Test the logic and the main user flows. No green tests, no release.
 5. Document it: every project has its own README with features, architecture notes and a screenshot.
+6. Ship it: GitHub Actions runs `scripts/build-site.sh` (install, test, build every project) and deploys the result to GitHub Pages.
+
+## Run a project locally
+```bash
+cd <project>
+npm install
+npm run dev      # React (Vite)   ·   npm start for Angular
+npm test
+```
 
 ---
 Built by Cemal Deniz Ulucak with the help of Claude (AI pair programming).

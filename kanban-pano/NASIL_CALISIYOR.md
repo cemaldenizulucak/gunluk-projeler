@@ -1,25 +1,29 @@
 # Kanban Board · Nasıl çalışıyor? (mülakat notu)
 
+**Sürüm 2: React 19 + TypeScript + Vite + Tailwind CSS.** (İlk sürüm sade JavaScript'ti; iş ilanlarında aranan yığına taşındı.)
+
 ## Ne yapar?
-Trello benzeri bir görev panosu: "To Do / In Progress / Done" sütunları arasında kartları sürükleyip bırakırsın. Kartın önceliği, etiketi, son tarihi olur. Her şey tarayıcıda kalır (localStorage), sunucu yok.
+Trello benzeri bir görev panosu: "To Do / In Progress / Done" sütunları arasında kartları sürükleyip bırakırsın (fare ve dokunmatik), ya da klavyeyle taşırsın. Kartın önceliği, etiketi, son tarihi olur. Her şey tarayıcıda kalır (localStorage), sunucu yok.
 
 ## Dosyalar
 | Dosya | Ne işe yarar |
 |---|---|
-| `index.html` | Sayfa iskeleti: üst bar, filtreler, kart düzenleme penceresi (`<dialog>`) |
-| `src/board.js` | Asıl mantık: kart ekle, taşı, sil, filtrele, dosya doğrula. Ekrana hiç dokunmaz. |
-| `src/app.js` | Ekran: çizim, sürükle bırak, klavye, kaydetme, tema |
-| `src/styles.css` | Tasarım, koyu tema, mobil uyum |
-| `tests/board.test.js` | 13 test, `npm test` ile çalışır |
+| `src/lib/board.ts` | Asıl mantık, tipli: kart ekle, taşı, sil, filtrele, dosya doğrula. React'ten bağımsız. |
+| `src/hooks/useBoard.ts` | Uygulama durumu: `useReducer` + geri al yığını + localStorage'a kayıt |
+| `src/hooks/useTheme.ts`, `useToast.ts` | Koyu tema ve alttaki bildirim |
+| `src/components/*` | Sütun, kart, kart düzenleme penceresi, filtre çubuğu, bildirim |
+| `src/App.tsx` | Parçaları birleştirir: sürükle bırak olayları, klavye kısayolları |
+| `src/lib/board.test.ts`, `src/App.test.tsx` | 23 test (Vitest + React Testing Library) |
+| `vite.config.ts` | Derleme ayarı; `base` GitHub Pages alt klasörü için |
 
-## Öne çıkan 3 teknik karar
-1. **Mantık ile ekran ayrı.** `board.js` saf fonksiyonlardan oluşuyor: tahtayı alır, *yeni* bir tahta döndürür, eskisini değiştirmez (immutability). Bu sayede tarayıcı açmadan test edilebiliyor ve "geri al" özelliği bedavaya geliyor: eski hâli bir listede tutmak yetiyor.
-2. **Dışarıdan gelen veriye güvenme.** İçe aktarılan JSON ya da bozulmuş localStorage uygulamayı çökertmesin diye `parseBoard` her şeyi kontrol ediyor; bozuk kartı atıyor, sahipsiz kartı ilk sütuna koyuyor. Kullanıcı yazıları ekrana basılmadan önce HTML kaçışından geçiyor (XSS önlemi).
-3. **Erişilebilirlik.** Fare kullanamayan biri de kartları ok tuşlarıyla taşıyabiliyor; kartlar `tabindex` ile odaklanabiliyor, `aria-label` var.
+## Öne çıkan teknik kararlar
+1. **Mantık ile arayüz ayrı.** `board.ts` saf fonksiyonlar: tahtayı alır, *yeni* tahta döndürür (immutability). React olmadan test edilir, "geri al" bedavaya gelir: eski tahtaları bir listede tutmak yetiyor. Yarın Angular'a geçsem bu dosya aynen kalır.
+2. **TypeScript strict.** `Card`, `Board`, `Priority` tipleri sayesinde yanlış öncelik ya da eksik alan derlemede yakalanıyor. `noUncheckedIndexedAccess` açık: `cards[id]` "belki yok" sayılıyor, bu yüzden çökme yok.
+3. **Sürükle bırak dnd-kit ile.** HTML5 Drag and Drop API dokunmatik ekranda çalışmıyor; dnd-kit fare ve dokunmatiği aynı şekilde yönetiyor. Başka sütuna geçiş sürüklerken (`onDragOver`), sıralama bırakınca (`onDragEnd`) uygulanıyor. Filtre açıkken bırakılan yer tam listeye göre hesaplanıyor, gizli kartların sırası bozulmuyor.
+4. **Dışarıdan gelen veriye güvenme.** İçe aktarılan JSON ya da bozulmuş localStorage `parseBoard`'dan geçer; bozuk kart atılır, sahipsiz kart ilk sütuna konur.
 
-## Sorarlarsa
-- **"Neden React kullanmadın?"** → Küçük bir uygulama için derleme adımı ve bağımlılık gerekmiyordu; state yönetimini kendim yazdım: tek state, her değişiklikte `commit()` → kaydet → yeniden çiz. Bu, React'teki "state değişince arayüzü yeniden üret" fikrinin aynısı.
-- **"Filtre açıkken sürükleyince sıra bozulmuyor mu?"** → Bırakma yerini görünen kartlara göre bulup, gerçek sütundaki karşılığına çeviriyorum; gizli kartların sırası korunuyor.
-- **"Nasıl test ettin?"** → Node'un kendi test aracıyla 13 birim testi: taşıma, sınırlar, filtre, bozuk dosya onarımı. Arayüzü de headless Chrome'da açıp kontrol ettim.
-
-> Not: Bu proje Claude ile birlikte geliştirildi (README'de de yazıyor). Mülakatta "AI ile eşli programlama yaptım, kodu okuyup anlayarak yönettim" demek dürüst ve artı bir cümle.
+## Mülakatta sorabilecekleri
+- **"Neden Redux değil de useReducer?"** Tek ekranlık bir uygulama; durum tek yerde ve küçük. `useReducer` Redux'la aynı fikir (saf reducer, action), ek kütüphane yok. Büyürse Zustand ya da Redux Toolkit'e geçişi kolay.
+- **"Neyi test ettin?"** İki katman: mantık fonksiyonları (taşıma, filtreleme, bozuk veri onarma) birim testi; arayüz akışları (kart ekleme, boş başlık hatası, klavyeyle taşıma, silip geri alma, arama) React Testing Library ile kullanıcı gibi tıklayarak.
+- **"Erişilebilirlik için ne yaptın?"** Kartlar odaklanabilir, ok tuşlarıyla taşınır; pencere yerel `<dialog>` (odak tuzağı ve Esc hazır); ilerleme çubuğu `role="progressbar"`, bildirimler `aria-live`.
+- **"Nasıl yayınlanıyor?"** GitHub Actions her push'ta testleri çalıştırır, Vite ile derler ve GitHub Pages'e yükler. Test kırmızıysa yayın olmaz.

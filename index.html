@@ -22,7 +22,8 @@
   .date { color:var(--muted); font-size:12px; }
   .card h2 { margin:0; font-size:18px; }
   .card p { margin:0; color:var(--muted); font-size:14px; flex:1; }
-  .tech { font-size:12px; color:var(--accent); }
+  .tech { display:flex; flex-wrap:wrap; gap:6px; }
+  .tech span { font-size:11px; color:var(--accent); border:1px solid var(--border); border-radius:999px; padding:2px 8px; }
   .links { display:flex; gap:8px; margin-top:6px; }
   .links a { flex:1; text-align:center; padding:8px; border-radius:10px; text-decoration:none; font-size:14px; font-weight:600; }
   .demo { background:var(--accent); color:#11131a; }
@@ -34,7 +35,7 @@
 <body>
 <header>
   <h1>Daily Projects</h1>
-  <p>One small but complete web app, shipped every day: no frameworks, no backend, unit tested, live on GitHub Pages.</p>
+  <p>One small but complete web app, shipped every day with React + TypeScript and Angular: tested, built by CI, live on GitHub Pages.</p>
   <div class="stats"><div><b id="count">–</b>projects shipped</div><div><b id="latest">–</b>latest</div></div>
 </header>
 <main id="grid"><p class="empty">Loading…</p></main>
@@ -47,7 +48,7 @@ fetch('_ofis/portfoy.json', { cache: 'no-store' }).then(r => r.json()).then(list
   document.getElementById('latest').textContent = live[0] ? live[0].tarih : '–';
   document.getElementById('grid').innerHTML = live.map(p => `<article class="card">
     <img src="${esc(p.id)}/screenshot.png" alt="${esc(p.ad)} screenshot" loading="lazy">
-    <div class="body"><span class="date">${esc(p.tarih)}</span><h2>${esc(p.ad)}</h2><p>${esc(p.ozet_en || p.ozet)}</p><span class="tech">${esc(p.teknoloji)}</span>
+    <div class="body"><span class="date">${esc(p.tarih)}</span><h2>${esc(p.ad)}</h2><p>${esc(p.ozet_en || p.ozet)}</p><div class="tech">${String(p.teknoloji || '').split(',').map(t => `<span>${esc(t.trim())}</span>`).join('')}</div>
     <div class="links"><a class="demo" href="${esc(p.id)}/">Live demo</a><a class="code" href="${esc(p.repo_link)}">Code</a></div></div></article>`).join('') || '<p class="empty">First project coming soon.</p>';
 }).catch(() => { document.getElementById('grid').innerHTML = '<p class="empty">Could not load the project list.</p>'; });
 </script>
