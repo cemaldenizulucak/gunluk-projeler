@@ -4,12 +4,13 @@
   "id": "kanban-pano",
   "ad": "Kanban Board",
   "kategori": "verimlilik",
-  "ozet": "Sürükle bırak görev panosu: klavye desteği, filtreler, geri al, koyu tema, JSON içe/dışa aktarma.",
-  "teknoloji": "HTML, CSS, Vanilla JS (ES modules), node --test",
+  "ozet": "Sürükle bırak görev panosu (React + TypeScript): klavye desteği, filtreler, geri al, koyu tema, JSON içe/dışa aktarma.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS, dnd-kit, Vitest",
   "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/kanban-pano",
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/kanban-pano/",
-  "test": "13/13 geçti",
+  "test": "23/23 geçti",
   "durum": "yayinda",
-  "ozet_en": "Drag-and-drop task board with keyboard support, filters, undo, dark mode and JSON import/export."
+  "ozet_en": "Drag-and-drop task board in React + TypeScript with keyboard support, filters, undo, dark mode and JSON import/export.",
+  "yigin": "react"
  }
 ]
