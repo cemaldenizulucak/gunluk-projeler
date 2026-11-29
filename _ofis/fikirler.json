@@ -26,7 +26,9 @@
    "ozet": "Gelir/gider kaydı, kategori bazlı aylık grafik, CSV dışa aktarma.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, Reactive Forms, ng2-charts, CSV export",
    "durum": "bekliyor",
-   "yigin": "angular"
+   "yigin": "angular",
+   "gosterir": "Angular Reactive Forms, signals ile hesaplanan toplamlar, grafik ve CSV dışa aktarma.",
+   "ozet_en": "Income and expense tracker with category charts by month and CSV export."
   },
   {
    "id": "cv-olusturucu",
@@ -35,7 +37,9 @@
    "ozet": "Formdan anında CV önizleme, 3 şablon, tarayıcıdan PDF çıktısı.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, Typed Reactive Forms, print CSS, JSON import/export",
    "durum": "bekliyor",
-   "yigin": "angular"
+   "yigin": "angular",
+   "gosterir": "Tipli formlar, canlı önizleme, şablon sistemi ve yazdırma (print CSS) bilgisi.",
+   "ozet_en": "Resume builder with live preview, three templates and print-to-PDF output."
   },
   {
    "id": "markdown-not",
@@ -44,7 +48,9 @@
    "ozet": "İnternetsiz çalışan not defteri; canlı Markdown önizleme, arama, telefona yüklenebilir.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, PWA (vite-plugin-pwa), IndexedDB (Dexie), react-markdown",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "PWA ve çevrimdışı çalışma, IndexedDB ile kalıcı veri, Markdown işleme.",
+   "ozet_en": "Offline-first Markdown notes app (PWA) with live preview, search and IndexedDB storage."
   },
   {
    "id": "doviz-cevirici",
@@ -53,7 +59,9 @@
    "ozet": "Canlı kurlarla çevirici, favori çiftler, son 30 günün grafiği.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, HttpClient + RxJS, Frankfurter API, chart",
    "durum": "bekliyor",
-   "yigin": "angular"
+   "yigin": "angular",
+   "gosterir": "HttpClient + RxJS ile gerçek API verisi, hata/yükleniyor durumları, grafik.",
+   "ozet_en": "Currency converter with live rates, favourite pairs and a 30-day history chart."
   },
   {
    "id": "klavye-hiz",
@@ -62,7 +70,9 @@
    "ozet": "Türkçe/İngilizce metinle WPM ve doğruluk ölçümü, en iyi skor tablosu.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, custom hooks, Framer Motion",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "Özel hook'lar, zamanlayıcı mantığı, animasyon ve skor saklama.",
+   "ozet_en": "Typing speed test measuring WPM and accuracy, with a best-score table."
   },
   {
    "id": "renk-paleti",
@@ -71,7 +81,9 @@
    "ozet": "Boşlukla yeni palet, renk kilitleme, kontrast (WCAG) kontrolü, CSS değişkeni kopyalama.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, color math utils, Clipboard API",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "Renk matematiği, erişilebilirlik (WCAG kontrast), klavye kısayolları.",
+   "ozet_en": "Color palette generator with color locking, WCAG contrast checks and CSS variable export."
   },
   {
    "id": "regex-test",
@@ -80,7 +92,9 @@
    "ozet": "Canlı eşleşme vurgusu, grup listesi, hazır kalıp kütüphanesi, açıklamalı ipuçları.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, signals + computed, Monaco-style highlighting",
    "durum": "bekliyor",
-   "yigin": "angular"
+   "yigin": "angular",
+   "gosterir": "Signals + computed ile anlık hesaplama, metin vurgulama, temiz arayüz.",
+   "ozet_en": "Regex tester with live match highlighting, capture groups and a pattern library."
   },
   {
    "id": "qr-uretici",
@@ -89,7 +103,9 @@
    "ozet": "Metin, link, Wi-Fi ve vCard için QR; renk seçimi, PNG/SVG indirme.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, canvas rendering, PNG/SVG export",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "Canvas ile çizim, PNG/SVG dosya üretimi, farklı veri tipleri (Wi-Fi, vCard).",
+   "ozet_en": "QR code generator for text, links, Wi-Fi and vCards with PNG/SVG download."
   },
   {
    "id": "pomodoro",
@@ -98,7 +114,9 @@
    "ozet": "Odak/mola döngüsü, görev listesi, günlük istatistik, bildirim sesi.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Zustand, Notifications API, Web Audio",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "Durum yönetimi (Zustand), tarayıcı bildirimleri ve ses API'si.",
+   "ozet_en": "Pomodoro focus timer with tasks, daily stats and notifications."
   },
   {
    "id": "hava-durumu",
@@ -107,7 +125,9 @@
    "ozet": "Şehir ara, 7 günlük tahmin, saatlik sıcaklık grafiği, konumdan otomatik.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, TanStack Query, Open-Meteo API, Recharts",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "TanStack Query ile API verisi, konum izni, saatlik grafik.",
+   "ozet_en": "Weather dashboard with city search, 7-day forecast and hourly temperature chart."
   },
   {
    "id": "json-bicimlendirici",
@@ -116,7 +136,9 @@
    "ozet": "JSON yapıştır: hata satırını göster, ağaç görünümü, küçült/güzelleştir, yol kopyala.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, recursive tree component, CDK virtual scroll",
    "durum": "bekliyor",
-   "yigin": "angular"
+   "yigin": "angular",
+   "gosterir": "Özyinelemeli (recursive) bileşen, sanal kaydırma ile büyük veri, hata yakalama.",
+   "ozet_en": "JSON formatter and tree viewer with error locations, minify/beautify and path copy."
   },
   {
    "id": "kredi-hesap",
@@ -125,7 +147,9 @@
    "ozet": "Aylık taksit, ödeme planı tablosu, ara ödemenin etkisi, grafik.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, Reactive Forms validation, amortization table",
    "durum": "bekliyor",
-   "yigin": "angular"
+   "yigin": "angular",
+   "gosterir": "Finansal hesap mantığı, form doğrulama, ödeme planı tablosu.",
+   "ozet_en": "Loan and mortgage calculator with an amortization table and extra-payment impact."
   },
   {
    "id": "aliskanlik-takip",
@@ -134,7 +158,9 @@
    "ozet": "Günlük alışkanlık işaretleme, seri (streak) sayacı, GitHub tarzı ısı haritası.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Zustand persist, SVG heatmap",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "Kalıcı durum, tarih hesapları ve SVG ile ısı haritası çizimi.",
+   "ozet_en": "Habit tracker with streaks and a contribution-style heatmap."
   },
   {
    "id": "hafiza-oyunu",
@@ -143,7 +169,9 @@
    "ozet": "Kart eşleştirme, 3 zorluk, hamle/süre sayacı, çevirme animasyonu.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Framer Motion, useReducer game state",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "useReducer ile oyun durumu, animasyon, zorluk seviyeleri.",
+   "ozet_en": "Memory card game with three difficulty levels, move/time counters and flip animations."
   },
   {
    "id": "sifre-uretici",
@@ -152,7 +180,9 @@
    "ozet": "Güvenli rastgele şifre, entropi tabanlı güç ölçer, okunabilir parola modu.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, Web Crypto API, strength meter",
    "durum": "bekliyor",
-   "yigin": "angular"
+   "yigin": "angular",
+   "gosterir": "Web Crypto ile güvenli rastgelelik, entropi hesabı, güvenlik bilinci.",
+   "ozet_en": "Password generator with an entropy-based strength meter and passphrase mode."
   },
   {
    "id": "fatura-olusturucu",
@@ -161,7 +191,9 @@
    "ozet": "Kalem ekle, KDV/indirim hesapla, logolu fatura önizleme, PDF çıktısı.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, FormArray line items, print CSS / PDF",
    "durum": "bekliyor",
-   "yigin": "angular"
+   "yigin": "angular",
+   "gosterir": "FormArray ile dinamik satırlar, KDV/indirim hesabı, PDF çıktısı.",
+   "ozet_en": "Invoice generator with line items, tax/discount totals and printable PDF output."
   },
   {
    "id": "film-arama",
@@ -170,7 +202,9 @@
    "ozet": "Kitap ara, kapak galerisi, detay sayfası, okuma listesi.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, TanStack Query (infinite scroll), React Router, Open Library API",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "Sonsuz kaydırma, yönlendirme (router), API ile arama ve detay sayfası.",
+   "ozet_en": "Book explorer with search, infinite scroll, detail pages and a reading list."
   },
   {
    "id": "sudoku",
@@ -179,7 +213,9 @@
    "ozet": "Bulmaca üretici, ipucu, hata işaretleme ve tek tuşla çözücü (backtracking).",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, backtracking solver in TS, Web Worker",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "Geri izleme (backtracking) algoritması, Web Worker ile arka plan hesabı.",
+   "ozet_en": "Sudoku with puzzle generator, hints, error marking and a backtracking solver."
   },
   {
    "id": "piyasa-isi-haritasi",
@@ -188,7 +224,9 @@
    "ozet": "İlk 100 coinin 24s değişimi kutu haritasında; hacme göre boyut.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, D3 treemap, TanStack Query, CoinGecko API",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "D3 ile veri görselleştirme, canlı kripto verisi.",
+   "ozet_en": "Crypto market heatmap of the top 100 coins, sized by volume, colored by 24h change."
   },
   {
    "id": "gradient-uretici",
@@ -197,7 +235,9 @@
    "ozet": "Görsel düzenleyiciyle gradient ve gölge, hazır CSS kodu kopyalama.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, signals, live CSS preview",
    "durum": "bekliyor",
-   "yigin": "angular"
+   "yigin": "angular",
+   "gosterir": "Görsel düzenleyici, anlık CSS üretimi, signals.",
+   "ozet_en": "Visual CSS gradient and box-shadow generator with copy-ready code."
   },
   {
    "id": "tarif-defteri",
@@ -206,7 +246,9 @@
    "ozet": "Tarif ekle, malzemeyle ara, porsiyona göre ölçü çarpanı, alışveriş listesi.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, Angular Router, IndexedDB, Reactive Forms",
    "durum": "bekliyor",
-   "yigin": "angular"
+   "yigin": "angular",
+   "gosterir": "Router, IndexedDB ile kalıcı veri, porsiyon hesabı.",
+   "ozet_en": "Recipe box with ingredient search, serving scaler and shopping list."
   },
   {
    "id": "algoritma-gorsel",
@@ -215,7 +257,9 @@
    "ozet": "Bubble, merge, quick, heap sıralamayı adım adım animasyonla karşılaştırma.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, async generators, Framer Motion",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "Algoritma bilgisi, async generator ile adım adım animasyon.",
+   "ozet_en": "Sorting algorithm visualizer comparing bubble, merge, quick and heap sort step by step."
   },
   {
    "id": "yol-bulma",
@@ -224,7 +268,9 @@
    "ozet": "Izgarada duvar çiz; A*, Dijkstra ve BFS'in yol aramasını izle.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, graph algorithms (A*, Dijkstra, BFS), Canvas",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "Graf algoritmaları (A*, Dijkstra, BFS), Canvas ile performanslı çizim.",
+   "ozet_en": "Pathfinding visualizer for A*, Dijkstra and BFS on a drawable grid."
   },
   {
    "id": "cizim-tahtasi",
@@ -233,7 +279,9 @@
    "ozet": "Kalem, şekil, silgi, geri al/yinele, PNG kaydetme.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Canvas API, command pattern (undo/redo)",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "Canvas API, komut deseni (command pattern) ile geri al/yinele.",
+   "ozet_en": "Whiteboard drawing app with shapes, eraser, undo/redo and PNG export."
   },
   {
    "id": "quiz-uygulama",
@@ -242,7 +290,9 @@
    "ozet": "Kategori seç, zamanlı sorular, puan ve sonuç özeti.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, HttpClient + RxJS, Open Trivia DB API, Router",
    "durum": "bekliyor",
-   "yigin": "angular"
+   "yigin": "angular",
+   "gosterir": "API'den veri, zamanlayıcı, yönlendirme ve sonuç ekranı.",
+   "ozet_en": "Timed quiz app with categories, scoring and a results summary."
   },
   {
    "id": "birim-cevirici",
@@ -251,7 +301,9 @@
    "ozet": "Uzunluk, ağırlık, sıcaklık, veri boyutu; anlık iki yönlü çeviri.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, signals, mobile-first",
    "durum": "bekliyor",
-   "yigin": "angular"
+   "yigin": "angular",
+   "gosterir": "Signals ile iki yönlü hesap, mobil öncelikli tasarım.",
+   "ozet_en": "Unit converter for length, weight, temperature and data size with two-way conversion."
   },
   {
    "id": "dashboard-sablon",
@@ -260,7 +312,9 @@
    "ozet": "Örnek veriyle KPI kartları, grafikler, filtrelenebilir tablo, koyu/açık tema.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, Angular CDK, ng2-charts, responsive grid",
    "durum": "bekliyor",
-   "yigin": "angular"
+   "yigin": "angular",
+   "gosterir": "Kurumsal tip panel: KPI kartları, grafikler, filtreli tablo, tema.",
+   "ozet_en": "Analytics admin dashboard with KPI cards, charts, a filterable table and dark/light theme."
   },
   {
    "id": "metin-analiz",
@@ -269,7 +323,9 @@
    "ozet": "Kelime/karakter sayısı, okuma süresi, en sık kelimeler, okunabilirlik puanı.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Web Worker, Recharts",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "Web Worker ile metin işleme, istatistik ve grafik.",
+   "ozet_en": "Text analyzer with word counts, reading time, top words and a readability score."
   },
   {
    "id": "yilan-oyunu",
@@ -278,7 +334,9 @@
    "ozet": "Klasik yılan; hızlanan seviyeler, dokunmatik kontrol, en yüksek skor.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Canvas game loop, custom hooks",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "Oyun döngüsü (game loop), dokunmatik kontrol, Canvas.",
+   "ozet_en": "Snake game with speeding levels, touch controls and a high score."
   },
   {
    "id": "etkinlik-geri-sayim",
@@ -287,7 +345,9 @@
    "ozet": "Birden çok etkinlik için canlı geri sayım, paylaşılabilir link.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, Angular Router (query params), signals",
    "durum": "bekliyor",
-   "yigin": "angular"
+   "yigin": "angular",
+   "gosterir": "URL parametreleriyle paylaşılabilir durum, canlı zamanlayıcı.",
+   "ozet_en": "Event countdown for multiple events with shareable links."
   },
   {
    "id": "api-istemci",
@@ -296,7 +356,9 @@
    "ozet": "Tarayıcıda Postman benzeri: GET/POST, başlıklar, yanıt süresi, geçmiş.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, React Hook Form + Zod, Fetch API",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "Form + şema doğrulama (Zod), Fetch API, istek geçmişi.",
+   "ozet_en": "Mini in-browser API client: methods, headers, response time and history."
   },
   {
    "id": "muzik-calar",
@@ -305,7 +367,9 @@
    "ozet": "Ses dosyası seç, frekans çubukları ve dalga animasyonu.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Web Audio API, Canvas",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "Web Audio API ile ses analizi, Canvas animasyonu.",
+   "ozet_en": "Music visualizer with frequency bars and waveform animation."
   },
   {
    "id": "gorev-listesi-pro",
@@ -314,7 +378,9 @@
    "ozet": "Öncelik, son tarih, filtre, klavye kısayolları, erişilebilir arayüz.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, NgRx SignalStore, ARIA, unit tests",
    "durum": "bekliyor",
-   "yigin": "angular"
+   "yigin": "angular",
+   "gosterir": "NgRx SignalStore, erişilebilirlik (ARIA), birim testleri.",
+   "ozet_en": "Accessible todo app with priorities, due dates, filters and keyboard shortcuts."
   },
   {
    "id": "bilgi-yarismasi-harita",
@@ -323,7 +389,9 @@
    "ozet": "Bayraktan ülke, ülkeden başkent bilme oyunu; seri ve skor.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, TanStack Query, REST Countries API",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "API verisi, oyun mantığı, seri ve skor takibi.",
+   "ozet_en": "Flag and capital quiz with streaks and scoring."
   },
   {
    "id": "risk-hesaplayici",
@@ -332,7 +400,9 @@
    "ozet": "Bakiye, risk %, giriş ve stop ile pozisyon büyüklüğü ve R:R hesabı.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, Reactive Forms validation",
    "durum": "bekliyor",
-   "yigin": "angular"
+   "yigin": "angular",
+   "gosterir": "Trading risk hesabı, form doğrulama; Miray'ın alanına yakın.",
+   "ozet_en": "Position size and risk calculator with R:R from balance, risk %, entry and stop."
   },
   {
    "id": "landing-sayfa",
@@ -341,7 +411,9 @@
    "ozet": "Animasyonlu, tamamen responsive tanıtım sayfası; fiyat tablosu, SSS akordeon.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Framer Motion, IntersectionObserver",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "Responsive tasarım, kaydırma animasyonları, SSS akordeon.",
+   "ozet_en": "Animated, fully responsive SaaS landing page with pricing table and FAQ."
   },
   {
    "id": "github-profil",
@@ -350,7 +422,9 @@
    "ozet": "Kullanıcı adı gir: repo listesi, dil dağılımı grafiği, en çok yıldızlılar.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, TanStack Query, React Router, GitHub REST API, Recharts",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "GitHub API, router, dil dağılımı grafiği.",
+   "ozet_en": "GitHub profile viewer with repo list, language chart and top-starred repos."
   },
   {
    "id": "dusen-bloklar",
@@ -359,7 +433,9 @@
    "ozet": "Düşen blok bulmacası (özgün tasarım): satır temizleme, seviye, sonraki parça.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Canvas, matrix rotation, useReducer",
    "durum": "bekliyor",
-   "yigin": "react"
+   "yigin": "react",
+   "gosterir": "Matris döndürme, oyun durumu (useReducer), Canvas.",
+   "ozet_en": "Original falling-blocks puzzle with line clears, levels and next-piece preview."
   }
  ]
 }
