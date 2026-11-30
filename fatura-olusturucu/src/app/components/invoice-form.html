@@ -1,0 +1,173 @@
+<form [formGroup]="form" (ngSubmit)="$event.preventDefault()" class="space-y-5" novalidate aria-label="Invoice editor">
+  <!-- Invoice details -->
+  <section class="card">
+    <h2 class="card-title">Invoice details</h2>
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <label class="col-span-2 sm:col-span-1">
+        <span class="label">Invoice number</span>
+        <input class="field" formControlName="number" />
+        @if (showError(form.controls.number)) {
+          <span class="err">Number is required.</span>
+        }
+      </label>
+      <label>
+        <span class="label">Status</span>
+        <select class="field" formControlName="status">
+          @for (s of statuses; track s) {
+            <option [value]="s">{{ s }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        <span class="label">Currency</span>
+        <select class="field" formControlName="currency">
+          @for (c of currencies; track c) {
+            <option [value]="c">{{ c }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        <span class="label">Issue date</span>
+        <input class="field" type="date" formControlName="issueDate" />
+      </label>
+      <label>
+        <span class="label">Due date</span>
+        <input class="field" type="date" formControlName="dueDate" />
+      </label>
+    </div>
+    @if (form.hasError('dueBeforeIssue')) {
+      <p class="err mt-2" role="alert">Due date can't be before the issue date.</p>
+    }
+
+    <div class="mt-4 flex flex-wrap items-center gap-3">
+      @if (form.controls.logo.value; as logo) {
+        <img [src]="logo" alt="Logo preview" class="h-10 max-w-32 rounded object-contain" />
+        <button type="button" class="btn-ghost" (click)="removeLogo()">Remove logo</button>
+      } @else {
+        <label class="btn-ghost cursor-pointer focus-within:ring-2 focus-within:ring-indigo-500">
+          Upload logo
+          <input type="file" accept="image/*" class="sr-only" (change)="onLogo($event)" />
+        </label>
+        <span class="text-xs text-slate-500 dark:text-slate-400">PNG, JPG or SVG, up to 300 KB</span>
+      }
+    </div>
+    @if (logoError(); as msg) {
+      <p class="err mt-2" role="alert">{{ msg }}</p>
+    }
+  </section>
+
+  <!-- Parties -->
+  <div class="grid gap-5 md:grid-cols-2">
+    @for (side of ['from', 'to']; track side) {
+      <section class="card" [formGroupName]="side">
+        <h2 class="card-title">{{ side === 'from' ? 'From (you)' : 'Bill to' }}</h2>
+        <div class="space-y-3">
+          <label class="block">
+            <span class="label">Name / company</span>
+            <input class="field" formControlName="name" [attr.data-testid]="side + '-name'" />
+            @if (showError(form.get(side + '.name')!)) {
+              <span class="err">Name is required.</span>
+            }
+          </label>
+          <label class="block">
+            <span class="label">Email</span>
+            <input class="field" type="email" formControlName="email" />
+            @if (showError(form.get(side + '.email')!)) {
+              <span class="err">Enter a valid email.</span>
+            }
+          </label>
+          <label class="block">
+            <span class="label">Address</span>
+            <textarea class="field" rows="2" formControlName="address"></textarea>
+          </label>
+        </div>
+      </section>
+    }
+  </div>
+
+  <!-- Line items (FormArray) -->
+  <section class="card" formArrayName="items">
+    <div class="mb-3 flex items-center justify-between">
+      <h2 class="card-title mb-0">Line items</h2>
+      <span class="text-xs text-slate-500 dark:text-slate-400">{{ items.length }} {{ items.length === 1 ? 'line' : 'lines' }}</span>
+    </div>
+
+    @if (items.length === 0) {
+      <div class="rounded-lg border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+        No line items yet. An invoice needs at least one.
+      </div>
+    }
+
+    <ul class="space-y-3">
+      @for (item of items.controls; track item; let i = $index) {
+        <li [formGroupName]="i" class="rounded-lg border border-slate-200 p-3 dark:border-slate-700" data-testid="item-row">
+          <div class="grid grid-cols-6 gap-2">
+            <label class="col-span-6">
+              <span class="label">Description</span>
+              <input class="field" formControlName="description" [id]="'item-desc-' + i" placeholder="e.g. Website design" />
+              @if (showError(item.controls.description)) {
+                <span class="err">Description is required.</span>
+              }
+            </label>
+            <label class="col-span-2">
+              <span class="label">Qty</span>
+              <input class="field" type="number" min="0" step="any" inputmode="decimal" formControlName="quantity" />
+            </label>
+            <label class="col-span-2">
+              <span class="label">Unit price</span>
+              <input class="field" type="number" min="0" step="0.01" inputmode="decimal" formControlName="unitPrice" />
+            </label>
+            <label class="col-span-2">
+              <span class="label">Tax %</span>
+              <input class="field" type="number" min="0" max="100" step="any" inputmode="decimal" formControlName="taxRate" />
+            </label>
+          </div>
+          @if (showError(item.controls.quantity) || showError(item.controls.unitPrice) || showError(item.controls.taxRate)) {
+            <p class="err mt-1">Quantity must be above 0, price 0 or more, tax between 0 and 100.</p>
+          }
+          <div class="mt-2 flex items-center justify-between gap-2">
+            <span class="text-sm font-medium tabular-nums" data-testid="line-total">{{ lineTotal(i) }}</span>
+            <div class="flex gap-1">
+              <button type="button" class="btn-ghost text-xs" (click)="duplicateItem(i)" [attr.aria-label]="'Duplicate line ' + (i + 1)">Duplicate</button>
+              <button type="button" class="btn-ghost text-xs text-rose-600 dark:text-rose-400" (click)="removeItem(i)" [attr.aria-label]="'Remove line ' + (i + 1)">Remove</button>
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+
+    @if (submitted() && items.length === 0) {
+      <p class="err mt-2" role="alert">Add at least one line item.</p>
+    }
+
+    <button type="button" class="btn-ghost mt-3 w-full border border-dashed border-slate-300 dark:border-slate-700" (click)="addItem()">
+      + Add line item
+    </button>
+  </section>
+
+  <!-- Adjustments -->
+  <section class="card">
+    <h2 class="card-title">Discount, shipping and notes</h2>
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <label>
+        <span class="label">Discount type</span>
+        <select class="field" formControlName="discountType">
+          <option value="percent">Percent (%)</option>
+          <option value="amount">Fixed amount</option>
+        </select>
+      </label>
+      <label>
+        <span class="label">Discount</span>
+        <input class="field" type="number" min="0" step="any" formControlName="discountValue" data-testid="discount" />
+      </label>
+      <label class="col-span-2 sm:col-span-1">
+        <span class="label">Shipping (not taxed)</span>
+        <input class="field" type="number" min="0" step="0.01" formControlName="shipping" />
+      </label>
+      <label class="col-span-2 sm:col-span-3">
+        <span class="label">Notes / payment terms</span>
+        <textarea class="field" rows="3" formControlName="notes"></textarea>
+      </label>
+    </div>
+  </section>
+</form>

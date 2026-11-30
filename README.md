@@ -14,6 +14,7 @@ One small but complete web app, built and shipped every day with the stacks comp
 
 | Date | Project | What it does | Tech | Live demo | Code |
 |---|---|---|---|---|---|
+| 2026-11-30 | **Invoice Generator** | Invoices with dynamic line items, per-rate tax, discounts, live preview, saved invoices and PDF export | Angular 22 (signals, zoneless), TypeScript, Reactive Forms, Tailwind CSS, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/fatura-olusturucu/) | [fatura-olusturucu](fatura-olusturucu/) |
 | 2026-11-29 | **Crypto Portfolio Tracker** | Live-price portfolio with profit/loss, 24h change, allocation donut, 7-day value chart and 4 currencies | React 19, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand, Recharts, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/kripto-portfoy/) | [kripto-portfoy](kripto-portfoy/) |
 | 2026-11-29 | **Kanban Board** | Drag-and-drop task board with keyboard support, filters, undo, dark mode and JSON import/export | React 19, TypeScript, Vite, Tailwind CSS, dnd-kit, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/kanban-pano/) | [kanban-pano](kanban-pano/) |
 

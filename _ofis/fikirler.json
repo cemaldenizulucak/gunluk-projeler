@@ -25,7 +25,7 @@
    "kategori": "iş",
    "ozet": "Kalem ekle, KDV/indirim hesapla, logolu fatura önizleme, PDF çıktısı.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, FormArray line items, print CSS / PDF",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "angular",
    "gosterir": "FormArray ile dinamik satırlar, KDV/indirim hesabı, PDF çıktısı.",
    "ozet_en": "Invoice generator with line items, tax/discount totals and printable PDF output."

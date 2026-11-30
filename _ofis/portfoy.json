@@ -26,5 +26,19 @@
   "durum": "yayinda",
   "ozet_en": "Crypto portfolio tracker in React + TypeScript with live CoinGecko prices, profit/loss, 24h change, allocation donut, 7-day value chart and 4 currencies.",
   "yigin": "react"
+ },
+ {
+  "tarih": "2026-11-30",
+  "id": "fatura-olusturucu",
+  "ad": "Invoice Generator",
+  "kategori": "iş",
+  "yigin": "angular",
+  "ozet": "Fatura oluşturucu (Angular + signals): FormArray ile dinamik kalemler, KDV oranına göre gruplama, indirim/kargo, canlı önizleme, PDF çıktısı, kayıtlı faturalar ve otomatik numara.",
+  "ozet_en": "Angular invoice generator with typed FormArray line items, per-rate tax, discounts, live preview, saved invoices and print-ready PDF.",
+  "teknoloji": "Angular 22 (standalone, signals, zoneless), TypeScript, Reactive Forms, RxJS, Tailwind CSS 4, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/fatura-olusturucu",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/fatura-olusturucu/",
+  "test": "30/30 geçti",
+  "durum": "yayinda"
  }
 ]
