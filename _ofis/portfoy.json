@@ -40,5 +40,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/fatura-olusturucu/",
   "test": "30/30 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-01",
+  "id": "risk-hesaplayici",
+  "ad": "Position Size & Risk Calculator",
+  "kategori": "finans",
+  "yigin": "angular",
+  "ozet": "Pozisyon büyüklüğü ve risk hesaplayıcı (Angular + signals): komisyon dahil adet, 3 hedefe kadar R:R, marjin, likidasyon uyarısı, canlı fiyat, kayıtlı planlar ve CSV.",
+  "ozet_en": "Position size and risk calculator in Angular with signals: fee-aware sizing, up to 3 take-profit targets with reward:risk, margin and liquidation check, live prices and saved plans.",
+  "teknoloji": "Angular 22 (signals, zoneless), TypeScript, Reactive Forms, HttpClient + RxJS, Tailwind CSS, Binance public API, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/risk-hesaplayici",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/risk-hesaplayici/",
+  "test": "30/30 geçti",
+  "durum": "yayinda"
  }
 ]

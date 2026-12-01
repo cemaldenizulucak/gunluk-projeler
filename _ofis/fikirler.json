@@ -36,7 +36,7 @@
    "kategori": "finans",
    "ozet": "Bakiye, risk %, giriş ve stop ile pozisyon büyüklüğü ve R:R hesabı.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, Reactive Forms validation",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "angular",
    "gosterir": "Trading risk hesabı, form doğrulama; Miray'ın alanına yakın.",
    "ozet_en": "Position size and risk calculator with R:R from balance, risk %, entry and stop."

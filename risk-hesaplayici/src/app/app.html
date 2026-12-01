@@ -1,0 +1,112 @@
+<header
+  class="sticky top-0 z-20 border-b border-slate-200 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-900/85"
+>
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-3">
+    <div class="mr-auto flex items-center gap-2">
+      <span
+        class="grid size-8 place-items-center rounded-lg bg-indigo-600 text-white"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="size-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 3v18h18" />
+          <path d="M7 15l4-4 3 3 5-6" />
+          <path d="M15 8h4v4" />
+        </svg>
+      </span>
+      <div>
+        <h1 class="text-base leading-tight font-semibold">Position Size &amp; Risk Calculator</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          Size every trade so a stop-out costs exactly what you planned.
+        </p>
+      </div>
+    </div>
+    <button type="button" class="btn-ghost" (click)="reset()">Reset</button>
+    <button type="button" class="btn-primary" (click)="save()" title="Ctrl+S">Save plan</button>
+    <button
+      type="button"
+      class="btn-ghost"
+      (click)="store.toggleTheme()"
+      [attr.aria-label]="
+        store.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+      "
+    >
+      {{ store.theme() === 'dark' ? '☀️' : '🌙' }}
+    </button>
+  </div>
+</header>
+
+<main class="mx-auto grid max-w-6xl gap-5 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+  <div class="space-y-5">
+    <app-trade-form [draft]="loaded()" (changed)="onChanged($event)" />
+    <app-plan-list
+      [plans]="store.plans()"
+      (open)="open($event)"
+      (remove)="remove($event)"
+      (exportCsv)="exportCsv()"
+    />
+  </div>
+
+  <div class="space-y-5">
+    @if (result(); as r) {
+      <app-result-panel
+        [result]="r"
+        [currency]="current().currency"
+        [symbol]="current().symbol.toUpperCase()"
+      />
+      <div class="grid gap-5 xl:grid-cols-2">
+        <app-price-ladder [input]="current().input" [result]="r" />
+        <app-risk-table [input]="current().input" [currency]="current().currency" />
+      </div>
+    } @else {
+      <section class="card grid min-h-56 place-items-center text-center" data-testid="empty-result">
+        <div>
+          <p class="text-4xl" aria-hidden="true">📐</p>
+          <p class="mt-2 font-semibold">Waiting for a valid setup</p>
+          <p class="mt-1 max-w-xs text-sm text-slate-500 dark:text-slate-400">{{ errors()[0] }}</p>
+        </div>
+      </section>
+    }
+    <p class="text-center text-xs text-slate-500 dark:text-slate-400">
+      Educational tool. Liquidation is an estimate (isolated margin, 0.5 % maintenance). Not
+      financial advice.
+    </p>
+  </div>
+</main>
+
+@if (store.storageError()) {
+  <p
+    class="fixed inset-x-0 top-0 z-40 bg-rose-600 px-4 py-2 text-center text-sm text-white"
+    role="alert"
+  >
+    {{ store.storageError() }}
+  </p>
+}
+
+@if (toast(); as t) {
+  <div
+    class="fixed inset-x-0 bottom-4 z-30 flex justify-center px-4"
+    role="status"
+    aria-live="polite"
+  >
+    <div
+      class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm text-white shadow-lg"
+      [class]="t.tone === 'error' ? 'bg-rose-600' : 'bg-slate-900 dark:bg-slate-700'"
+      data-testid="toast"
+    >
+      {{ t.text }}
+      @if (t.undo) {
+        <button type="button" class="font-semibold underline underline-offset-2" (click)="undo()">
+          Undo
+        </button>
+      }
+    </div>
+  </div>
+}

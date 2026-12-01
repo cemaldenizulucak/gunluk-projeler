@@ -1,0 +1,270 @@
+<form
+  [formGroup]="form"
+  class="card space-y-5"
+  (submit)="$event.preventDefault()"
+  aria-labelledby="trade-title"
+>
+  <div class="flex items-center justify-between gap-2">
+    <h2 id="trade-title" class="card-title !mb-0">Trade setup</h2>
+    @if (direction(); as dir) {
+      <span
+        data-testid="direction"
+        class="rounded-full px-2.5 py-0.5 text-xs font-bold tracking-wide uppercase"
+        [class]="
+          dir === 'long'
+            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'
+            : 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300'
+        "
+        >{{ dir }}</span
+      >
+    }
+  </div>
+
+  <fieldset class="grid gap-3 sm:grid-cols-[1fr_auto]">
+    <legend class="sr-only">Market</legend>
+    <div>
+      <label class="label" for="symbol">Symbol</label>
+      <div class="flex gap-2">
+        <input
+          id="symbol"
+          class="field uppercase"
+          formControlName="symbol"
+          placeholder="BTC, ETHUSDT…"
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          class="btn-ghost shrink-0 border border-slate-300 dark:border-slate-700"
+          (click)="fetchPrice()"
+          [disabled]="priceLoading()"
+          data-testid="fetch-price"
+        >
+          {{ priceLoading() ? 'Loading…' : 'Live price' }}
+        </button>
+      </div>
+    </div>
+    <div>
+      <label class="label" for="currency">Account currency</label>
+      <select id="currency" class="field" formControlName="currency">
+        @for (c of currencies; track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+    </div>
+    @if (priceError()) {
+      <p class="err sm:col-span-2" role="alert" data-testid="price-error">{{ priceError() }}</p>
+    }
+    @if (priceInfo()) {
+      <p class="text-xs text-emerald-700 sm:col-span-2 dark:text-emerald-400" role="status">
+        {{ priceInfo() }}
+      </p>
+    }
+  </fieldset>
+
+  <fieldset class="grid gap-3 sm:grid-cols-2">
+    <legend class="sr-only">Account and risk</legend>
+    <div>
+      <label class="label" for="balance">Account balance</label>
+      <input
+        id="balance"
+        type="number"
+        inputmode="decimal"
+        step="any"
+        class="field"
+        formControlName="balance"
+      />
+      @if (showError(form.controls.balance)) {
+        <span class="err">Enter a balance above 0.</span>
+      }
+    </div>
+    <div>
+      <span class="label" id="risk-label">Risk per trade</span>
+      <div class="flex gap-2">
+        <input
+          id="riskValue"
+          type="number"
+          inputmode="decimal"
+          step="any"
+          class="field"
+          formControlName="riskValue"
+          aria-labelledby="risk-label"
+        />
+        <div
+          class="flex shrink-0 rounded-lg border border-slate-300 p-0.5 dark:border-slate-700"
+          role="radiogroup"
+          aria-label="Risk unit"
+        >
+          <label class="seg"
+            ><input
+              type="radio"
+              class="sr-only"
+              formControlName="riskMode"
+              value="percent"
+            />%</label
+          >
+          <label class="seg"
+            ><input type="radio" class="sr-only" formControlName="riskMode" value="amount" />{{
+              form.controls.currency.value
+            }}</label
+          >
+        </div>
+      </div>
+      @if (showError(form.controls.riskValue)) {
+        <span class="err">Enter a risk above 0.</span>
+      }
+    </div>
+  </fieldset>
+
+  <fieldset class="grid gap-3 sm:grid-cols-2">
+    <legend class="sr-only">Entry and stop</legend>
+    <div>
+      <label class="label" for="entry">Entry price</label>
+      <input
+        id="entry"
+        type="number"
+        inputmode="decimal"
+        step="any"
+        class="field"
+        formControlName="entry"
+      />
+    </div>
+    <div>
+      <label class="label" for="stop">Stop loss</label>
+      <div class="flex gap-2">
+        <input
+          id="stop"
+          type="number"
+          inputmode="decimal"
+          step="any"
+          class="field"
+          formControlName="stop"
+        />
+        <button
+          type="button"
+          class="btn-ghost shrink-0"
+          (click)="swapSide()"
+          title="Mirror stop and targets around the entry"
+          aria-label="Flip between long and short"
+        >
+          ⇅
+        </button>
+      </div>
+    </div>
+  </fieldset>
+
+  <div>
+    <div class="mb-2 flex items-center justify-between">
+      <span class="label !mb-0">Take-profit targets</span>
+      <button
+        type="button"
+        class="btn-ghost !px-2 !py-1 text-xs"
+        (click)="addTarget()"
+        [disabled]="targets.length >= maxTargets"
+      >
+        + Add target
+      </button>
+    </div>
+    <div formArrayName="targets" class="space-y-2">
+      @for (t of targets.controls; track t; let i = $index) {
+        <div
+          [formGroupName]="i"
+          class="grid grid-cols-[auto_1fr_6.5rem_auto] items-center gap-2"
+          data-testid="target-row"
+        >
+          <span class="w-7 text-xs font-semibold text-slate-500">TP{{ i + 1 }}</span>
+          <input
+            [id]="'target-price-' + i"
+            type="number"
+            inputmode="decimal"
+            step="any"
+            class="field"
+            formControlName="price"
+            [attr.aria-label]="'Target ' + (i + 1) + ' price'"
+          />
+          <div class="relative">
+            <input
+              type="number"
+              inputmode="decimal"
+              step="any"
+              class="field pr-7"
+              formControlName="closePct"
+              [attr.aria-label]="'Target ' + (i + 1) + ' close share in percent'"
+            />
+            <span
+              class="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-xs text-slate-400"
+              >%</span
+            >
+          </div>
+          <button
+            type="button"
+            class="btn-ghost !px-2"
+            (click)="removeTarget(i)"
+            [attr.aria-label]="'Remove target ' + (i + 1)"
+          >
+            ✕
+          </button>
+        </div>
+      } @empty {
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          No targets: only the risk side is calculated.
+        </p>
+      }
+    </div>
+  </div>
+
+  <details class="group rounded-lg border border-slate-200 dark:border-slate-800" open>
+    <summary class="cursor-pointer px-3 py-2 text-sm font-medium select-none">
+      Exchange settings
+    </summary>
+    <div class="grid gap-3 px-3 pb-3 sm:grid-cols-3">
+      <div>
+        <label class="label" for="leverage">Leverage (x)</label>
+        <input
+          id="leverage"
+          type="number"
+          inputmode="decimal"
+          step="1"
+          min="1"
+          class="field"
+          formControlName="leverage"
+        />
+      </div>
+      <div>
+        <label class="label" for="feePct">Fee per side (%)</label>
+        <input
+          id="feePct"
+          type="number"
+          inputmode="decimal"
+          step="0.01"
+          min="0"
+          class="field"
+          formControlName="feePct"
+        />
+      </div>
+      <div>
+        <label class="label" for="qtyStep">Quantity step</label>
+        <input
+          id="qtyStep"
+          type="number"
+          inputmode="decimal"
+          step="any"
+          min="0"
+          class="field"
+          formControlName="qtyStep"
+        />
+      </div>
+    </div>
+  </details>
+
+  @if (ruleErrors().length) {
+    <ul
+      class="space-y-1 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300"
+      role="alert"
+      data-testid="rule-errors"
+    >
+      @for (e of ruleErrors(); track e) {
+        <li>• {{ e }}</li>
+      }
+    </ul>
+  }
+</form>
