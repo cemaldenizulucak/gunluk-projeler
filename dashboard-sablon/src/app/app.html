@@ -1,0 +1,98 @@
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 btn-primary">Skip to content</a>
+<header class="sticky top-0 z-20 border-b border-slate-200 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85">
+  <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
+    <div class="grid size-9 place-items-center rounded-lg bg-indigo-600 font-bold text-white" aria-hidden="true">P</div>
+    <div class="min-w-0 flex-1">
+      <h1 class="truncate text-base font-semibold">Pulse Analytics</h1>
+      <p class="truncate text-xs text-slate-500 dark:text-slate-400">Sales overview · sample SaaS store</p>
+    </div>
+    <button type="button" class="btn-ghost" (click)="store.dark.set(!store.dark())" [attr.aria-pressed]="store.dark()" title="Toggle theme (T)">
+      <span aria-hidden="true">{{ store.dark() ? '☀️' : '🌙' }}</span>
+      <span class="ml-1.5 hidden sm:inline">{{ store.dark() ? 'Light' : 'Dark' }} mode</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="mx-auto max-w-7xl space-y-5 px-4 py-5">
+  <section class="card flex flex-wrap items-end gap-3" aria-label="Filters">
+    <div>
+      <span class="label" id="range-label">Period</span>
+      <div class="flex rounded-lg bg-slate-100 p-1 dark:bg-slate-800" role="radiogroup" aria-labelledby="range-label">
+        @for (r of ranges; track r.key; let i = $index) {
+          <label class="seg">
+            <input type="radio" name="range" class="sr-only" [value]="r.key" [checked]="store.filters().range === r.key" (change)="setRange(r.key)" />
+            {{ r.label }}<span class="sr-only"> (shortcut {{ i + 1 }})</span>
+          </label>
+        }
+      </div>
+    </div>
+    <div>
+      <label class="label" for="region">Region</label>
+      <select id="region" class="field" (change)="setRegion($any($event.target).value)">
+        <option value="all" [selected]="store.filters().region === 'all'">All regions</option>
+        @for (r of regions; track r) {
+          <option [value]="r" [selected]="store.filters().region === r">{{ r }}</option>
+        }
+      </select>
+    </div>
+    <div>
+      <label class="label" for="channel">Channel</label>
+      <select id="channel" class="field" (change)="setChannel($any($event.target).value)">
+        <option value="all" [selected]="store.filters().channel === 'all'">All channels</option>
+        @for (c of channels; track c) {
+          <option [value]="c" [selected]="store.filters().channel === c">{{ c }}</option>
+        }
+      </select>
+    </div>
+    @if (filtered()) {
+      <button type="button" class="btn-ghost" (click)="store.reset()">Reset filters</button>
+    }
+    <p class="ml-auto text-xs text-slate-500 dark:text-slate-400" data-testid="period">
+      {{ periodLabel() }} · vs. previous {{ store.period().days }} days
+    </p>
+  </section>
+
+  <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Key metrics">
+    @for (c of cards(); track c.label) {
+      <app-kpi-card [label]="c.label" [value]="c.value" [delta]="c.delta" [invert]="c.invert" [spark]="c.spark" />
+    }
+  </section>
+
+  <section class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+    <div class="card lg:col-span-2">
+      <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="card-title mb-0">Revenue over time</h2>
+        <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400" aria-hidden="true">
+          <span class="flex items-center gap-1"><span class="h-0.5 w-4 bg-indigo-500"></span>This period</span>
+          <span class="flex items-center gap-1"><span class="h-0 w-4 border-t border-dashed border-slate-400"></span>Previous</span>
+        </div>
+      </div>
+      <app-line-chart [points]="store.series()" [previous]="store.prevSeries()" />
+    </div>
+    <div class="card">
+      <h2 class="card-title">Revenue by region</h2>
+      <app-donut-chart [slices]="store.byRegion()" />
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+    <div class="card">
+      <h2 class="card-title">Revenue by channel</h2>
+      <app-bar-list [slices]="store.byChannel()" />
+    </div>
+    <div class="card">
+      <h2 class="card-title">Top products</h2>
+      <app-bar-list [slices]="store.byProduct()" />
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="orders-title">
+    <h2 class="card-title" id="orders-title">Orders</h2>
+    <app-orders-table [orders]="store.current()" />
+  </section>
+
+  <footer class="pb-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    Sample data generated in the browser (seeded, so it is the same on every visit). Filters and theme are saved on this device.
+    Shortcuts: <kbd class="kbd">1</kbd>–<kbd class="kbd">4</kbd> period, <kbd class="kbd">T</kbd> theme.
+  </footer>
+</main>

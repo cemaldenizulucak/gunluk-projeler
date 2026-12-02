@@ -47,7 +47,7 @@
    "kategori": "iş",
    "ozet": "Örnek veriyle KPI kartları, grafikler, filtrelenebilir tablo, koyu/açık tema.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, Angular CDK, ng2-charts, responsive grid",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "angular",
    "gosterir": "Kurumsal tip panel: KPI kartları, grafikler, filtreli tablo, tema.",
    "ozet_en": "Analytics admin dashboard with KPI cards, charts, a filterable table and dark/light theme."

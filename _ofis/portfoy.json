@@ -54,5 +54,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/risk-hesaplayici/",
   "test": "30/30 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-02",
+  "id": "dashboard-sablon",
+  "ad": "Analytics Admin Dashboard",
+  "kategori": "iş",
+  "yigin": "angular",
+  "ozet": "Angular satış paneli: önceki döneme göre % değişimli KPI kartları, elle yazılmış SVG grafikler, aranabilir/sıralanabilir sipariş tablosu, CSV, kayıtlı filtreler ve koyu/açık tema.",
+  "ozet_en": "Analytics admin dashboard in Angular with signals: KPI cards compared with the previous period, hand-built SVG charts, a searchable and sortable orders table, CSV export and dark/light theme.",
+  "teknoloji": "Angular 22 (signals, linkedSignal, zoneless), TypeScript, Tailwind CSS, SVG charts, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/dashboard-sablon",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/dashboard-sablon/",
+  "test": "25/25 geçti",
+  "durum": "yayinda"
  }
 ]
