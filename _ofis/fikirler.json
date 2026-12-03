@@ -58,7 +58,7 @@
    "kategori": "finans",
    "ozet": "Gelir/gider kaydı, kategori bazlı aylık grafik, CSV dışa aktarma.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, Reactive Forms, ng2-charts, CSV export",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "angular",
    "gosterir": "Angular Reactive Forms, signals ile hesaplanan toplamlar, grafik ve CSV dışa aktarma.",
    "ozet_en": "Income and expense tracker with category charts by month and CSV export."

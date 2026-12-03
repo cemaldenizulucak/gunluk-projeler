@@ -1,0 +1,99 @@
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 btn-primary">Skip to content</a>
+<header class="sticky top-0 z-20 border-b border-slate-200 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85">
+  <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
+    <div class="grid size-9 place-items-center rounded-lg bg-emerald-600 font-bold text-white" aria-hidden="true">₵</div>
+    <div class="min-w-0 flex-1">
+      <h1 class="truncate text-base font-semibold">Centwise</h1>
+      <p class="truncate text-xs text-slate-500 dark:text-slate-400">Budget &amp; expense tracker · saved in your browser</p>
+    </div>
+    <label class="sr-only" for="currency">Currency</label>
+    <select id="currency" class="field !w-auto !py-1.5" (change)="setCurrency($any($event.target).value)">
+      @for (c of currencies; track c) {
+        <option [value]="c" [selected]="store.currency() === c">{{ c }}</option>
+      }
+    </select>
+    <button type="button" class="btn-ghost" (click)="store.dark.set(!store.dark())" [attr.aria-pressed]="store.dark()" title="Toggle theme (T)">
+      <span aria-hidden="true">{{ store.dark() ? '☀️' : '🌙' }}</span>
+      <span class="sr-only">Dark mode</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="mx-auto max-w-6xl space-y-5 px-4 py-5">
+  <section class="flex flex-wrap items-center gap-2" aria-label="Month">
+    <button type="button" class="btn-ghost !px-2.5" (click)="store.goMonth(-1)" aria-label="Previous month" title="Previous month (←)">‹</button>
+    <h2 class="min-w-40 text-center text-xl font-semibold" data-testid="month" aria-live="polite">{{ title() }}</h2>
+    <button type="button" class="btn-ghost !px-2.5" (click)="store.goMonth(1)" [disabled]="store.isCurrentMonth()" aria-label="Next month" title="Next month (→)">›</button>
+    @if (!store.isCurrentMonth()) {
+      <button type="button" class="btn-ghost text-xs" (click)="store.month.set(store.today.slice(0, 7))">This month</button>
+    }
+    <div class="ml-auto flex gap-2">
+      @if (store.transactions().length) {
+        <button type="button" class="btn-ghost text-xs" (click)="store.clearAll()">Clear all data</button>
+      }
+    </div>
+  </section>
+
+  @if (!store.transactions().length) {
+    <section class="card flex flex-col items-center gap-3 py-8 text-center" data-testid="welcome">
+      <p class="text-lg font-semibold">Start tracking your money</p>
+      <p class="max-w-md text-sm text-slate-600 dark:text-slate-400">
+        Add your first income or expense with the form, or load six months of sample data to explore the charts and budgets.
+      </p>
+      <button type="button" class="btn-primary" (click)="store.loadSample()">Load sample data</button>
+    </section>
+  }
+
+  <section class="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Month summary">
+    @for (c of cards(); track c.label) {
+      <div class="card !p-4">
+        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">{{ c.label }}</p>
+        <p class="mt-1 truncate text-xl font-semibold tabular-nums sm:text-2xl" [class]="c.tone" data-testid="kpi">{{ c.value }}</p>
+        <p class="mt-1 truncate text-xs text-slate-500 dark:text-slate-400">{{ c.hint }}</p>
+      </div>
+    }
+  </section>
+
+  <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+    <div class="space-y-5 lg:col-span-1">
+      <section class="card" [class.ring-2]="editing()" [class.ring-indigo-500]="editing()">
+        <app-tx-form [today]="store.today" [editing]="editing()" (saved)="onSaved($event)" (cancelled)="editing.set(null)" />
+      </section>
+      <section class="card">
+        <app-budget-list [lines]="store.budgetLines()" [budgets]="store.budgets()" [currency]="store.currency()"
+          (changed)="store.setBudget($event.category, $event.cents)" />
+      </section>
+    </div>
+
+    <div class="space-y-5 lg:col-span-2">
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <section class="card">
+          <h2 class="card-title">Spending by category</h2>
+          <app-donut-chart [slices]="store.breakdown()" [currency]="store.currency()" />
+        </section>
+        <section class="card">
+          <h2 class="card-title">Last 6 months</h2>
+          <app-month-bars [points]="store.series()" [selected]="store.month()" [currency]="store.currency()" (pick)="store.month.set($event)" />
+        </section>
+      </div>
+      <section class="card">
+        <app-tx-list [rows]="store.visible()" [total]="store.monthTxs().length" [filter]="store.filter()" [currency]="store.currency()"
+          (filterChange)="store.filter.set($event)" (edit)="editing.set($event)" (remove)="onRemove($event)" (exportCsv)="exportCsv()" />
+      </section>
+    </div>
+  </div>
+
+  <p class="pb-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    Shortcuts: <kbd class="kbd">N</kbd> new · <kbd class="kbd">←</kbd>/<kbd class="kbd">→</kbd> month · <kbd class="kbd">T</kbd> theme · <kbd class="kbd">Esc</kbd> cancel edit
+  </p>
+</main>
+
+@if (store.lastDeleted(); as d) {
+  <div class="fixed inset-x-0 bottom-4 z-30 flex justify-center px-4" role="status">
+    <div class="flex items-center gap-3 rounded-lg bg-slate-900 px-4 py-2.5 text-sm text-white shadow-lg dark:bg-slate-100 dark:text-slate-900">
+      <span>Deleted “{{ d.note || d.category }}”</span>
+      <button type="button" class="font-semibold text-emerald-300 underline-offset-2 hover:underline dark:text-emerald-700" (click)="store.undo()">Undo</button>
+      <button type="button" class="opacity-60 hover:opacity-100" (click)="store.lastDeleted.set(null)" aria-label="Dismiss">✕</button>
+    </div>
+  </div>
+}
