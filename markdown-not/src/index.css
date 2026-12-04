@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode so the user can override the system setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+body {
+  @apply bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+}
+
+/* Typography for the rendered Markdown (no plugin needed). */
+.md-preview {
+  @apply max-w-none text-[15px] leading-7 break-words text-slate-800 dark:text-slate-200;
+}
+.md-preview > * + * {
+  @apply mt-4;
+}
+.md-preview h1 {
+  @apply text-3xl font-bold tracking-tight text-slate-900 dark:text-white;
+}
+.md-preview h2 {
+  @apply mt-8 border-b border-slate-200 pb-1 text-xl font-bold text-slate-900 dark:border-slate-800 dark:text-white;
+}
+.md-preview h3 {
+  @apply mt-6 text-lg font-semibold;
+}
+.md-preview a {
+  @apply font-medium text-teal-700 underline decoration-teal-500/40 underline-offset-2 hover:decoration-teal-500 dark:text-teal-400;
+}
+.md-preview ul {
+  @apply list-disc pl-6;
+}
+.md-preview ol {
+  @apply list-decimal pl-6;
+}
+.md-preview li + li {
+  @apply mt-1;
+}
+.md-preview li.task-list-item {
+  @apply list-none;
+}
+.md-preview ul.contains-task-list {
+  @apply pl-1;
+}
+.md-preview blockquote {
+  @apply border-l-4 border-teal-500/60 bg-teal-50/60 py-1 pl-4 text-slate-600 dark:bg-teal-950/30 dark:text-slate-300;
+}
+.md-preview code {
+  @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] dark:bg-slate-800;
+}
+.md-preview pre {
+  @apply overflow-x-auto rounded-xl bg-slate-900 p-4 text-sm text-slate-100 dark:bg-slate-900;
+}
+.md-preview pre code {
+  @apply bg-transparent p-0 text-inherit;
+}
+.md-preview table {
+  @apply block w-full overflow-x-auto border-collapse text-sm;
+}
+.md-preview th,
+.md-preview td {
+  @apply border border-slate-200 px-3 py-1.5 text-left dark:border-slate-700;
+}
+.md-preview th {
+  @apply bg-slate-50 font-semibold dark:bg-slate-900;
+}
+.md-preview hr {
+  @apply my-8 border-slate-200 dark:border-slate-800;
+}
+.md-preview img {
+  @apply max-w-full rounded-lg;
+}

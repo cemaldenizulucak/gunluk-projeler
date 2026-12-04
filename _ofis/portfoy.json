@@ -82,5 +82,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/butce-takip/",
   "test": "21/21 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-04",
+  "id": "markdown-not",
+  "ad": "Offline Markdown Notes (PWA)",
+  "kategori": "verimlilik",
+  "yigin": "react",
+  "ozet": "İnternetsiz çalışan, yüklenebilir Markdown not defteri (Margin): canlı önizleme, #etiket ve sıralı arama, tıklanabilir görev listeleri, geri al, .md/JSON içe-dışa aktarma; notlar IndexedDB'de, her tuşta kaydedilir.",
+  "ozet_en": "Installable offline-first Markdown notes app (PWA): live preview, #tags with ranked search, clickable task lists, undo and .md/JSON import-export, stored in IndexedDB.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS, Dexie (IndexedDB), react-markdown + remark-gfm, vite-plugin-pwa (Workbox), Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/markdown-not",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/markdown-not/",
+  "test": "30/30 geçti",
+  "durum": "yayinda"
  }
 ]

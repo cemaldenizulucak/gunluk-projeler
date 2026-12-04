@@ -69,7 +69,7 @@
    "kategori": "verimlilik",
    "ozet": "İnternetsiz çalışan not defteri; canlı Markdown önizleme, arama, telefona yüklenebilir.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, PWA (vite-plugin-pwa), IndexedDB (Dexie), react-markdown",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "react",
    "gosterir": "PWA ve çevrimdışı çalışma, IndexedDB ile kalıcı veri, Markdown işleme.",
    "ozet_en": "Offline-first Markdown notes app (PWA) with live preview, search and IndexedDB storage."

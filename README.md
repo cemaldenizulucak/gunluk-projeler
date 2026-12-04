@@ -14,6 +14,7 @@ One small but complete web app, built and shipped every day with the stacks comp
 
 | Date | Project | What it does | Tech | Live demo | Code |
 |---|---|---|---|---|---|
+| 2026-12-04 | **Offline Markdown Notes (PWA)** | Installable notes app that works without internet: live Markdown preview, #tags and ranked search, clickable task lists, undo, .md/JSON import and export | React 19, TypeScript, Vite, Tailwind CSS, Dexie (IndexedDB), react-markdown, PWA (Workbox), Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/markdown-not/) | [markdown-not](markdown-not/) |
 | 2026-12-03 | **Budget & Expense Tracker** | Income and expenses with validated forms, monthly category budgets with over-limit alerts, SVG charts, undo, CSV export and 4 currencies | Angular 22 (signals, zoneless), TypeScript, Reactive Forms, Tailwind CSS, SVG, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/butce-takip/) | [butce-takip](butce-takip/) |
 | 2026-12-02 | **Analytics Admin Dashboard** | Sales dashboard with KPI cards vs. the previous period, hand-built SVG charts, a searchable and sortable orders table, CSV export and dark mode | Angular 22 (signals, zoneless), TypeScript, Tailwind CSS, SVG, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/dashboard-sablon/) | [dashboard-sablon](dashboard-sablon/) |
 | 2026-12-01 | **Position Size & Risk Calculator** | Trade sizing from balance, risk and stop: fees included, up to 3 targets with reward:risk, margin, liquidation check, live prices and saved plans | Angular 22 (signals, zoneless), TypeScript, Reactive Forms, HttpClient + RxJS, Tailwind CSS, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/risk-hesaplayici/) | [risk-hesaplayici](risk-hesaplayici/) |
@@ -28,7 +29,7 @@ One small but complete web app, built and shipped every day with the stacks comp
 | Framework | React 19, hooks | Angular (standalone components, signals, new control flow) |
 | Build | Vite | Angular CLI (esbuild) |
 | Styling | Tailwind CSS | Tailwind CSS |
-| State / data | useReducer, Zustand, TanStack Query | signals, RxJS, HttpClient |
+| State / data | useReducer, Zustand, TanStack Query, Dexie (IndexedDB) | signals, RxJS, HttpClient |
 | Tests | Vitest + React Testing Library | Vitest (Angular unit-test builder) |
 
 ## How each project is made
