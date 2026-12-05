@@ -96,5 +96,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/markdown-not/",
   "test": "30/30 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-05",
+  "id": "cv-olusturucu",
+  "ad": "Resume Builder",
+  "kategori": "araç",
+  "yigin": "angular",
+  "ozet": "Angular CV oluşturucu (Folio): tipli Reactive Forms ve FormArray ile deneyim/eğitim (sıralama, doğrulama), 3 şablonda canlı önizleme, CV güç puanı, JSON içe/dışa aktarma ve print CSS ile A4 PDF.",
+  "ozet_en": "Resume builder in Angular with typed Reactive Forms: reorderable FormArray sections with validation, live preview in three print-ready templates, a resume strength checklist, JSON import/export and A4 PDF output.",
+  "teknoloji": "Angular 22 (signals, zoneless), TypeScript, Typed Reactive Forms, Tailwind CSS, print CSS, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/cv-olusturucu",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/cv-olusturucu/",
+  "test": "22/22 geçti",
+  "durum": "yayinda"
  }
 ]

@@ -1,0 +1,100 @@
+<a href="#editor" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">Skip to editor</a>
+
+<header class="sticky top-0 z-20 border-b border-slate-200 bg-white/85 backdrop-blur print:hidden dark:border-slate-800 dark:bg-slate-900/85">
+  <div class="mx-auto flex max-w-[1400px] flex-wrap items-center gap-2 px-4 py-3">
+    <div class="mr-auto flex items-center gap-2.5">
+      <span class="grid size-8 place-items-center rounded-lg bg-indigo-600 text-sm font-bold text-white" aria-hidden="true">F</span>
+      <div>
+        <p class="text-base leading-tight font-bold">Folio</p>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">Resume builder · saved in this browser</p>
+      </div>
+    </div>
+    <label class="btn-ghost cursor-pointer has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-indigo-500">
+      <input type="file" accept="application/json,.json" class="sr-only" (change)="importFile($event)" data-testid="import" />
+      Import
+    </label>
+    <button type="button" class="btn-ghost" (click)="exportJson()" title="Ctrl+S">Export JSON</button>
+    <button type="button" class="btn-ghost" (click)="clear()">Clear</button>
+    <button type="button" class="btn-primary" (click)="print()">Download PDF</button>
+    <button type="button" class="icon-btn" (click)="toggleTheme()" [attr.aria-label]="dark() ? 'Switch to light theme' : 'Switch to dark theme'" [attr.aria-pressed]="dark()">
+      {{ dark() ? '☀' : '☾' }}
+    </button>
+  </div>
+  <div class="flex border-t border-slate-200 lg:hidden dark:border-slate-800" role="tablist" aria-label="View">
+    <button type="button" role="tab" class="tab" [attr.aria-selected]="view() === 'edit'" (click)="view.set('edit')">Edit</button>
+    <button type="button" role="tab" class="tab" [attr.aria-selected]="view() === 'preview'" (click)="view.set('preview')">Preview</button>
+  </div>
+</header>
+
+<main class="mx-auto grid max-w-[1400px] grid-cols-[minmax(0,1fr)] gap-5 px-4 py-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] print:block print:p-0">
+  <div id="editor" class="space-y-4 lg:block print:hidden" [class.hidden]="view() !== 'edit'">
+    @if (showSample()) {
+      <div class="flex flex-wrap items-center gap-3 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm text-indigo-900 dark:border-indigo-900 dark:bg-indigo-950/50 dark:text-indigo-100" data-testid="sample-banner">
+        <p class="min-w-0 flex-1">You're editing a <strong>sample resume</strong>. Change it, or start from a blank page.</p>
+        <button type="button" class="btn-ghost !py-1" (click)="clear()">Start blank</button>
+        <button type="button" class="icon-btn" (click)="showSample.set(false)" aria-label="Dismiss">✕</button>
+      </div>
+    }
+    @if (error()) {
+      <div role="alert" class="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-200">
+        <p class="mr-auto"><strong>Import failed.</strong> {{ error() }}</p>
+        <button type="button" class="icon-btn" (click)="error.set('')" aria-label="Dismiss error">✕</button>
+      </div>
+    }
+    @if (saveFailed()) {
+      <p role="status" class="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+        Your browser is blocking storage, so changes won't survive a reload. Use Export JSON to keep a copy.
+      </p>
+    }
+
+    <section class="card" aria-labelledby="design-title">
+      <h2 id="design-title" class="card-title">Design</h2>
+      <div class="grid gap-4 sm:grid-cols-[1fr_auto]">
+        <div class="grid grid-cols-3 gap-2" role="group" aria-label="Template">
+          @for (t of templates; track t.id) {
+            <button type="button" class="tpl" [attr.aria-pressed]="settings().template === t.id" (click)="setTemplate(t.id)" [title]="t.hint">
+              <span class="block text-sm font-semibold">{{ t.label }}</span>
+              <span class="block text-[11px] leading-tight text-slate-500 dark:text-slate-400">{{ t.hint }}</span>
+            </button>
+          }
+        </div>
+        <div class="flex items-center gap-2" role="group" aria-label="Accent colour">
+          @for (a of accents; track a.value) {
+            <button type="button" class="swatch" (click)="setAccent(a.value)" [style.background]="a.value" [attr.aria-pressed]="settings().accent === a.value" [attr.aria-label]="a.label + ' accent'" [title]="a.label"></button>
+          }
+        </div>
+      </div>
+    </section>
+
+    <app-strength-card [resume]="resume()" />
+    <app-resume-editor [form]="form" />
+
+    <p class="pb-6 text-center text-xs text-slate-500 dark:text-slate-400">
+      <kbd class="kbd">Ctrl</kbd>+<kbd class="kbd">S</kbd> export JSON · <kbd class="kbd">Ctrl</kbd>+<kbd class="kbd">P</kbd> print / PDF ·
+      <button type="button" class="underline hover:text-slate-700 dark:hover:text-slate-200" (click)="loadSample()">load sample</button>
+    </p>
+  </div>
+
+  <div class="lg:block print:block" [class.hidden]="view() !== 'preview'">
+    <div class="lg:sticky lg:top-20">
+      <div class="mb-2 flex items-center justify-between text-xs text-slate-500 print:hidden dark:text-slate-400">
+        <span>Preview · A4 · {{ fileName() }}.pdf</span>
+        <span>{{ saveFailed() ? 'Not saved' : 'Saved' }}</span>
+      </div>
+      <div class="preview-scroll">
+        <app-resume-preview [resume]="resume()" [settings]="settings()" />
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="pointer-events-none fixed inset-x-0 bottom-4 z-30 flex justify-center px-4 print:hidden" aria-live="polite">
+  @if (toast(); as t) {
+    <div class="pointer-events-auto flex items-center gap-3 rounded-lg bg-slate-900 px-4 py-2.5 text-sm text-white shadow-lg dark:bg-slate-100 dark:text-slate-900" data-testid="toast">
+      <span>{{ t.text }}</span>
+      @if (t.undo) {
+        <button type="button" class="font-semibold text-indigo-300 underline dark:text-indigo-700" (click)="undo()">Undo</button>
+      }
+    </div>
+  }
+</div>

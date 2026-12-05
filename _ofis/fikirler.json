@@ -80,7 +80,7 @@
    "kategori": "araç",
    "ozet": "Formdan anında CV önizleme, 3 şablon, tarayıcıdan PDF çıktısı.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, Typed Reactive Forms, print CSS, JSON import/export",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "angular",
    "gosterir": "Tipli formlar, canlı önizleme, şablon sistemi ve yazdırma (print CSS) bilgisi.",
    "ozet_en": "Resume builder with live preview, three templates and print-to-PDF output."
