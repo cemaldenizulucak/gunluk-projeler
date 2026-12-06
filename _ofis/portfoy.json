@@ -110,5 +110,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/cv-olusturucu/",
   "test": "22/22 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-06",
+  "id": "piyasa-isi-haritasi",
+  "ad": "Crypto Market Heatmap",
+  "kategori": "finans",
+  "yigin": "react",
+  "ozet": "Canlı kripto ısı haritası (Heatfield): ilk 100 coin D3 treemap'te, boyut hacim ya da piyasa değeri, renk 1s/24s/7g değişim; piyasa genişliği özeti, coin detay paneli, ok tuşlarıyla gezinme, önbellekle çevrimdışı açılış.",
+  "ozet_en": "Live crypto market heatmap of the top 100 coins: D3 squarified treemap sized by volume or market cap and coloured by 1h/24h/7d change, with market breadth, coin details, arrow-key navigation and an offline cache.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS, D3 (d3-hierarchy treemap, d3-scale), TanStack Query, CoinGecko API, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/piyasa-isi-haritasi",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/piyasa-isi-haritasi/",
+  "test": "38/38 geçti",
+  "durum": "yayinda"
  }
 ]

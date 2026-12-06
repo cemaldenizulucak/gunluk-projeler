@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Live heatmap of the top 100 cryptocurrencies: tile size by volume or market cap, colour by 1h, 24h or 7d change. Built with React, TypeScript and D3." />
+    <title>Heatfield · Crypto Market Heatmap</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='4' y='4' width='56' height='56' rx='6' fill='%2316a34a'/><rect x='64' y='4' width='32' height='36' rx='6' fill='%23dc2626'/><rect x='64' y='44' width='32' height='52' rx='6' fill='%2322c55e'/><rect x='4' y='64' width='56' height='32' rx='6' fill='%23ef4444'/></svg>" />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        const t = JSON.parse(localStorage.getItem('heatfield:settings') || '{}').theme;
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

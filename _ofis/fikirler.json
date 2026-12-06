@@ -91,7 +91,7 @@
    "kategori": "finans",
    "ozet": "İlk 100 coinin 24s değişimi kutu haritasında; hacme göre boyut.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, D3 treemap, TanStack Query, CoinGecko API",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "react",
    "gosterir": "D3 ile veri görselleştirme, canlı kripto verisi.",
    "ozet_en": "Crypto market heatmap of the top 100 coins, sized by volume, colored by 24h change."
