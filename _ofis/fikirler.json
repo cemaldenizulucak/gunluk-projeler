@@ -102,7 +102,7 @@
    "kategori": "geliştirici",
    "ozet": "Tarayıcıda Postman benzeri: GET/POST, başlıklar, yanıt süresi, geçmiş.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, React Hook Form + Zod, Fetch API",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "react",
    "gosterir": "Form + şema doğrulama (Zod), Fetch API, istek geçmişi.",
    "ozet_en": "Mini in-browser API client: methods, headers, response time and history."

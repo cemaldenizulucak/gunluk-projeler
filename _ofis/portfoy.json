@@ -124,5 +124,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/piyasa-isi-haritasi/",
   "test": "38/38 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-07",
+  "id": "api-istemci",
+  "ad": "Mini API Client",
+  "kategori": "geliştirici",
+  "yigin": "react",
+  "ozet": "Tarayıcıda çalışan API istemcisi (Pingbox): URL ile iki yönlü senkron parametre tablosu, başlıklar, {{değişkenler}}, React Hook Form + Zod ile göndermeden önce doğrulama, renklendirilmiş JSON cevap, süre/boyut, iptal ve zaman aşımı, aranabilir geçmiş, cURL içe/dışa aktarma.",
+  "ozet_en": "In-browser API client with a params table synced to the URL, headers, {{variables}}, React Hook Form + Zod validation before sending, highlighted JSON responses with timing and size, cancel/timeout, searchable history and cURL import/export.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS, React Hook Form, Zod, Fetch API + AbortController, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/api-istemci",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/api-istemci/",
+  "test": "46/46 geçti",
+  "durum": "yayinda"
  }
 ]

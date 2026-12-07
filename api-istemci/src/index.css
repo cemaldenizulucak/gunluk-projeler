@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode so the user can override the system setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+body {
+  @apply bg-slate-100 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+/* Component classes live in the components layer so utilities (w-28, px-2 …) can override them. */
+@layer components {
+.field {
+  @apply w-full min-w-0 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm outline-none placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-slate-700 dark:bg-slate-900 dark:placeholder:text-slate-500;
+}
+.field[aria-invalid='true'] {
+  @apply border-rose-500 focus:border-rose-500 focus:ring-rose-500/30;
+}
+.btn {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-teal-500 disabled:cursor-not-allowed disabled:opacity-50;
+}
+.btn-primary {
+  @apply bg-teal-600 text-white hover:bg-teal-700 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400;
+}
+.btn-ghost {
+  @apply text-slate-600 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800;
+}
+.card {
+  @apply rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900;
+}
+.tok-key {
+  @apply text-sky-700 dark:text-sky-300;
+}
+.tok-string {
+  @apply text-emerald-700 dark:text-emerald-300;
+}
+.tok-number {
+  @apply text-amber-700 dark:text-amber-300;
+}
+.tok-boolean,
+.tok-null {
+  @apply text-violet-700 dark:text-violet-300;
+}
+.tok-punct {
+  @apply text-slate-400 dark:text-slate-500;
+}
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spinner {
+  animation: spin 0.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 3s;
+  }
+}
