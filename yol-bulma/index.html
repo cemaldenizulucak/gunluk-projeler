@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pathfinder Lab: draw walls and heavy cells on a grid, then watch A*, Dijkstra, BFS and Greedy best-first search find a path. Built with React, TypeScript, Zustand and Canvas." />
+    <title>Pathfinder Lab · Pathfinding Visualizer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='10' fill='%230d9488'/><path d='M10 30V20h10V10h10' stroke='%23fbbf24' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        const t = (JSON.parse(localStorage.getItem('pathfinder-lab:v1') || '{}') || {}).theme;
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

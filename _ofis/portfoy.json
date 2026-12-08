@@ -138,5 +138,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/api-istemci/",
   "test": "46/46 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-08",
+  "id": "yol-bulma",
+  "ad": "Pathfinding Visualizer",
+  "kategori": "eğitim",
+  "yigin": "react",
+  "ozet": "Izgaraya duvar ve ağır hücre çizip A*, Dijkstra, BFS ve Greedy aramasını Canvas üzerinde hücre hücre izleme: oynat/duraklat/adım, düzenleyince anında yeniden hesap, dört algoritmayı karşılaştırma tablosu, tohumlu labirent, link ile tahta paylaşma, tam klavye kontrolü.",
+  "ozet_en": "Pathfinding visualizer: draw walls and heavy cells, then watch A*, Dijkstra, BFS and Greedy search on a Canvas with play/pause/step, live re-runs, a compare-all table, seeded mazes and shareable board links.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS, Zustand, Canvas 2D, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/yol-bulma",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/yol-bulma/",
+  "test": "68/68 geçti",
+  "durum": "yayinda"
  }
 ]

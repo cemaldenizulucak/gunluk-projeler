@@ -113,7 +113,7 @@
    "kategori": "eğitim",
    "ozet": "Izgarada duvar çiz; A*, Dijkstra ve BFS'in yol aramasını izle.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, graph algorithms (A*, Dijkstra, BFS), Canvas",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "react",
    "gosterir": "Graf algoritmaları (A*, Dijkstra, BFS), Canvas ile performanslı çizim.",
    "ozet_en": "Pathfinding visualizer for A*, Dijkstra and BFS on a drawable grid."
