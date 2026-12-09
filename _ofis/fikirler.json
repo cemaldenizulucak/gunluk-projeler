@@ -124,7 +124,7 @@
    "kategori": "oyun",
    "ozet": "Bulmaca üretici, ipucu, hata işaretleme ve tek tuşla çözücü (backtracking).",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, backtracking solver in TS, Web Worker",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "react",
    "gosterir": "Geri izleme (backtracking) algoritması, Web Worker ile arka plan hesabı.",
    "ozet_en": "Sudoku with puzzle generator, hints, error marking and a backtracking solver."

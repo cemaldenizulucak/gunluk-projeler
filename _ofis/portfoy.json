@@ -152,5 +152,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/yol-bulma/",
   "test": "68/68 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-09",
+  "id": "sudoku",
+  "ad": "Sudoku with Solver",
+  "kategori": "oyun",
+  "yigin": "react",
+  "ozet": "Dört seviyede tek çözümlü, tohumlu bulmaca üretici; kalem notları, nedenini söyleyen ipuçları, hata ve çakışma işaretleme, geri al/ileri al, kendi bulmacanı girip doğrulatma, link ile paylaşma ve Web Worker içinde geri izlemeli (MRV) çözücü.",
+  "ozet_en": "Sudoku with a seeded generator (4 levels, unique solutions), pencil notes, explained hints, mistake marking, undo/redo, custom puzzles, shareable links and a backtracking solver running in a Web Worker.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS, Web Worker, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/sudoku",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/sudoku/",
+  "test": "67/67 geçti",
+  "durum": "yayinda"
  }
 ]
