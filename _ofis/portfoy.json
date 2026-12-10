@@ -166,5 +166,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/sudoku/",
   "test": "67/67 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-10",
+  "id": "github-profil",
+  "ad": "GitHub Profile Viewer",
+  "kategori": "veri",
+  "yigin": "react",
+  "ozet": "Kullanıcı adı ya da GitHub linkiyle arama; profil kartı, tüm public repolar (arama, dil filtresi, 5 sıralama, filtreler URL'de paylaşılabilir), dil dağılımı pasta grafiği (tıklayınca listeyi süzer), en çok yıldızlılar, yıllara göre repo grafiği; API limitini gösteren, önbellekli, hata/boş durum ekranlı.",
+  "ozet_en": "GitHub profile viewer: profile card, every public repo with search, language filter and sort kept in the URL, a clickable language chart, top-starred repos, repos per year, rate-limit aware caching and clear error states.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS, TanStack Query, React Router, Recharts, GitHub REST API, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/github-profil",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/github-profil/",
+  "test": "67/67 geçti",
+  "durum": "yayinda"
  }
 ]

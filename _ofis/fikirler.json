@@ -135,7 +135,7 @@
    "kategori": "veri",
    "ozet": "Kullanıcı adı gir: repo listesi, dil dağılımı grafiği, en çok yıldızlılar.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, TanStack Query, React Router, GitHub REST API, Recharts",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "react",
    "gosterir": "GitHub API, router, dil dağılımı grafiği.",
    "ozet_en": "GitHub profile viewer with repo list, language chart and top-starred repos."
