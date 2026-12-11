@@ -1,0 +1,210 @@
+<div class="mx-auto flex min-h-dvh max-w-7xl flex-col gap-4 p-3 sm:p-5">
+  <header class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="grid size-10 shrink-0 place-items-center rounded-xl whitespace-nowrap bg-indigo-600 font-mono text-lg font-bold text-white shadow-sm" aria-hidden="true">{{ '{ }' }}</div>
+      <div>
+        <h1 class="text-lg leading-tight font-bold">JSON Lens</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Format, validate, repair and explore JSON. Nothing leaves your browser.</p>
+      </div>
+    </div>
+    <button type="button" class="btn" (click)="dark.set(!dark())" [attr.aria-label]="dark() ? 'Switch to light theme' : 'Switch to dark theme'">
+      {{ dark() ? '☀️ Light' : '🌙 Dark' }}
+    </button>
+  </header>
+
+  <main class="grid flex-1 gap-4 lg:grid-cols-2">
+    <!-- INPUT -->
+    <section class="card flex min-w-0 flex-col gap-3" aria-labelledby="input-title">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="input-title" class="card-title !mb-0">Input</h2>
+        <div class="flex flex-wrap gap-1.5">
+          <label class="btn cursor-pointer">
+            Open file
+            <input #file type="file" accept=".json,application/json,text/plain" class="sr-only" (change)="openFile(file)" />
+          </label>
+          <button type="button" class="btn" (click)="loadSample('small')">Sample</button>
+          <button type="button" class="btn" (click)="loadSample('broken')">Broken sample</button>
+          <button type="button" class="btn" (click)="loadSample('large')" title="10,000 records to try virtual scrolling">Large (10k)</button>
+          <button type="button" class="btn" (click)="clear()" [disabled]="!text()">Clear</button>
+        </div>
+      </div>
+
+      <div
+        class="relative flex h-[60vh] min-h-72 overflow-hidden rounded-lg border bg-slate-50 font-mono text-[13px] leading-5 dark:bg-slate-950"
+        [class]="dragging() ? 'border-indigo-500 ring-2 ring-indigo-500' : error() ? 'border-rose-400 dark:border-rose-700' : 'border-slate-200 dark:border-slate-800'"
+        (dragover)="$event.preventDefault(); dragging.set(true)"
+        (dragleave)="dragging.set(false)"
+        (drop)="onDrop($event)"
+      >
+        <pre
+          #gutter
+          aria-hidden="true"
+          class="w-12 shrink-0 overflow-hidden border-r border-slate-200 bg-slate-100 py-2 pr-2 text-right text-slate-400 select-none dark:border-slate-800 dark:bg-slate-900"
+          >{{ gutterText() }}</pre
+        >
+        <textarea
+          #editor
+          id="editor"
+          class="flex-1 resize-none bg-transparent p-2 whitespace-pre outline-none"
+          spellcheck="false"
+          autocomplete="off"
+          aria-label="JSON input"
+          [attr.aria-invalid]="!!error()"
+          aria-describedby="input-status"
+          placeholder="Paste JSON here, open a file or drop one on this box"
+          [value]="text()"
+          (input)="onInput(editor.value)"
+          (scroll)="syncGutter()"
+        ></textarea>
+        @if (dragging()) {
+          <div class="pointer-events-none absolute inset-0 grid place-items-center bg-indigo-50/80 font-sans text-sm font-semibold text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-200">
+            Drop a .json file
+          </div>
+        }
+      </div>
+
+      <div id="input-status" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm" data-testid="input-status">
+        @if (!text().trim()) {
+          <span class="text-slate-500">Empty: paste some JSON to start.</span>
+        } @else if (pending()) {
+          <span class="text-slate-500">Checking…</span>
+        } @else if (error()) {
+          <span class="font-semibold text-rose-600 dark:text-rose-400">✕ Invalid JSON</span>
+        } @else {
+          <span class="font-semibold text-emerald-600 dark:text-emerald-400">✓ Valid JSON</span>
+        }
+        <span class="text-slate-500">{{ lineCount() }} lines · {{ formatBytes(inputBytes()) }}</span>
+        <span class="text-slate-400 max-sm:hidden">Ctrl+Shift+F format · Ctrl+Shift+M minify</span>
+      </div>
+
+      @if (error(); as e) {
+        <div class="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm dark:border-rose-900 dark:bg-rose-950/50" role="alert" data-testid="error">
+          <p class="font-semibold text-rose-800 dark:text-rose-200">Line {{ e.line }}, column {{ e.column }}: {{ e.message }}</p>
+          @if (errorExcerpt(); as lines) {
+            <pre class="mt-2 overflow-x-auto rounded bg-white p-2 font-mono text-xs leading-5 dark:bg-slate-950">@for (l of lines; track l.no) {<span class="text-slate-400">{{ l.no }} │ </span>{{ l.text }}
+}<span class="text-rose-600">{{ ' '.repeat(String(e.line).length) }} │ {{ ' '.repeat(e.column - 1) }}^</span></pre>
+          }
+          <div class="mt-2 flex flex-wrap gap-2">
+            <button type="button" class="btn" (click)="goToError()">Go to error</button>
+            @if (repair(); as r) {
+              <button type="button" class="btn btn-primary" (click)="applyRepair()" [title]="r.changes.join(', ')">
+                Auto-repair ({{ r.changes.length }} {{ r.changes.length === 1 ? 'fix' : 'fixes' }})
+              </button>
+            }
+          </div>
+        </div>
+      }
+      @if (duplicates().length) {
+        <div class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950/50 dark:text-amber-100" data-testid="duplicates">
+          Duplicate keys (the last one wins): <code class="font-mono">{{ duplicates().slice(0, 5).join(', ') }}</code>
+          @if (duplicates().length > 5) { and {{ duplicates().length - 5 }} more }
+        </div>
+      }
+    </section>
+
+    <!-- RESULT -->
+    <section class="card flex min-w-0 flex-col gap-3" aria-label="Result">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex rounded-lg bg-slate-100 p-1 dark:bg-slate-800" role="tablist" aria-label="View">
+          <button type="button" role="tab" class="tab" [attr.aria-selected]="tab() === 'tree'" [class.tab-on]="tab() === 'tree'" (click)="tab.set('tree')">Tree</button>
+          <button type="button" role="tab" class="tab" [attr.aria-selected]="tab() === 'output'" [class.tab-on]="tab() === 'output'" (click)="tab.set('output')">Formatted</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-sm">
+          <label class="flex items-center gap-1.5">
+            <span class="text-slate-500">Indent</span>
+            <select class="field py-1" [value]="String(indent())" (change)="setIndent($any($event.target).value)" aria-label="Indent">
+              <option value="2">2 spaces</option>
+              <option value="4">4 spaces</option>
+              <option value="tab">Tab</option>
+            </select>
+          </label>
+          <label class="flex items-center gap-1.5 px-1">
+            <input type="checkbox" class="accent-indigo-600" [checked]="sortKeys()" (change)="sortKeys.set(!sortKeys())" />
+            Sort keys
+          </label>
+        </div>
+      </div>
+
+      @if (value() === undefined) {
+        <div class="grid h-[60vh] min-h-72 place-items-center rounded-lg border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 dark:border-slate-700" data-testid="empty">
+          @if (error()) {
+            <p>Fix the error on the left to see the tree.<br />Tip: “Auto-repair” handles comments, trailing commas, single quotes and unquoted keys.</p>
+          } @else {
+            <p>Nothing to show yet. Paste JSON, open a file or load a sample.</p>
+          }
+        </div>
+      } @else if (tab() === 'tree') {
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div class="relative min-w-40 flex-1">
+            <input
+              type="search"
+              class="field w-full"
+              placeholder="Search keys and values"
+              aria-label="Search keys and values"
+              [value]="query()"
+              (input)="query.set($any($event.target).value)"
+              (keydown)="onSearchKey($event)"
+            />
+          </div>
+          @if (searchResult(); as s) {
+            @if (query().trim()) {
+              <span class="text-sm text-slate-500 tabular-nums" aria-live="polite" data-testid="match-count">
+                {{ s.ordered.length ? (matchIndex() + 1 > 0 ? matchIndex() + 1 + ' / ' : '') + s.ordered.length + (s.truncated ? '+' : '') + ' matches' : 'No matches' }}
+              </span>
+              <button type="button" class="btn px-2" (click)="stepMatch(-1)" [disabled]="!s.ordered.length" aria-label="Previous match">↑</button>
+              <button type="button" class="btn px-2" (click)="stepMatch(1)" [disabled]="!s.ordered.length" aria-label="Next match">↓</button>
+            }
+          }
+          <button type="button" class="btn" (click)="expandAll()">Expand all</button>
+          <button type="button" class="btn" (click)="collapseAll()">Collapse</button>
+        </div>
+
+        <app-json-tree [rows]="rows()" [active]="selected()" [query]="query()" (select)="selected.set($event)" (toggle)="toggle($event)" (setOpen)="setOpen($event)" />
+
+        @if (selectedInfo(); as info) {
+          <div class="rounded-lg border border-slate-200 p-3 text-sm dark:border-slate-800" data-testid="details">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-semibold text-slate-600 uppercase dark:bg-slate-800 dark:text-slate-300">{{ info.kind }}</span>
+              <code class="min-w-0 flex-1 truncate font-mono" data-testid="path" [title]="info.path">{{ info.path }}</code>
+              <button type="button" class="btn" (click)="copy(info.path, 'path')">Copy path</button>
+              <button type="button" class="btn" (click)="copy(info.js, 'JS accessor')" [title]="info.js">Copy JS</button>
+              <button type="button" class="btn" (click)="copy(info.copy, 'value')">Copy value</button>
+            </div>
+            <pre class="mt-2 max-h-28 overflow-auto rounded bg-slate-50 p-2 font-mono text-xs whitespace-pre-wrap dark:bg-slate-950">{{ info.text }}</pre>
+          </div>
+        }
+      } @else {
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="btn btn-primary" (click)="formatInput()">Format input</button>
+          <button type="button" class="btn" (click)="minifyInput()">Minify input</button>
+          <button type="button" class="btn" (click)="copy(output(), 'formatted JSON')">Copy</button>
+          <button type="button" class="btn" (click)="copy(minified(), 'minified JSON')">Copy minified</button>
+          <button type="button" class="btn" (click)="download()">Download</button>
+        </div>
+        <pre class="h-[60vh] min-h-72 overflow-auto rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-[13px] leading-5 dark:border-slate-800 dark:bg-slate-950" data-testid="output" tabindex="0" aria-label="Formatted JSON">{{ output() }}</pre>
+      }
+
+      @if (stats(); as s) {
+        <dl class="grid grid-cols-3 gap-2 text-center text-xs sm:grid-cols-6" data-testid="stats">
+          <div class="stat"><dt>Keys</dt><dd>{{ s.keys }}</dd></div>
+          <div class="stat"><dt>Objects</dt><dd>{{ s.objects }}</dd></div>
+          <div class="stat"><dt>Arrays</dt><dd>{{ s.arrays }}</dd></div>
+          <div class="stat"><dt>Depth</dt><dd>{{ s.maxDepth }}</dd></div>
+          <div class="stat"><dt>Size</dt><dd>{{ sizes()?.input }}</dd></div>
+          <div class="stat"><dt>Minified</dt><dd>{{ sizes()?.minified }}</dd></div>
+        </dl>
+      }
+    </section>
+  </main>
+
+  <footer class="pb-2 text-center text-xs text-slate-500">
+    Built with Angular signals and CDK virtual scroll ·
+    <a class="underline hover:text-indigo-600" href="https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/json-bicimlendirici">Source</a>
+  </footer>
+
+  <div class="pointer-events-none fixed inset-x-0 bottom-4 flex justify-center" aria-live="polite" role="status">
+    @if (status()) {
+      <div class="rounded-lg bg-slate-900 px-4 py-2 text-sm text-white shadow-lg dark:bg-slate-100 dark:text-slate-900" data-testid="toast">{{ status() }}</div>
+    }
+  </div>
+</div>

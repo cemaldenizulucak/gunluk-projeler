@@ -14,6 +14,7 @@ One small but complete web app, built and shipped every day with the stacks comp
 
 | Date | Project | What it does | Tech | Live demo | Code |
 |---|---|---|---|---|---|
+| 2026-12-11 | **JSON Formatter & Viewer** | Paste or drop JSON: exact line/column errors with hints, one-click repair of comments, trailing commas and single quotes, beautify/minify/sort keys, a searchable keyboard-driven tree with JSONPath copy, virtual scrolling for 10k+ records | Angular 22 (signals, zoneless), TypeScript, Angular CDK, Tailwind CSS, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/json-bicimlendirici/) | [json-bicimlendirici](json-bicimlendirici/) |
 | 2026-12-10 | **GitHub Profile Viewer** | Search any GitHub user: profile card, all public repos with search/filter/sort kept in the URL, language donut (click to filter), top-starred repos, repos per year, rate-limit aware caching and clear error states | React 19, TypeScript, Vite, Tailwind CSS, TanStack Query, React Router, Recharts, GitHub REST API, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/github-profil/) | [github-profil](github-profil/) |
 | 2026-12-09 | **Sudoku with Solver** | Seeded puzzle generator with 4 levels and unique solutions, pencil notes, explained hints, mistake marking, undo/redo, your own puzzles, shareable links and a backtracking solver in a Web Worker | React 19, TypeScript, Vite, Tailwind CSS, Web Worker, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/sudoku/) | [sudoku](sudoku/) |
 | 2026-12-08 | **Pathfinding Visualizer** | Draw walls and heavy cells, then watch A*, Dijkstra, BFS and Greedy search on a Canvas: play/pause/step, live re-run on edit, compare-all table, seeded mazes, shareable board links, full keyboard control | React 19, TypeScript, Vite, Tailwind CSS, Zustand, Canvas, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/yol-bulma/) | [yol-bulma](yol-bulma/) |
@@ -35,7 +36,7 @@ One small but complete web app, built and shipped every day with the stacks comp
 | Framework | React 19, hooks | Angular (standalone components, signals, new control flow) |
 | Build | Vite | Angular CLI (esbuild) |
 | Styling | Tailwind CSS | Tailwind CSS |
-| State / data | useReducer, Zustand, TanStack Query, Dexie (IndexedDB), React Hook Form + Zod | signals, RxJS, HttpClient |
+| State / data | useReducer, Zustand, TanStack Query, Dexie (IndexedDB), React Hook Form + Zod | signals, RxJS, HttpClient, Angular CDK |
 | Tests | Vitest + React Testing Library | Vitest (Angular unit-test builder) |
 
 ## How each project is made

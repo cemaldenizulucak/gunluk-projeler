@@ -180,5 +180,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/github-profil/",
   "test": "67/67 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-11",
+  "id": "json-bicimlendirici",
+  "ad": "JSON Formatter & Viewer",
+  "kategori": "geliştirici",
+  "yigin": "angular",
+  "ozet": "JSON Lens: hatanın satır/sütununu ve nedenini gösteren kendi ayrıştırıcısı, yorum/sondaki virgül/tek tırnak/tırnaksız anahtar için tek tık onarım, güzelleştir/küçült/anahtar sırala, aranabilir ağaç (eşleşmeleri açar, adım adım gezer), JSONPath ve JS yolu kopyalama, CDK sanal kaydırma ile 10.000 kayıtta akıcı, tam klavye kontrolü.",
+  "ozet_en": "JSON formatter and tree viewer: exact line/column errors with hints, one-click repair of almost-JSON, beautify/minify/sort keys, searchable keyboard-friendly tree with JSONPath copy, and CDK virtual scrolling that stays fast on 10,000 records.",
+  "teknoloji": "Angular 22 (signals, zoneless), TypeScript, Angular CDK virtual scroll, Tailwind CSS, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/json-bicimlendirici",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/json-bicimlendirici/",
+  "test": "55/55 geçti",
+  "durum": "yayinda"
  }
 ]

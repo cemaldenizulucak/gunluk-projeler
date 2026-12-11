@@ -146,10 +146,11 @@
    "kategori": "geliştirici",
    "ozet": "JSON yapıştır: hata satırını göster, ağaç görünümü, küçült/güzelleştir, yol kopyala.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, recursive tree component, CDK virtual scroll",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "angular",
    "gosterir": "Özyinelemeli (recursive) bileşen, sanal kaydırma ile büyük veri, hata yakalama.",
-   "ozet_en": "JSON formatter and tree viewer with error locations, minify/beautify and path copy."
+   "ozet_en": "JSON formatter and tree viewer with error locations, minify/beautify and path copy.",
+   "tarih": "2026-12-11"
   },
   {
    "id": "aliskanlik-takip",
