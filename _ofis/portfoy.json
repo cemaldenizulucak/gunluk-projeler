@@ -194,5 +194,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/json-bicimlendirici/",
   "test": "55/55 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-12",
+  "id": "aliskanlik-takip",
+  "ad": "Habit Tracker",
+  "kategori": "verimlilik",
+  "yigin": "react",
+  "ozet": "Steady: esnek takvimli alışkanlıklar (her gün / hafta içi / seçili günler), ilerleme halkalı bugün listesi, izin günlerini atlayan adil seri, en iyi seri ve 30 günlük oran, klavyeyle gezilen 12 aylık SVG ısı haritası (hepsi ya da tek alışkanlık, tıklayınca geçmiş günü düzeltir), arşiv, geri alma, Zod ile doğrulanan JSON yedek.",
+  "ozet_en": "Habit tracker with flexible schedules, fair streaks that skip days off, 30-day completion rates and a keyboard-friendly 12-month SVG heatmap; saved on the device with Zustand persist and Zod-validated JSON backup.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS, Zustand (persist), Zod, SVG, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/aliskanlik-takip",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/aliskanlik-takip/",
+  "test": "42/42 geçti",
+  "durum": "yayinda"
  }
 ]

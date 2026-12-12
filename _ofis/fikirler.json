@@ -158,7 +158,7 @@
    "kategori": "verimlilik",
    "ozet": "Günlük alışkanlık işaretleme, seri (streak) sayacı, GitHub tarzı ısı haritası.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Zustand persist, SVG heatmap",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "react",
    "gosterir": "Kalıcı durum, tarih hesapları ve SVG ile ısı haritası çizimi.",
    "ozet_en": "Habit tracker with streaks and a contribution-style heatmap."
