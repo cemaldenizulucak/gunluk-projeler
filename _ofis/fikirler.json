@@ -169,7 +169,7 @@
    "kategori": "finans",
    "ozet": "Canlı kurlarla çevirici, favori çiftler, son 30 günün grafiği.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, HttpClient + RxJS, Frankfurter API, chart",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "angular",
    "gosterir": "HttpClient + RxJS ile gerçek API verisi, hata/yükleniyor durumları, grafik.",
    "ozet_en": "Currency converter with live rates, favourite pairs and a 30-day history chart."

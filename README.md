@@ -14,6 +14,7 @@ One small but complete web app, built and shipped every day with the stacks comp
 
 | Date | Project | What it does | Tech | Live demo | Code |
 |---|---|---|---|---|---|
+| 2026-12-13 | **Currency Converter** | Live ECB rates for about 30 currencies: every cross rate from one request, both-direction rates, saved pairs, a 1W–1Y SVG history chart with low/high/change and keyboard reading, offline fallback to saved rates, shareable links and shortcuts | Angular 22 (signals, rxResource, zoneless), TypeScript, HttpClient + RxJS, Tailwind CSS, Frankfurter API, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/doviz-cevirici/) | [doviz-cevirici](doviz-cevirici/) |
 | 2026-12-12 | **Habit Tracker** | Habits with flexible schedules: today checklist with progress ring, fair streaks that skip days off, best streak and 30-day rate, a keyboard-driven 12-month SVG heatmap (all habits or one), undo, archive and Zod-validated JSON backup | React 19, TypeScript, Vite, Tailwind CSS, Zustand (persist), Zod, SVG, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/aliskanlik-takip/) | [aliskanlik-takip](aliskanlik-takip/) |
 | 2026-12-11 | **JSON Formatter & Viewer** | Paste or drop JSON: exact line/column errors with hints, one-click repair of comments, trailing commas and single quotes, beautify/minify/sort keys, a searchable keyboard-driven tree with JSONPath copy, virtual scrolling for 10k+ records | Angular 22 (signals, zoneless), TypeScript, Angular CDK, Tailwind CSS, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/json-bicimlendirici/) | [json-bicimlendirici](json-bicimlendirici/) |
 | 2026-12-10 | **GitHub Profile Viewer** | Search any GitHub user: profile card, all public repos with search/filter/sort kept in the URL, language donut (click to filter), top-starred repos, repos per year, rate-limit aware caching and clear error states | React 19, TypeScript, Vite, Tailwind CSS, TanStack Query, React Router, Recharts, GitHub REST API, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/github-profil/) | [github-profil](github-profil/) |
@@ -37,7 +38,7 @@ One small but complete web app, built and shipped every day with the stacks comp
 | Framework | React 19, hooks | Angular (standalone components, signals, new control flow) |
 | Build | Vite | Angular CLI (esbuild) |
 | Styling | Tailwind CSS | Tailwind CSS |
-| State / data | useReducer, Zustand, TanStack Query, Dexie (IndexedDB), React Hook Form + Zod | signals, RxJS, HttpClient, Angular CDK |
+| State / data | useReducer, Zustand, TanStack Query, Dexie (IndexedDB), React Hook Form + Zod | signals, rxResource, RxJS, HttpClient, Angular CDK |
 | Tests | Vitest + React Testing Library | Vitest (Angular unit-test builder) |
 
 ## How each project is made

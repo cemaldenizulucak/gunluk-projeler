@@ -1,0 +1,55 @@
+<header
+  class="border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-900/80"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+    <div class="flex items-center gap-2">
+      <span
+        class="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-lg font-bold text-white"
+        aria-hidden="true"
+        >¤</span
+      >
+      <div>
+        <h1 class="text-lg leading-tight font-bold">Exchange Desk</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          Currency converter with ECB reference rates
+        </p>
+      </div>
+    </div>
+    <button
+      type="button"
+      class="btn"
+      (click)="toggleTheme()"
+      [attr.aria-pressed]="dark()"
+      aria-label="Dark mode"
+    >
+      <span aria-hidden="true">{{ dark() ? '☀' : '☾' }}</span>
+      <span class="hidden sm:inline">{{ dark() ? 'Light' : 'Dark' }}</span>
+    </button>
+  </div>
+</header>
+
+<main class="mx-auto grid max-w-6xl gap-4 px-4 py-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+  <div class="grid min-w-0 gap-4">
+    <app-converter-card />
+    <app-history-chart />
+  </div>
+  <aside class="grid min-w-0 content-start gap-4">
+    <app-favorites-list />
+    <app-quick-table />
+  </aside>
+</main>
+
+<footer class="mx-auto max-w-6xl px-4 pb-8 text-xs text-slate-500 dark:text-slate-400">
+  <p>
+    Shortcuts: <kbd class="kbd">/</kbd> amount · <kbd class="kbd">S</kbd> swap ·
+    <kbd class="kbd">F</kbd> save pair. Data:
+    <a
+      class="underline hover:text-indigo-600"
+      href="https://frankfurter.dev"
+      target="_blank"
+      rel="noopener"
+      >Frankfurter</a
+    >
+    (European Central Bank). Rates are for information, not for trading.
+  </p>
+</footer>

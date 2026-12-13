@@ -208,5 +208,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/aliskanlik-takip/",
   "test": "42/42 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-13",
+  "id": "doviz-cevirici",
+  "ad": "Currency Converter",
+  "kategori": "finans",
+  "yigin": "angular",
+  "ozet": "Döviz çevirici (Angular + signals + rxResource): canlı ECB kurları, tek istekle tüm çapraz kurlar, kayıtlı çiftler, 1H/30G/3A/1Y SVG geçmiş grafiği (klavyeyle okunur), çevrimdışı yedek kurlar, paylaşılabilir link.",
+  "ozet_en": "Angular currency converter with live ECB rates, cross rates from a single request, saved pairs, a keyboard-readable 1W–1Y history chart, offline fallback and shareable links.",
+  "teknoloji": "Angular 22 (signals, rxResource, zoneless), TypeScript, HttpClient + RxJS, Tailwind CSS 4, SVG, Frankfurter API, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/doviz-cevirici",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/doviz-cevirici/",
+  "test": "49/49 geçti",
+  "durum": "yayinda"
  }
 ]
