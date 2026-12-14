@@ -180,10 +180,11 @@
    "kategori": "tasarım",
    "ozet": "Kalem, şekil, silgi, geri al/yinele, PNG kaydetme.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Canvas API, command pattern (undo/redo)",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "react",
    "gosterir": "Canvas API, komut deseni (command pattern) ile geri al/yinele.",
-   "ozet_en": "Whiteboard drawing app with shapes, eraser, undo/redo and PNG export."
+   "ozet_en": "Whiteboard drawing app with shapes, eraser, undo/redo and PNG export.",
+   "tarih": "2026-12-14"
   },
   {
    "id": "tarif-defteri",

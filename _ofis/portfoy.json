@@ -222,5 +222,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/doviz-cevirici/",
   "test": "49/49 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-14",
+  "id": "cizim-tahtasi",
+  "ad": "Whiteboard / Drawing App",
+  "kategori": "tasarım",
+  "yigin": "react",
+  "ozet": "Inkboard: kalem, çizgi, ok, dikdörtgen, elips ve nesne silgisi (Shift ile kare/daire/45°), seç-taşı-renk değiştir, ok tuşlarıyla kaydırma, komut deseniyle her işlemde geri al/yinele, temaya uyan renkler, otomatik kayıt, içeriğe kırpılmış 2× PNG ve Zod ile doğrulanan JSON aç/kaydet, klavyeyle gezilen şekil listesi.",
+  "ozet_en": "Canvas whiteboard with pen, shapes, arrows and a stroke eraser; move, recolour and nudge shapes, undo/redo every action via the command pattern, autosave, PNG export and validated JSON files.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS, Canvas API, Zod, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/cizim-tahtasi",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/cizim-tahtasi/",
+  "test": "41/41 geçti",
+  "durum": "yayinda"
  }
 ]
