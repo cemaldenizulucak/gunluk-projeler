@@ -192,7 +192,7 @@
    "kategori": "yaşam",
    "ozet": "Tarif ekle, malzemeyle ara, porsiyona göre ölçü çarpanı, alışveriş listesi.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, Angular Router, IndexedDB, Reactive Forms",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "angular",
    "gosterir": "Router, IndexedDB ile kalıcı veri, porsiyon hesabı.",
    "ozet_en": "Recipe box with ingredient search, serving scaler and shopping list."

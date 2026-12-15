@@ -236,5 +236,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/cizim-tahtasi/",
   "test": "41/41 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-15",
+  "id": "tarif-defteri",
+  "ad": "Recipe Box",
+  "kategori": "yaşam",
+  "yigin": "angular",
+  "ozet": "Tarif defteri: 'mutfağımda ne var' ile elindeki malzemeye göre sıralama ve eksik listesi, porsiyona göre ölçü çarpanı (½ ⅓ gibi mutfak kesirleri), '1 1/2 cups flour' satırlarını anlayan form, tarifler ve birimler arası toplanan alışveriş listesi, IndexedDB kayıt, geri al, JSON yedek.",
+  "ozet_en": "Recipe box in IndexedDB: rank recipes by the ingredients you have, scale servings with kitchen fractions, and build a shopping list merged across recipes and units.",
+  "teknoloji": "Angular 22 (signals, router, zoneless), TypeScript, Typed Reactive Forms, IndexedDB, Tailwind CSS, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/tarif-defteri",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/tarif-defteri/",
+  "test": "40/40 geçti",
+  "durum": "yayinda"
  }
 ]
