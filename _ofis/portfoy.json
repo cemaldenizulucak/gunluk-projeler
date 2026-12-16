@@ -250,5 +250,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/tarif-defteri/",
   "test": "40/40 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-16",
+  "id": "algoritma-gorsel",
+  "ad": "Sorting Algorithm Visualizer",
+  "kategori": "eğitim",
+  "yigin": "react",
+  "ozet": "Sıralama görselleştirici: bubble, selection, insertion, merge, quick, heap; generator ile her karşılaştırma/swap/yazma adımı kaydediliyor, ileri-geri adım ve kaydırma, sözde kod satırı vurgusu, canlı sayaçlar; Race modunda aynı tohumlu dizide yarış ve sonuç tablosu; elle sayı girişi, paylaşılabilir link.",
+  "ozet_en": "Sorting visualizer: step forwards and back through six algorithms with highlighted pseudocode and live counters, or race them on the same seeded array.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS, generator functions, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/algoritma-gorsel",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/algoritma-gorsel/",
+  "test": "66/66 geçti",
+  "durum": "yayinda"
  }
 ]

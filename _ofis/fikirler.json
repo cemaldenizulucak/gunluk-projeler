@@ -203,7 +203,7 @@
    "kategori": "eğitim",
    "ozet": "Bubble, merge, quick, heap sıralamayı adım adım animasyonla karşılaştırma.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, async generators, Framer Motion",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "react",
    "gosterir": "Algoritma bilgisi, async generator ile adım adım animasyon.",
    "ozet_en": "Sorting algorithm visualizer comparing bubble, merge, quick and heap sort step by step."
