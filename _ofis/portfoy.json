@@ -264,5 +264,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/algoritma-gorsel/",
   "test": "66/66 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-17",
+  "id": "gorev-listesi-pro",
+  "ad": "Task List Pro",
+  "kategori": "verimlilik",
+  "yigin": "angular",
+  "ozet": "Klavyeyle yönetilen, erişilebilir görev listesi (Angular + NgRx SignalStore): tek satırda öncelik/tarih/etiket ayrıştıran hızlı ekleme, akıllı görünümler, filtre ve sıralama, tam kısayol seti, geri al, ARIA duyuruları, odak tuzaklı pencereler, JSON yedek.",
+  "ozet_en": "Keyboard-first, accessible task list in Angular with NgRx SignalStore: quick-add syntax for priority, due date and tags, smart views, filters, full shortcuts, undo, ARIA live announcements and JSON backup.",
+  "teknoloji": "Angular 22 (signals, zoneless), NgRx SignalStore + entities, TypeScript, Typed Reactive Forms, Tailwind CSS 4, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/gorev-listesi-pro",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/gorev-listesi-pro/",
+  "test": "35/35 geçti",
+  "durum": "yayinda"
  }
 ]

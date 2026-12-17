@@ -1,0 +1,160 @@
+<div class="mx-auto flex min-h-dvh max-w-6xl flex-col px-3 sm:px-6">
+  <header class="flex flex-wrap items-center justify-between gap-3 py-4">
+    <div class="flex items-center gap-3">
+      <span class="grid size-9 place-items-center rounded-xl bg-indigo-600 text-lg font-bold text-white" aria-hidden="true">✓</span>
+      <div>
+        <h1 class="text-lg leading-tight font-bold">Task List Pro</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          {{ store.progress().done }} of {{ store.progress().total }} done · press <kbd class="kbd">?</kbd> for shortcuts
+        </p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" class="btn" (click)="helpOpen.set(true)" aria-keyshortcuts="?">⌨ Shortcuts</button>
+      <button type="button" class="btn" (click)="exportJson()">Export</button>
+      <label class="btn cursor-pointer focus-within:ring-2 focus-within:ring-indigo-500">
+        Import
+        <input #file type="file" accept="application/json,.json" class="sr-only" (change)="importJson(file)" />
+      </label>
+      <button type="button" class="btn" (click)="toggleTheme()" [attr.aria-pressed]="dark()" aria-label="Dark mode">
+        {{ dark() ? '☾' : '☀' }}
+      </button>
+    </div>
+  </header>
+
+  <div class="mb-3 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" role="progressbar"
+    aria-label="Completed tasks" [attr.aria-valuenow]="store.progress().pct" aria-valuemin="0" aria-valuemax="100">
+    <div class="h-full rounded-full bg-indigo-500 transition-[width] duration-500" [style.width.%]="store.progress().pct"></div>
+  </div>
+
+  @if (importError(); as err) {
+    <div class="mb-3 flex items-start justify-between gap-3 rounded-lg border border-rose-300 bg-rose-50 px-3 py-2 text-sm text-rose-800 dark:border-rose-800 dark:bg-rose-950 dark:text-rose-200" role="alert">
+      <span><strong>Import failed.</strong> {{ err }}</span>
+      <button type="button" class="icon-btn" aria-label="Dismiss" (click)="importError.set(null)">✕</button>
+    </div>
+  }
+
+  <div class="grid flex-1 grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[13rem_minmax(0,1fr)]">
+    <nav aria-label="Views" class="min-w-0 md:sticky md:top-4 md:self-start">
+      <ul class="flex gap-1 overflow-x-auto pb-1 md:flex-col md:overflow-visible">
+        @for (v of views; track v.id) {
+          <li class="shrink-0">
+            <button type="button" class="nav-item" [class.nav-item-on]="store.view() === v.id"
+              [attr.aria-current]="store.view() === v.id ? 'page' : null" (click)="setView(v.id)">
+              <span>{{ v.label }}</span>
+              <span class="count" [class.count-alert]="v.id === 'overdue' && store.counts().overdue > 0">{{ store.counts()[v.id] }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+      @if (store.tags().length) {
+        <h2 class="mt-5 mb-2 hidden px-3 text-xs font-semibold tracking-wide text-slate-500 uppercase md:block">Tags</h2>
+        <ul class="mt-2 flex flex-wrap gap-1.5 md:mt-0 md:px-2" aria-label="Filter by tag">
+          @for (t of store.tags(); track t.tag) {
+            <li>
+              <button type="button" class="chip chip-tag" [class.chip-on]="store.tagFilter() === t.tag"
+                [attr.aria-pressed]="store.tagFilter() === t.tag"
+                (click)="store.setTagFilter(store.tagFilter() === t.tag ? null : t.tag)">
+                #{{ t.tag }} <span class="opacity-60">{{ t.count }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </nav>
+
+    <main class="min-w-0">
+      <form class="card mb-3" (submit)="$event.preventDefault(); add()" aria-label="Add a task">
+        <label for="quick-add" class="sr-only">New task</label>
+        <div class="flex gap-2">
+          <input id="quick-add" class="field flex-1 text-base" [formControl]="addControl" autocomplete="off"
+            placeholder="Add a task… e.g. Send report !high @fri #work" aria-describedby="quick-add-help" aria-keyshortcuts="n" maxlength="300" />
+          <button type="submit" class="btn btn-primary">Add</button>
+        </div>
+        <p id="quick-add-help" class="mt-2 min-h-5 text-xs text-slate-500 dark:text-slate-400">
+          @if (preview(); as p) {
+            <span class="font-medium text-slate-700 dark:text-slate-200">{{ p.title || '(no title yet)' }}</span>
+            @if (p.priority !== 'none') { <span class="chip ml-1" [attr.data-priority]="p.priority">{{ priorityLabel[p.priority] }}</span> }
+            @if (p.dueLabel) { <span class="chip ml-1" data-due="soon">◷ {{ p.dueLabel }}</span> }
+            @for (t of p.tags; track t) { <span class="chip chip-tag ml-1">#{{ t }}</span> }
+          } @else {
+            Tip: <code>!high</code> sets priority, <code>&#64;tomorrow</code> a due date, <code>#tag</code> a tag.
+          }
+        </p>
+      </form>
+
+      <div class="mb-3 flex flex-wrap items-center gap-2">
+        <label for="search" class="sr-only">Search tasks</label>
+        <input id="search" type="search" class="field min-w-40 flex-1" placeholder="Search…  ( / )"
+          [value]="store.query()" (input)="store.setQuery($any($event.target).value)" aria-keyshortcuts="/" />
+        <label for="prio-filter" class="sr-only">Priority filter</label>
+        <select id="prio-filter" class="field" [value]="store.priorityFilter()" (change)="onPriorityFilter($any($event.target).value)">
+          <option value="any">Any priority</option>
+          @for (p of priorities; track p) { <option [value]="p">{{ priorityLabel[p] }}</option> }
+        </select>
+        <label for="sort" class="sr-only">Sort by</label>
+        <select id="sort" class="field" [value]="store.sort()" (change)="onSort($any($event.target).value)">
+          @for (s of sorts; track s.id) { <option [value]="s.id">{{ s.label }}</option> }
+        </select>
+      </div>
+
+      <section class="card p-0! sm:p-0!" aria-labelledby="list-title">
+        <div class="flex items-center justify-between border-b border-slate-200 px-4 py-2.5 dark:border-slate-800">
+          <h2 id="list-title" class="text-sm font-semibold">
+            {{ viewLabel() }} <span class="font-normal text-slate-500">· {{ store.visible().length }}</span>
+          </h2>
+          <div class="flex gap-2">
+            @if (store.hasFilters()) {
+              <button type="button" class="link" (click)="store.clearFilters()">Clear filters</button>
+            }
+            @if (store.view() === 'done' && store.visible().length) {
+              <button type="button" class="link" (click)="store.clearCompleted()">Clear completed</button>
+            }
+          </div>
+        </div>
+        @if (store.visible().length) {
+          <div role="list" aria-labelledby="list-title" class="divide-y divide-slate-100 dark:divide-slate-800">
+            @for (t of store.visible(); track t.id) {
+              <app-task-item [task]="t" [today]="store.today()" [selected]="store.selectedId() === t.id"
+                [focusable]="tabStopId() === t.id" (select)="store.select(t.id)" (toggle)="store.toggle(t.id)"
+                (edit)="openEditor(t)" (remove)="store.remove(t.id)" (tagClick)="store.setTagFilter($event)" />
+            }
+          </div>
+        } @else {
+          <div class="px-4 py-14 text-center">
+            <p class="font-medium">{{ emptyText().title }}</p>
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ emptyText().hint }}</p>
+          </div>
+        }
+      </section>
+      <p class="mt-3 hidden text-xs text-slate-500 sm:block dark:text-slate-400">
+        <kbd class="kbd">J</kbd>/<kbd class="kbd">K</kbd> move · <kbd class="kbd">X</kbd> complete ·
+        <kbd class="kbd">E</kbd> edit · <kbd class="kbd">1</kbd>–<kbd class="kbd">3</kbd> priority ·
+        <kbd class="kbd">Del</kbd> delete · <kbd class="kbd">Z</kbd> undo
+      </p>
+    </main>
+  </div>
+
+  <footer class="py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    Saved in this browser · Angular signals + NgRx SignalStore
+  </footer>
+</div>
+
+<!-- Screen-reader announcements and a visible toast with Undo -->
+<div class="sr-only" aria-live="polite" aria-atomic="true">{{ store.announcement() }}</div>
+@if (store.announcement()) {
+  <div class="toast" aria-hidden="true">
+    <span>{{ store.announcement() }}</span>
+    @if (store.lastChange()) {
+      <button type="button" class="font-semibold text-indigo-300 hover:underline" tabindex="-1" (click)="store.undo()">Undo</button>
+    }
+    <button type="button" class="opacity-70 hover:opacity-100" tabindex="-1" (click)="store.announce('')">✕</button>
+  </div>
+}
+
+@if (editing(); as t) {
+  <app-task-editor [task]="t" (save)="saveEdit($event)" (cancel)="editing.set(null)" />
+}
+@if (helpOpen()) {
+  <app-shortcut-help (closed)="helpOpen.set(false)" />
+}

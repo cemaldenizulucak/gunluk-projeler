@@ -214,7 +214,7 @@
    "kategori": "verimlilik",
    "ozet": "Öncelik, son tarih, filtre, klavye kısayolları, erişilebilir arayüz.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, NgRx SignalStore, ARIA, unit tests",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "angular",
    "gosterir": "NgRx SignalStore, erişilebilirlik (ARIA), birim testleri.",
    "ozet_en": "Accessible todo app with priorities, due dates, filters and keyboard shortcuts."

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Task List Pro</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Keyboard-first, accessible task list: priorities, due dates, tags, smart views, quick-add syntax and undo."
+    />
+    <meta name="theme-color" content="#4f46e5" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <script>
+      try {
+        var t = localStorage.getItem('gorev-listesi-pro:theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <noscript>Task List Pro needs JavaScript.</noscript>
+    <app-root></app-root>
+  </body>
+</html>
