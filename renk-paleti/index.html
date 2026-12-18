@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PaletteLab: generate harmonious colour palettes in OKLCH, lock the colours you like, check WCAG contrast, preview colour blindness and export CSS variables. Built with React and TypeScript." />
+    <meta name="theme-color" content="#2a9d8f" />
+    <title>PaletteLab · Color Palette Generator</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><rect width='20' height='20' rx='5' fill='%23264653'/><rect x='3' y='4' width='3.5' height='12' rx='1' fill='%232a9d8f'/><rect x='8.25' y='4' width='3.5' height='12' rx='1' fill='%23e9c46a'/><rect x='13.5' y='4' width='3.5' height='12' rx='1' fill='%23e76f51'/></svg>" />
+    <script>
+      try {
+        const t = localStorage.getItem('palettelab:theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

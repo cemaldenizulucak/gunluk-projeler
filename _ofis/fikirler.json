@@ -225,7 +225,7 @@
    "kategori": "tasarım",
    "ozet": "Boşlukla yeni palet, renk kilitleme, kontrast (WCAG) kontrolü, CSS değişkeni kopyalama.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, color math utils, Clipboard API",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "react",
    "gosterir": "Renk matematiği, erişilebilirlik (WCAG kontrast), klavye kısayolları.",
    "ozet_en": "Color palette generator with color locking, WCAG contrast checks and CSS variable export."

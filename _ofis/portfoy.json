@@ -278,5 +278,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/gorev-listesi-pro/",
   "test": "35/35 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-18",
+  "id": "renk-paleti",
+  "ad": "Color Palette Generator",
+  "kategori": "tasarım",
+  "yigin": "react",
+  "ozet": "Renk paleti üretici (React + TypeScript): OKLCH'de uyumlu palet üretimi, renk kilitleme, WCAG kontrast matrisi, renk körlüğü önizlemesi, ton skalası, CSS/Tailwind/SCSS/JSON dışa aktarma, geri al/yinele, kayıtlı paletler ve paylaşılabilir link.",
+  "ozet_en": "Color palette generator in React + TypeScript: harmonious palettes built in OKLCH, color locking, a WCAG contrast matrix, color-blindness preview, shade scales, CSS/Tailwind/SCSS/JSON export, undo/redo and shareable links.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS 4, OKLCH colour maths, Clipboard API, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/renk-paleti",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/renk-paleti/",
+  "test": "61/61 geçti",
+  "durum": "yayinda"
  }
 ]
