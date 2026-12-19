@@ -14,6 +14,7 @@ One small but complete web app, built and shipped every day with the stacks comp
 
 | Date | Project | What it does | Tech | Live demo | Code |
 |---|---|---|---|---|---|
+| 2026-12-19 | **Regex Tester** | Live regex testing: highlighted matches, numbered and named groups with spans, flag toggles with Alt shortcuts, replace preview, a plain-English token-by-token explanation, a pattern library and share links; matching runs in a Web Worker with a timeout that stops catastrophic backtracking | Angular 22 (signals, resource(), zoneless), TypeScript, Web Worker, Tailwind CSS, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/regex-test/) | [regex-test](regex-test/) |
 | 2026-12-18 | **Color Palette Generator** | Space-bar palette generator working in OKLCH: seven harmony modes, colour locking, editable hex with undo/redo, a WCAG 2.2 contrast matrix with live preview, colour-blindness simulation, shade scales and CSS / Tailwind v4 / SCSS / JSON export with named variables; saved palettes and shareable links | React 19, TypeScript, Vite, Tailwind CSS, OKLCH colour maths, Clipboard API, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/renk-paleti/) | [renk-paleti](renk-paleti/) |
 | 2026-12-17 | **Task List Pro** | Keyboard-first, accessible task list: quick-add syntax (`!high @fri #work`) with live preview, smart views with counts, search/priority/tag filters and five sorts, full shortcut set with a g-chord, one-step undo, ARIA live announcements, focus-trapped dialogs and validated JSON backup | Angular 22 (signals, zoneless), NgRx SignalStore + entities, TypeScript, Typed Reactive Forms, Tailwind CSS, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/gorev-listesi-pro/) | [gorev-listesi-pro](gorev-listesi-pro/) |
 | 2026-12-16 | **Sorting Algorithm Visualizer** | Step through bubble, selection, insertion, merge, quick and heap sort with the pseudocode line highlighted, live counters and step-back/scrubbing, or race them on the same seeded array with a ranked results table; custom input and shareable links | React 19, TypeScript, Vite, Tailwind CSS, generator functions, Vitest | [Demo](https://cemaldenizulucak.github.io/gunluk-projeler/algoritma-gorsel/) | [algoritma-gorsel](algoritma-gorsel/) |
@@ -43,7 +44,7 @@ One small but complete web app, built and shipped every day with the stacks comp
 | Framework | React 19, hooks | Angular (standalone components, signals, new control flow) |
 | Build | Vite | Angular CLI (esbuild) |
 | Styling | Tailwind CSS | Tailwind CSS |
-| State / data | useReducer, Zustand, TanStack Query, Dexie (IndexedDB), React Hook Form + Zod | signals, rxResource, RxJS, HttpClient, Angular CDK |
+| State / data | useReducer, Zustand, TanStack Query, Dexie (IndexedDB), React Hook Form + Zod | signals, resource / rxResource, RxJS, HttpClient, Angular CDK, NgRx SignalStore, Web Workers |
 | Tests | Vitest + React Testing Library | Vitest (Angular unit-test builder) |
 
 ## How each project is made

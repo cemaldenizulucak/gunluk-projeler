@@ -236,10 +236,10 @@
    "kategori": "geliştirici",
    "ozet": "Canlı eşleşme vurgusu, grup listesi, hazır kalıp kütüphanesi, açıklamalı ipuçları.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, signals + computed, Monaco-style highlighting",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "angular",
    "gosterir": "Signals + computed ile anlık hesaplama, metin vurgulama, temiz arayüz.",
-   "ozet_en": "Regex tester with live match highlighting, capture groups and a pattern library."
+   "ozet_en": "Regex tester with live highlighted matches, named groups, replace preview, plain-English explanation and a Web Worker timeout guard."
   },
   {
    "id": "kredi-hesap",

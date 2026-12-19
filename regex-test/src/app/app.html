@@ -1,0 +1,211 @@
+<header class="border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-900/80">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3">
+    <div class="flex items-center gap-2">
+      <span class="grid h-9 w-9 place-items-center rounded-lg bg-indigo-600 font-mono text-sm font-bold text-white" aria-hidden="true">.*</span>
+      <div>
+        <h1 class="text-lg leading-tight font-semibold">Regex Tester</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Live matches, groups, replace and a plain-English explanation</p>
+      </div>
+    </div>
+    <div class="ml-auto flex flex-wrap gap-2">
+      <button type="button" class="btn" (click)="share()" title="Copy a link with the pattern, flags and text">Share link</button>
+      <button type="button" class="btn" (click)="reset()">Reset</button>
+      <button type="button" class="btn" (click)="toggleTheme()" [attr.aria-pressed]="dark()" aria-label="Dark mode">
+        {{ dark() ? '☀ Light' : '☾ Dark' }}
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="mx-auto max-w-7xl space-y-4 px-4 py-4">
+  @if (fromLink) {
+    <p class="rounded-lg bg-indigo-50 px-3 py-2 text-sm text-indigo-800 dark:bg-indigo-500/10 dark:text-indigo-200">
+      Opened from a shared link. Your edits are saved in this browser.
+    </p>
+  }
+
+  <!-- Pattern -->
+  <section class="card" aria-labelledby="pattern-label">
+    <div class="mb-2 flex items-center justify-between gap-2">
+      <label id="pattern-label" for="pattern" class="card-title mb-0">Regular expression</label>
+      <span class="text-xs text-slate-500 dark:text-slate-400">Press <kbd class="kbd">/</kbd> to focus · <kbd class="kbd">Alt</kbd>+letter toggles a flag</span>
+    </div>
+    <div
+      class="flex items-center rounded-lg border bg-white font-mono focus-within:ring-2 focus-within:ring-indigo-500 dark:bg-slate-800"
+      [class]="error() ? 'border-rose-400 dark:border-rose-500' : 'border-slate-200 dark:border-slate-700'"
+    >
+      <span class="pl-3 text-lg text-slate-400" aria-hidden="true">/</span>
+      <input
+        #patternInput
+        id="pattern"
+        class="min-w-0 flex-1 bg-transparent px-1 py-2 text-base outline-none"
+        spellcheck="false"
+        autocomplete="off"
+        autocapitalize="off"
+        placeholder="e.g. \b\w+@\w+\.\w+\b"
+        [value]="pattern()"
+        (input)="pattern.set($any($event.target).value)"
+        [attr.aria-invalid]="!!error()"
+        aria-describedby="pattern-status"
+      />
+      <span class="text-lg text-slate-400" aria-hidden="true">/</span>
+      <span class="min-w-6 pr-3 pl-0.5 text-indigo-600 dark:text-indigo-400" data-testid="flags-text">{{ flags() }}</span>
+    </div>
+
+    <div class="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Flags">
+      @for (f of FLAGS; track f) {
+        <button
+          type="button"
+          class="flag"
+          [class.flag-on]="hasFlag(f)"
+          [attr.aria-pressed]="hasFlag(f)"
+          [attr.title]="FLAG_INFO[f].hint + ' (Alt+' + f.toUpperCase() + ')'"
+          [attr.data-flag]="f"
+          (click)="toggleFlag(f)"
+        >
+          <span class="font-mono font-bold">{{ f }}</span>
+          <span>{{ FLAG_INFO[f].name }}</span>
+        </button>
+      }
+    </div>
+
+    <p id="pattern-status" class="mt-3 text-sm" aria-live="polite">
+      @if (error(); as e) {
+        <span class="font-medium text-rose-600 dark:text-rose-400" data-testid="error">⚠ {{ e }}</span>
+      } @else if (timedOut()) {
+        <span class="font-medium text-amber-700 dark:text-amber-400" data-testid="timeout">
+          ⏱ Stopped after 1.5 s. This pattern backtracks too much on this text (catastrophic backtracking). Try removing nested quantifiers like (a+)+.
+        </span>
+      } @else {
+        <span class="text-slate-600 dark:text-slate-300" data-testid="status">
+          {{ status() }}
+          @if (groupCount() > 0) {
+            · {{ groupCount() }} group{{ groupCount() === 1 ? '' : 's' }}
+          }
+          @if (truncated()) {
+            · showing the first 1000
+          }
+          @if (busy()) {
+            <span class="text-slate-400">· running…</span>
+          }
+        </span>
+      }
+    </p>
+  </section>
+
+  <div class="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+    <div class="min-w-0 space-y-4">
+      <!-- Test text -->
+      <section class="card" aria-labelledby="text-label">
+        <div class="mb-2 flex items-center justify-between">
+          <label id="text-label" for="text" class="card-title mb-0">Test text</label>
+          <span class="text-xs text-slate-500 tabular-nums dark:text-slate-400">{{ text().length }} chars</span>
+        </div>
+        <textarea
+          id="text"
+          class="field h-36 w-full resize-y font-mono leading-6"
+          spellcheck="false"
+          placeholder="Paste the text to search in…"
+          [value]="text()"
+          (input)="text.set($any($event.target).value)"
+        ></textarea>
+        <h2 class="mt-4 mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Matches in text</h2>
+        <app-highlighted-text [text]="text()" [matches]="matches()" [selected]="selected()" (pick)="selected.set($event)" />
+      </section>
+
+      <!-- Replace -->
+      <section class="card" aria-labelledby="replace-title">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="replace-title" class="card-title mb-0">Replace</h2>
+          <label class="flex cursor-pointer items-center gap-2 text-sm">
+            <input type="checkbox" class="h-4 w-4 accent-indigo-600" [checked]="replaceOn()" (change)="replaceOn.set($any($event.target).checked)" />
+            Enable
+          </label>
+        </div>
+        @if (replaceOn()) {
+          <label for="replacement" class="mt-3 block text-sm text-slate-600 dark:text-slate-300">Replace with</label>
+          <input
+            id="replacement"
+            class="field mt-1 w-full font-mono"
+            spellcheck="false"
+            [value]="replacement()"
+            (input)="replacement.set($any($event.target).value)"
+          />
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            Use <code>$1</code>, <code>$&lt;name&gt;</code>, <code>$&amp;</code> (whole match), <code>$$</code> (a dollar sign).
+          </p>
+          <div class="mt-3 flex items-center justify-between">
+            <h3 class="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Result</h3>
+            @if (replaced() !== null) {
+              <button type="button" class="btn" (click)="copy(replaced() ?? '', 'Result copied')">Copy result</button>
+            }
+          </div>
+          <pre
+            class="mt-2 max-h-60 overflow-auto rounded-lg bg-slate-50 p-3 font-mono text-sm leading-6 break-words whitespace-pre-wrap dark:bg-slate-950/60"
+            data-testid="replaced"
+          >{{ replaced() ?? (error() ? 'Fix the pattern first.' : '') }}</pre>
+        } @else {
+          <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Turn on to preview String.replace() with your groups.</p>
+        }
+      </section>
+
+      <!-- Code -->
+      <section class="card" aria-labelledby="code-title">
+        <div class="mb-2 flex items-center justify-between">
+          <h2 id="code-title" class="card-title mb-0">JavaScript</h2>
+          @if (snippet()) {
+            <button type="button" class="btn" (click)="copy(snippet(), 'Code copied')">Copy code</button>
+          }
+        </div>
+        @if (snippet()) {
+          <pre class="overflow-auto rounded-lg bg-slate-900 p-3 font-mono text-sm leading-6 text-slate-100" data-testid="snippet">{{ snippet() }}</pre>
+        } @else {
+          <p class="text-sm text-slate-500 dark:text-slate-400">A ready-to-paste snippet appears here for a valid pattern.</p>
+        }
+      </section>
+    </div>
+
+    <div class="min-w-0 space-y-4">
+      <section class="card" aria-labelledby="matches-title">
+        <h2 id="matches-title" class="card-title">Matches &amp; groups</h2>
+        <app-match-list [matches]="matches()" [text]="text()" [emptyText]="emptyMatches()" [(selected)]="selected" />
+      </section>
+
+      <section class="card" aria-labelledby="explain-title">
+        <h2 id="explain-title" class="card-title">Explanation</h2>
+        <app-explain-panel
+          [tokens]="tokens()"
+          [emptyText]="error() ? 'Fix the error above to see the explanation.' : 'Type a pattern to see what each part means.'"
+        />
+      </section>
+
+      <section class="card" aria-labelledby="library-title">
+        <h2 id="library-title" class="card-title">Pattern library</h2>
+        <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          @for (p of PRESETS; track p.id) {
+            <li>
+              <button type="button" class="preset" (click)="loadPreset(p)" [attr.data-preset]="p.id">
+                <span class="font-medium">{{ p.name }}</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">{{ p.note }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  @if (!storageOk()) {
+    <p class="text-sm text-amber-700 dark:text-amber-400">Storage is full or blocked, so your work will not be saved in this browser.</p>
+  }
+</main>
+
+<footer class="mx-auto max-w-7xl px-4 pt-2 pb-8 text-xs text-slate-500 dark:text-slate-400">
+  Runs entirely in your browser with the JavaScript regex engine. Matching happens in a Web Worker with a 1.5 s limit.
+</footer>
+
+<div class="pointer-events-none fixed inset-x-0 bottom-4 flex justify-center" aria-live="polite" role="status">
+  @if (toast()) {
+    <span class="rounded-full bg-slate-900 px-4 py-2 text-sm text-white shadow-lg dark:bg-white dark:text-slate-900" data-testid="toast">{{ toast() }}</span>
+  }
+</div>

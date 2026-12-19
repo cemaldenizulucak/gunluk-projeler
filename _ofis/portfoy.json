@@ -292,5 +292,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/renk-paleti/",
   "test": "61/61 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-19",
+  "id": "regex-test",
+  "ad": "Regex Tester",
+  "kategori": "geliştirici",
+  "yigin": "angular",
+  "ozet": "Regex test aracı (Angular + signals): canlı eşleşme vurgusu, numaralı/isimli gruplar ve konumları, bayrak düğmeleri ve Alt kısayolları, replace önizlemesi, desenin parça parça açıklaması, hazır desen kütüphanesi, paylaşım linki; eşleştirme zaman aşımlı Web Worker'da.",
+  "ozet_en": "Regex tester in Angular with live highlighted matches, named groups, replace preview, a plain-English explanation, a pattern library and a Web Worker timeout that stops catastrophic backtracking.",
+  "teknoloji": "Angular 22 (signals, resource(), linkedSignal, zoneless), TypeScript, Web Worker, Tailwind CSS 4, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/regex-test",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/regex-test/",
+  "test": "53/53 geçti",
+  "durum": "yayinda"
  }
 ]
