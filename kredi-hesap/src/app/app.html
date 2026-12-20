@@ -1,0 +1,206 @@
+<header
+  class="border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-900/80"
+>
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+    <div class="flex items-center gap-2.5">
+      <span
+        class="grid size-9 place-items-center rounded-lg bg-indigo-600 text-lg text-white"
+        aria-hidden="true"
+        >⌂</span
+      >
+      <div>
+        <h1 class="text-base leading-tight font-semibold">Loan & Mortgage Calculator</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          Payments, full schedule and what extra payments save you
+        </p>
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <button type="button" class="btn" (click)="share()" [disabled]="!valid()" data-testid="share">
+        🔗 Share
+      </button>
+      <button type="button" class="btn" (click)="reset()">Reset</button>
+      <button
+        type="button"
+        class="btn"
+        (click)="toggleTheme()"
+        [attr.aria-label]="dark() ? 'Switch to light theme' : 'Switch to dark theme'"
+        data-testid="theme"
+      >
+        {{ dark() ? '☀' : '☾' }}
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="mx-auto grid max-w-6xl gap-4 px-4 py-4 lg:grid-cols-[22rem_1fr] lg:items-start">
+  <div class="lg:sticky lg:top-4">
+    <app-loan-form
+      [initial]="initial"
+      (changed)="onChange($event)"
+      (validity)="valid.set($event)"
+    />
+    @if (source === 'link') {
+      <p class="mt-2 text-xs text-slate-500" data-testid="from-link">Loaded from a share link.</p>
+    }
+  </div>
+
+  <div class="min-w-0 space-y-4">
+    @if (!valid()) {
+      <div
+        role="alert"
+        data-testid="invalid"
+        class="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200"
+      >
+        Some loan details need fixing. The results below still show the last valid loan.
+      </div>
+    }
+
+    <section aria-labelledby="sum-title" class="card" [class.opacity-60]="!valid()">
+      <h2 id="sum-title" class="sr-only">Summary</h2>
+      <div class="grid gap-4 sm:grid-cols-[1.3fr_1fr_1fr]">
+        <div>
+          <p class="stat-label">Monthly payment</p>
+          <p
+            class="text-3xl font-bold tracking-tight text-indigo-600 tabular-nums dark:text-indigo-400"
+            data-testid="payment"
+          >
+            {{ m(plan().firstPayment) }}
+          </p>
+          @if (extras() && state().monthlyExtra > 0) {
+            <p class="text-xs text-slate-500">
+              + {{ m(state().monthlyExtra) }} extra from payment #{{ state().extraFrom }}
+            </p>
+          }
+          @if (extras() && state().mode === 'lower' && saved().paymentDrop > 0) {
+            <p class="text-xs text-emerald-700 dark:text-emerald-400" data-testid="last-payment">
+              Falls to {{ m(plan().lastPayment) }} by the end
+            </p>
+          }
+        </div>
+        <div>
+          <p class="stat-label">Total interest</p>
+          <p class="text-xl font-semibold tabular-nums" data-testid="interest">
+            {{ m(plan().totalInterest, false) }}
+          </p>
+          <p class="text-xs text-slate-500">Total paid {{ m(plan().totalPaid, false) }}</p>
+        </div>
+        <div>
+          <p class="stat-label">Paid off</p>
+          <p class="text-xl font-semibold" data-testid="payoff">
+            {{ monthLabel(plan().payoffMonth) }}
+          </p>
+          <p class="text-xs text-slate-500">
+            {{ plan().months }} payments · {{ duration(plan().months) }}
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <div
+          class="flex h-2.5 overflow-hidden rounded-full bg-amber-400"
+          role="img"
+          [attr.aria-label]="
+            'Principal is ' +
+            split().principalPct.toFixed(0) +
+            '% of everything you pay; interest is ' +
+            (100 - split().principalPct).toFixed(0) +
+            '%'
+          "
+        >
+          <div
+            class="bg-indigo-600 dark:bg-indigo-400"
+            [style.width.%]="split().principalPct"
+          ></div>
+        </div>
+        <p class="mt-1 flex justify-between text-xs text-slate-500">
+          <span>Principal {{ split().principalPct.toFixed(0) }}%</span
+          ><span>Interest {{ (100 - split().principalPct).toFixed(0) }}%</span>
+        </p>
+      </div>
+
+      @if (extras()) {
+        <div
+          class="mt-4 rounded-lg bg-emerald-50 px-3 py-2.5 text-sm text-emerald-900 dark:bg-emerald-500/10 dark:text-emerald-200"
+          data-testid="savings"
+        >
+          @if (saved().interest > 0) {
+            Extra payments save <strong>{{ m(saved().interest, false) }}</strong> in interest@if (saved().months > 0) {<span> and finish <strong>{{ duration(saved().months) }}</strong> early</span>}@if (state().mode === 'lower' && saved().paymentDrop > 0) {<span> and cut the payment by <strong>{{ m(saved().paymentDrop) }}</strong></span>}.
+          } @else {
+            These extra payments don’t reduce the interest.
+          }
+        </div>
+      }
+    </section>
+
+    <app-balance-chart
+      [principal]="state().principal"
+      [base]="base()"
+      [plan]="plan()"
+      [startMonth]="state().startMonth"
+      [currency]="state().currency"
+      [compare]="extras()"
+    />
+
+    <section class="card" aria-labelledby="rate-title">
+      <h2 id="rate-title" class="card-title">If the rate changes</h2>
+      <ul class="grid grid-cols-2 gap-2 sm:grid-cols-5" data-testid="sensitivity">
+        @for (s of sensitivity(); track s.delta) {
+          <li
+            class="rounded-lg border px-3 py-2 text-center"
+            [class]="
+              s.delta === 0
+                ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-500/10'
+                : 'border-slate-200 dark:border-slate-800'
+            "
+          >
+            <p class="text-xs text-slate-500">{{ s.rate }}%{{ s.delta === 0 ? ' (now)' : '' }}</p>
+            <p class="font-semibold tabular-nums">{{ m(s.payment, false) }}</p>
+            @if (s.delta !== 0) {
+              <p
+                class="text-[11px] tabular-nums"
+                [class]="
+                  s.delta > 0
+                    ? 'text-rose-600 dark:text-rose-400'
+                    : 'text-emerald-600 dark:text-emerald-400'
+                "
+              >
+                {{ s.payment - base().firstPayment > 0 ? '+' : ''
+                }}{{ m(s.payment - base().firstPayment, false) }}/mo
+              </p>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+
+    <app-schedule-table [plan]="plan()" [currency]="state().currency" />
+
+    <app-scenarios
+      [items]="scenarios()"
+      [canSave]="valid()"
+      (save)="saveScenario($event)"
+      (load)="loadScenario($event)"
+      (remove)="removeScenario($event)"
+    />
+
+    <footer class="pb-6 text-center text-xs text-slate-500">
+      Estimates for a fixed-rate loan with monthly payments; taxes, insurance and fees are not
+      included.
+    </footer>
+  </div>
+</main>
+
+<div
+  class="pointer-events-none fixed inset-x-0 bottom-4 flex justify-center px-4"
+  aria-live="polite"
+>
+  @if (toast(); as t) {
+    <p
+      class="pointer-events-auto rounded-lg bg-slate-900 px-4 py-2 text-sm text-white shadow-lg dark:bg-slate-100 dark:text-slate-900"
+      data-testid="toast"
+    >
+      {{ t }}
+    </p>
+  }
+</div>

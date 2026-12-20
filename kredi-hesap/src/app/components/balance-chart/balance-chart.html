@@ -1,0 +1,114 @@
+<section class="card" aria-labelledby="chart-title">
+  <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+    <h2 id="chart-title" class="card-title mb-0">Balance & interest over time</h2>
+    <ul class="flex flex-wrap gap-3 text-xs text-slate-600 dark:text-slate-300">
+      <li class="flex items-center gap-1.5">
+        <span class="h-0.5 w-4 rounded bg-indigo-600 dark:bg-indigo-400"></span>Balance
+      </li>
+      <li class="flex items-center gap-1.5">
+        <span class="h-0.5 w-4 rounded bg-amber-500"></span>Interest paid
+      </li>
+      @if (compare()) {
+        <li class="flex items-center gap-1.5">
+          <span class="h-0 w-4 border-t-2 border-dashed border-slate-400"></span>Without extras
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="relative">
+    <svg
+      #svg
+      [attr.viewBox]="'0 0 ' + box.width + ' ' + box.height"
+      class="block h-auto w-full touch-none select-none focus-visible:outline-2 focus-visible:outline-indigo-500 rounded"
+      tabindex="0"
+      role="img"
+      [attr.aria-label]="label()"
+      data-testid="chart"
+      (pointermove)="onMove($event, svg)"
+      (pointerleave)="cursor.set(null)"
+      (keydown)="onKey($event)"
+      (blur)="cursor.set(null)"
+    >
+      @for (t of yTicks(); track t) {
+        <line
+          [attr.x1]="box.pad.left"
+          [attr.x2]="box.width - box.pad.right"
+          [attr.y1]="y(t)"
+          [attr.y2]="y(t)"
+          class="stroke-slate-200 dark:stroke-slate-800"
+        />
+        <text
+          [attr.x]="box.pad.left - 6"
+          [attr.y]="y(t) + 4"
+          text-anchor="end"
+          class="fill-slate-500 text-[10px]"
+        >
+          {{ compact(t) }}
+        </text>
+      }
+      @for (t of xTicks(); track t.n) {
+        <text
+          [attr.x]="x(t.n)"
+          [attr.y]="box.height - 8"
+          text-anchor="middle"
+          class="fill-slate-500 text-[10px]"
+        >
+          {{ t.label }}
+        </text>
+      }
+      @if (compare()) {
+        <path
+          [attr.d]="baseBalance()"
+          fill="none"
+          stroke-width="1.5"
+          stroke-dasharray="4 4"
+          class="stroke-slate-400"
+        />
+        <path
+          [attr.d]="baseInterest()"
+          fill="none"
+          stroke-width="1.5"
+          stroke-dasharray="4 4"
+          class="stroke-amber-300 dark:stroke-amber-700"
+        />
+      }
+      <path [attr.d]="planInterest()" fill="none" stroke-width="2.5" class="stroke-amber-500" />
+      <path
+        [attr.d]="planBalance()"
+        fill="none"
+        stroke-width="2.5"
+        class="stroke-indigo-600 dark:stroke-indigo-400"
+      />
+      @if (cursor() !== null) {
+        <line
+          [attr.x1]="x(cursor()!)"
+          [attr.x2]="x(cursor()!)"
+          [attr.y1]="box.pad.top"
+          [attr.y2]="box.height - box.pad.bottom"
+          class="stroke-slate-400"
+          stroke-dasharray="2 3"
+        />
+      }
+    </svg>
+  </div>
+
+  <p
+    class="mt-2 min-h-10 text-xs text-slate-600 dark:text-slate-300"
+    aria-live="polite"
+    data-testid="readout"
+  >
+    @if (readout(); as r) {
+      <strong class="text-slate-800 dark:text-slate-100">{{ r.label }}</strong> · balance
+      {{ r.balance }} · interest so far {{ r.interest }}
+      @if (compare()) {
+        <span class="text-slate-500">
+          (without extras: {{ r.baseBalance }} / {{ r.baseInterest }})</span
+        >
+      }
+    } @else {
+      Hover the chart, or focus it and use <kbd class="kbd">←</kbd> <kbd class="kbd">→</kbd> (hold
+      <kbd class="kbd">Shift</kbd> for single months).
+    }
+  </p>
+</section>

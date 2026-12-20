@@ -247,7 +247,7 @@
    "kategori": "finans",
    "ozet": "Aylık taksit, ödeme planı tablosu, ara ödemenin etkisi, grafik.",
    "teknoloji": "Angular (standalone, signals) + TypeScript + Tailwind CSS, Reactive Forms validation, amortization table",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "angular",
    "gosterir": "Finansal hesap mantığı, form doğrulama, ödeme planı tablosu.",
    "ozet_en": "Loan and mortgage calculator with an amortization table and extra-payment impact."

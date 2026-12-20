@@ -1,0 +1,212 @@
+<form
+  [formGroup]="form"
+  class="card space-y-4"
+  novalidate
+  (submit)="$event.preventDefault()"
+  aria-labelledby="form-title"
+>
+  <h2 id="form-title" class="card-title">Loan details</h2>
+
+  <div>
+    <label for="principal" class="label">Loan amount</label>
+    <div class="flex gap-2">
+      <input
+        id="principal"
+        type="number"
+        inputmode="decimal"
+        step="1000"
+        formControlName="principal"
+        class="field w-full"
+        [attr.aria-invalid]="!!error('principal')"
+        [attr.aria-describedby]="error('principal') ? 'principal-err' : null"
+      />
+      <select formControlName="currency" class="field" aria-label="Currency">
+        @for (c of currencies; track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+    </div>
+    @if (error('principal'); as e) {
+      <p id="principal-err" class="err">{{ e }}</p>
+    }
+  </div>
+
+  <div class="grid grid-cols-2 gap-3">
+    <div>
+      <label for="annualRate" class="label">Interest rate (% / year)</label>
+      <input
+        id="annualRate"
+        type="number"
+        inputmode="decimal"
+        step="0.05"
+        formControlName="annualRate"
+        class="field w-full"
+        [attr.aria-invalid]="!!error('annualRate')"
+        [attr.aria-describedby]="error('annualRate') ? 'annualRate-err' : null"
+      />
+      @if (error('annualRate'); as e) {
+        <p id="annualRate-err" class="err">{{ e }}</p>
+      }
+    </div>
+    <div>
+      <label for="years" class="label">Term (years)</label>
+      <input
+        id="years"
+        type="number"
+        inputmode="numeric"
+        step="1"
+        formControlName="years"
+        class="field w-full"
+        [attr.aria-invalid]="!!error('years')"
+        [attr.aria-describedby]="error('years') ? 'years-err' : null"
+      />
+      @if (error('years'); as e) {
+        <p id="years-err" class="err">{{ e }}</p>
+      }
+    </div>
+  </div>
+
+  <div class="flex flex-wrap gap-1.5" role="group" aria-label="Common terms">
+    @for (y of [10, 15, 20, 25, 30]; track y) {
+      <button
+        type="button"
+        class="chip"
+        [class.chip-on]="form.controls.years.value === y"
+        [attr.aria-pressed]="form.controls.years.value === y"
+        (click)="form.controls.years.setValue(y)"
+      >
+        {{ y }} yrs
+      </button>
+    }
+  </div>
+
+  <div>
+    <label for="startMonth" class="label">First payment</label>
+    <input
+      id="startMonth"
+      type="month"
+      formControlName="startMonth"
+      class="field w-full"
+      [attr.aria-invalid]="!!error('startMonth')"
+      [attr.aria-describedby]="error('startMonth') ? 'startMonth-err' : null"
+    />
+    @if (error('startMonth'); as e) {
+      <p id="startMonth-err" class="err">{{ e }}</p>
+    }
+  </div>
+
+  <fieldset class="space-y-3 border-t border-slate-200 pt-4 dark:border-slate-800">
+    <legend class="card-title mb-0 pt-1">Pay it off faster</legend>
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label for="monthlyExtra" class="label">Extra per month</label>
+        <input
+          id="monthlyExtra"
+          type="number"
+          inputmode="decimal"
+          step="50"
+          formControlName="monthlyExtra"
+          class="field w-full"
+          [attr.aria-invalid]="!!error('monthlyExtra')"
+          [attr.aria-describedby]="error('monthlyExtra') ? 'monthlyExtra-err' : null"
+        />
+        @if (error('monthlyExtra'); as e) {
+          <p id="monthlyExtra-err" class="err">{{ e }}</p>
+        }
+      </div>
+      <div>
+        <label for="extraFrom" class="label">Starting payment #</label>
+        <input
+          id="extraFrom"
+          type="number"
+          inputmode="numeric"
+          step="1"
+          formControlName="extraFrom"
+          class="field w-full"
+          [attr.aria-invalid]="!!error('extraFrom')"
+          [attr.aria-describedby]="error('extraFrom') ? 'extraFrom-err' : null"
+        />
+        @if (error('extraFrom'); as e) {
+          <p id="extraFrom-err" class="err">{{ e }}</p>
+        }
+      </div>
+    </div>
+
+    <div formArrayName="lumpSums" class="space-y-2">
+      <p class="label mb-0">One-time payments</p>
+      @for (g of lumps.controls; track g; let i = $index) {
+        <div [formGroupName]="i" class="flex items-end gap-2" data-testid="lump-row">
+          <div class="w-24">
+            <label [for]="'lump-month-' + i" class="sr-only"
+              >Payment # for one-time payment {{ i + 1 }}</label
+            >
+            <input
+              [id]="'lump-month-' + i"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              formControlName="month"
+              class="field w-full"
+              placeholder="#"
+            />
+          </div>
+          <div class="flex-1">
+            <label [for]="'lump-amount-' + i" class="sr-only"
+              >Amount for one-time payment {{ i + 1 }}</label
+            >
+            <input
+              [id]="'lump-amount-' + i"
+              type="number"
+              inputmode="decimal"
+              step="1000"
+              formControlName="amount"
+              class="field w-full"
+              placeholder="Amount"
+            />
+          </div>
+          <button
+            type="button"
+            class="btn"
+            (click)="removeLump(i)"
+            [attr.aria-label]="'Remove one-time payment ' + (i + 1)"
+          >
+            ✕
+          </button>
+        </div>
+        @if (lumpError(i); as e) {
+          <p class="err" role="alert">{{ e }}</p>
+        }
+      } @empty {
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          A bonus or a tax refund? Add it after any payment.
+        </p>
+      }
+      <button
+        id="add-lump"
+        type="button"
+        class="btn"
+        (click)="addLump()"
+        [disabled]="lumps.length >= limits.maxLumps"
+      >
+        + Add one-time payment
+      </button>
+    </div>
+
+    <div
+      role="radiogroup"
+      aria-label="What should extra payments do?"
+      class="grid grid-cols-2 gap-2"
+    >
+      <label class="mode" [class.mode-on]="form.controls.mode.value === 'shorten'">
+        <input type="radio" formControlName="mode" value="shorten" class="sr-only" />
+        <span class="font-medium">Finish sooner</span>
+        <span class="text-xs opacity-75">Same payment, fewer months</span>
+      </label>
+      <label class="mode" [class.mode-on]="form.controls.mode.value === 'lower'">
+        <input type="radio" formControlName="mode" value="lower" class="sr-only" />
+        <span class="font-medium">Pay less monthly</span>
+        <span class="text-xs opacity-75">Same end date, smaller payment</span>
+      </label>
+    </div>
+  </fieldset>
+</form>
