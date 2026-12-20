@@ -8,6 +8,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { App } from './app';
 import { API } from './rates.service';
 import { KEYS } from './storage';
+import { startDate, todayIso } from './lib/series';
 
 const LATEST = {
   amount: 1,
@@ -205,7 +206,7 @@ describe('App', () => {
     button('1Y').click();
     await settle();
     const [req] = historyReqs();
-    expect(req.request.url).toMatch(/\/2025-12-1\d\.\.$/);
+    expect(req.request.url).toMatch(new RegExp(`/${startDate(todayIso(), 365)}\\.\\.$`));
     req.flush('down', { status: 503, statusText: 'Unavailable' });
     await settle();
     expect(text('[data-testid="chart-error"]')).toContain('error (503)');
