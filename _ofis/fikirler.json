@@ -257,8 +257,8 @@
    "ad": "Music Visualizer",
    "kategori": "tasarım",
    "ozet": "Ses dosyası seç, frekans çubukları ve dalga animasyonu.",
-   "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Web Audio API, Canvas",
-   "durum": "bekliyor",
+   "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS 4, Web Audio API, Canvas, Zustand",
+   "durum": "yapildi",
    "yigin": "react",
    "gosterir": "Web Audio API ile ses analizi, Canvas animasyonu.",
    "ozet_en": "Music visualizer with frequency bars and waveform animation."

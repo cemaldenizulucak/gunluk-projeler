@@ -320,5 +320,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/kredi-hesap/",
   "test": "37/37 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-21",
+  "id": "muzik-calar",
+  "ad": "Music Visualizer",
+  "kategori": "tasarım",
+  "yigin": "react",
+  "ozet": "Müzik görselleştirici (React + TypeScript, Web Audio API): kendi ses dosyalarını sürükle-bırak, frekans çubukları / dalga / dairesel mod, vuruş algılama, tempo (BPM) ve ses seviyesi analizi, seek çubuğunda dalga özeti, koddan üretilen demo parçası, çalma listesi, tekrar modları, klavye kısayolları ve kalıcı ayarlar.",
+  "ozet_en": "Music visualizer in React + TypeScript on the Web Audio API: drop in your own files and see a log-spaced spectrum, waveform or radial view with beat detection, plus tempo (BPM) and loudness analysis, a waveform seek bar, a code-generated demo track, playlist, repeat modes and keyboard shortcuts.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS 4, Web Audio API, Canvas, Zustand, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/muzik-calar",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/muzik-calar/",
+  "test": "55/55 geçti",
+  "durum": "yayinda"
  }
 ]

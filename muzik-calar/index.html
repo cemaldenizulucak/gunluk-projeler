@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Bandscope: a music visualiser that turns your audio files into live spectrum, waveform and radial visuals, with tempo detection and loudness analysis. Built with React, TypeScript and the Web Audio API." />
+    <meta name="theme-color" content="#7c3aed" />
+    <title>Bandscope · Music Visualizer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%237c3aed'/><path d='M5 14v-4M9 18V6M12 15V9M15 20V4M19 13v-2' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>" />
+    <script>
+      try {
+        const t = localStorage.getItem('bandscope:theme');
+        if (t === 'light' || (!t && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.classList.remove('dark');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
