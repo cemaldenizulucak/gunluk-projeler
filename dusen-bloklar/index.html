@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Strata: a falling-block puzzle with collapsing ground, chain reactions, a crystal-powered drill and deterministic replays. Built with React, TypeScript and Canvas." />
+    <meta name="theme-color" content="#f59e0b" />
+    <title>Strata · Falling Blocks Puzzle</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%231c1917'/><path d='M4 17h16v3H4z' fill='%23c2603f'/><path d='M4 13h10v3H4z' fill='%23d99a2b'/><path d='M12 4l3 3.5-3 3.5-3-3.5z' fill='%2367e8f9'/></svg>" />
+    <script>
+      try {
+        const t = JSON.parse(localStorage.getItem('strata:settings') || '{}').theme;
+        if (t === 'light' || (!t && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.classList.remove('dark');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

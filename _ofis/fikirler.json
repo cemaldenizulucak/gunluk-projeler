@@ -268,10 +268,10 @@
    "ad": "Falling Blocks Puzzle",
    "kategori": "oyun",
    "ozet": "Düşen blok bulmacası (özgün tasarım): satır temizleme, seviye, sonraki parça.",
-   "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Canvas, matrix rotation, useReducer",
-   "durum": "bekliyor",
+   "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS 4, Canvas, deterministic engine, useSyncExternalStore, Web Audio",
+   "durum": "yapildi",
    "yigin": "react",
-   "gosterir": "Matris döndürme, oyun durumu (useReducer), Canvas.",
+   "gosterir": "Matris döndürme, flood fill, saf ve deterministik oyun motoru, tekrar izleme, Canvas.",
    "ozet_en": "Original falling-blocks puzzle with line clears, levels and next-piece preview."
   },
   {

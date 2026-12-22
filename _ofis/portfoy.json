@@ -334,5 +334,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/muzik-calar/",
   "test": "55/55 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-22",
+  "id": "dusen-bloklar",
+  "ad": "Falling Blocks Puzzle",
+  "kategori": "oyun",
+  "yigin": "react",
+  "ozet": "Çöken zeminli özgün düşen blok bulmacası \"Strata\" (React + TypeScript, Canvas): flood fill ile düşen kayalar ve zincirleme, kristalle kazanılan matkap, Marathon / 30 katman Sprint / günün tohumu modları, en iyi koşuların birebir tekrarı (1-4x), meydan okuma linki, dokunmatik kontrol ve klavye.",
+  "ozet_en": "Falling-block puzzle in React + TypeScript with ground that collapses: loose rock falls after a clear and can chain into the next layer, crystals earn a column-boring drill, plus marathon, 30-layer sprint and daily-seed modes, exact replays of your best runs at 1-4x, challenge links, touch controls and a deterministic, fully tested engine.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS 4, Canvas, Web Audio API, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/dusen-bloklar",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/dusen-bloklar/",
+  "test": "80/80 geçti",
+  "durum": "yayinda"
  }
 ]
