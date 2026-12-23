@@ -1,0 +1,140 @@
+<div #scroller class="h-full overflow-auto overscroll-contain" (scroll)="onScroll()">
+  <div
+    #grid
+    role="grid"
+    tabindex="0"
+    aria-label="Spreadsheet"
+    aria-multiselectable="true"
+    [attr.aria-rowcount]="ROWS + 1"
+    [attr.aria-colcount]="COLS + 1"
+    [attr.aria-activedescendant]="activeId()"
+    class="relative cursor-cell outline-none select-none"
+    [style.width.px]="totalWidth()"
+    (mousedown)="onMouseDown($event)"
+    (mouseover)="onMouseOver($event)"
+    (dblclick)="onDoubleClick($event)"
+    (keydown)="onKeyDown($event)"
+    (copy)="onCopy($event, false)"
+    (cut)="onCopy($event, true)"
+    (paste)="onPaste($event)"
+  >
+    <div role="row" aria-rowindex="1" class="sticky top-0 z-30 flex" [style.height.px]="ROW_H">
+      <div
+        role="columnheader"
+        aria-label="Row numbers"
+        class="head sticky left-0 z-10"
+        [style.width.px]="HEAD_W"
+      ></div>
+      @for (col of columns(); track col.c) {
+        <div
+          role="columnheader"
+          class="head relative cursor-pointer"
+          [class.head-on]="col.on"
+          [style.width.px]="col.width"
+          [attr.aria-colindex]="col.c + 2"
+          (click)="selectColumn(col.c, $event.shiftKey)"
+        >
+          {{ col.name }}
+          <span
+            class="absolute top-0 -right-1 z-10 h-full w-2 cursor-col-resize touch-none hover:bg-teal-500"
+            [attr.data-resize]="col.name"
+            (pointerdown)="startResize($event, col.c)"
+            (click)="$event.stopPropagation()"
+            (dblclick)="$event.stopPropagation(); autoFit(col.c)"
+          ></span>
+        </div>
+      }
+    </div>
+
+    <div role="presentation" class="relative" [style.height.px]="bodyHeight">
+      <div role="presentation" [style.height.px]="offset()"></div>
+      @for (row of rows(); track row.r) {
+        <div role="row" class="flex" [attr.aria-rowindex]="row.r + 2" [style.height.px]="ROW_H">
+          <div
+            role="rowheader"
+            class="head sticky left-0 z-20 cursor-pointer"
+            [class.head-on]="row.r >= store.selection().r1 && row.r <= store.selection().r2"
+            [style.width.px]="HEAD_W"
+            (click)="selectRow(row.r, $event.shiftKey)"
+          >
+            {{ row.r + 1 }}
+          </div>
+          @for (cell of row.cells; track cell.key; let c = $index) {
+            <!-- Spaces are shown in cells, so the content stays on one line. -->
+            <!-- prettier-ignore -->
+            <div
+              role="gridcell"
+              class="cell"
+              [id]="cellId(cell.key)"
+              [attr.data-key]="cell.key"
+              [attr.aria-colindex]="c + 2"
+              [attr.aria-selected]="isSelected(cell.key)"
+              [attr.title]="cell.error"
+              [class.font-semibold]="cell.bold"
+              [class.cell-error]="cell.error"
+              [class.tabular-nums]="cell.number"
+              [class.text-right]="cell.align === 'right'"
+              [class.text-center]="cell.align === 'center'"
+              [class.flash-a]="cell.flash === 0"
+              [class.flash-b]="cell.flash === 1"
+              [style.width.px]="cell.width"
+            >@if (cell.spill) {<span class="spill" [style.width.px]="cell.spill">{{ cell.text }}</span>} @else {{{ cell.text }}}</div>
+          }
+        </div>
+      }
+
+      @for (box of refBoxes(); track box.color) {
+        <div
+          aria-hidden="true"
+          class="ref-box"
+          [attr.data-ref]="box.color"
+          [style.left.px]="box.left"
+          [style.top.px]="box.top"
+          [style.width.px]="box.width"
+          [style.height.px]="box.height"
+        ></div>
+      }
+      @let sel = selectionBox();
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute z-10 border border-teal-600 bg-teal-500/10 dark:border-teal-400"
+        [style.left.px]="sel.left - 1"
+        [style.top.px]="sel.top - 1"
+        [style.width.px]="sel.width + 1"
+        [style.height.px]="sel.height + 1"
+      ></div>
+      @if (cutBox(); as cut) {
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute z-10 border-2 border-dashed border-zinc-500"
+          [style.left.px]="cut.left"
+          [style.top.px]="cut.top"
+          [style.width.px]="cut.width"
+          [style.height.px]="cut.height"
+        ></div>
+      }
+      @let box = activeBox();
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute z-10 border-2 border-teal-600 dark:border-teal-400"
+        [style.left.px]="box.left - 1"
+        [style.top.px]="box.top - 1"
+        [style.width.px]="box.width + 1"
+        [style.height.px]="box.height + 1"
+      ></div>
+      @if (session.edit()?.place === 'cell') {
+        <app-formula-input
+          place="cell"
+          class="absolute z-20 border-2 border-teal-600 shadow-lg dark:border-teal-400"
+          [label]="'Edit ' + editorName()"
+          [style.left.px]="box.left - 1"
+          [style.top.px]="box.top - 1"
+          [style.min-width.px]="box.width + 1"
+          [style.width.ch]="session.edit()!.text.length + 4"
+          [style.height.px]="box.height + 1"
+          (done)="focus()"
+        />
+      }
+    </div>
+  </div>
+</div>

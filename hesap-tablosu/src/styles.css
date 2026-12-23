@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    color-scheme: light;
+    --ref-0: #2563eb;
+    --ref-1: #c2410c;
+    --ref-2: #7e22ce;
+    --ref-3: #15803d;
+    --ref-4: #be185d;
+    --ref-5: #854d0e;
+    --flash: rgb(20 184 166 / 0.35);
+  }
+  html.dark {
+    color-scheme: dark;
+    --ref-0: #7cb0ff;
+    --ref-1: #fb9a5c;
+    --ref-2: #cf9bff;
+    --ref-3: #6fdc93;
+    --ref-4: #ff8fc0;
+    --ref-5: #e8c15a;
+    --flash: rgb(45 212 191 / 0.3);
+  }
+  body {
+    @apply bg-zinc-100 font-sans text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-8 cursor-pointer items-center justify-center rounded-md border border-zinc-300 bg-white px-2.5 text-sm text-zinc-800 hover:bg-zinc-50 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-45 aria-pressed:border-teal-700 aria-pressed:bg-teal-100 aria-pressed:text-teal-950 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700 dark:aria-pressed:border-teal-500 dark:aria-pressed:bg-teal-900 dark:aria-pressed:text-teal-50;
+  }
+  .field {
+    @apply h-8 rounded-md border border-zinc-300 bg-white px-2 text-sm focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-800;
+  }
+  .divider {
+    @apply mx-1 hidden h-5 w-px bg-zinc-300 sm:block dark:bg-zinc-700;
+  }
+  .head {
+    @apply flex shrink-0 items-center justify-center border-r border-b border-zinc-300 bg-zinc-100 text-xs text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400;
+  }
+  .head-on {
+    @apply bg-teal-100 font-semibold text-teal-950 dark:bg-teal-900 dark:text-teal-50;
+  }
+  .cell {
+    @apply shrink-0 overflow-hidden border-r border-b border-zinc-200 bg-white px-1.5 text-[13px] leading-[25px] text-ellipsis whitespace-pre dark:border-zinc-800 dark:bg-zinc-900;
+  }
+  .cell:has(> .spill) {
+    @apply relative z-[1] overflow-visible;
+  }
+  .spill {
+    @apply pointer-events-none absolute inset-y-0 left-0 overflow-hidden px-1.5 text-ellipsis;
+  }
+  /* On phones a bar scrolls sideways instead of pushing the sheet off the screen. */
+  .bar {
+    @apply flex items-center gap-1.5 max-sm:overflow-x-auto max-sm:*:shrink-0 sm:flex-wrap;
+  }
+  .cell-error {
+    @apply text-red-700 dark:text-red-400;
+  }
+  .ref-box {
+    @apply pointer-events-none absolute z-10 border-2;
+    border-color: var(--ref);
+    background: color-mix(in srgb, var(--ref) 10%, transparent);
+  }
+  .assist {
+    @apply w-max max-w-[min(26rem,85vw)] rounded-md border border-zinc-300 bg-white text-zinc-900 shadow-lg dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-100;
+  }
+  .assist-item {
+    @apply flex cursor-pointer items-baseline gap-3 px-2 py-1;
+  }
+  .assist-on {
+    @apply bg-teal-100 dark:bg-teal-900;
+  }
+  .arg-on {
+    @apply font-bold text-teal-800 dark:text-teal-300;
+  }
+  .link {
+    @apply inline-flex cursor-pointer items-baseline gap-1.5 rounded-md border border-zinc-300 px-2 py-1 text-xs hover:bg-zinc-100 focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:outline-none dark:border-zinc-700 dark:hover:bg-zinc-800;
+  }
+}
+
+[data-ref='0'],
+[data-ref-text='0'] {
+  --ref: var(--ref-0);
+}
+[data-ref='1'],
+[data-ref-text='1'] {
+  --ref: var(--ref-1);
+}
+[data-ref='2'],
+[data-ref-text='2'] {
+  --ref: var(--ref-2);
+}
+[data-ref='3'],
+[data-ref-text='3'] {
+  --ref: var(--ref-3);
+}
+[data-ref='4'],
+[data-ref-text='4'] {
+  --ref: var(--ref-4);
+}
+[data-ref='5'],
+[data-ref-text='5'] {
+  --ref: var(--ref-5);
+}
+[data-ref-text] {
+  color: var(--ref);
+  font-weight: 600;
+}
+
+/* Cells that the last edit recalculated. */
+@media (prefers-reduced-motion: no-preference) {
+  .flash-a {
+    animation: flash-a 0.9s ease-out;
+  }
+  .flash-b {
+    animation: flash-b 0.9s ease-out;
+  }
+}
+@keyframes flash-a {
+  from {
+    background-color: var(--flash);
+  }
+}
+@keyframes flash-b {
+  from {
+    background-color: var(--flash);
+  }
+}

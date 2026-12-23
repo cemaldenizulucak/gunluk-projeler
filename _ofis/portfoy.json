@@ -348,5 +348,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/dusen-bloklar/",
   "test": "80/80 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-23",
+  "id": "hesap-tablosu",
+  "ad": "Mini Spreadsheet",
+  "kategori": "verimlilik",
+  "yigin": "angular",
+  "ozet": "Kendi formül motoru olan hesap tablosu \"Cellgraph\" (Angular + TypeScript): 38 fonksiyon, sadece etkilenen formülleri hesaplayan bağımlılık grafiği, dairesel başvuru bulma, fareyle formül yazma, satır/sütun ekle-sil, geri al, Excel'le kopyala-yapıştır ve CSV.",
+  "ozet_en": "Spreadsheet in Angular + TypeScript with a formula engine written from scratch: 38 functions, a dependency graph that recalculates only what an edit affects, circular reference detection, click-to-write formulas, reference-safe copy, move, insert and delete, full undo, and copy-paste with Excel or CSV.",
+  "teknoloji": "Angular 22 (signals, zoneless), TypeScript, Tailwind CSS 4, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/hesap-tablosu",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/hesap-tablosu/",
+  "test": "128/128 geçti",
+  "durum": "yayinda"
  }
 ]

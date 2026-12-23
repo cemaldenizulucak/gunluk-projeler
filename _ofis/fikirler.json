@@ -275,6 +275,94 @@
    "ozet_en": "Original falling-blocks puzzle with line clears, levels and next-piece preview."
   },
   {
+   "id": "hesap-tablosu",
+   "ad": "Mini Spreadsheet",
+   "kategori": "verimlilik",
+   "ozet": "Kendi formül motoru olan hesap tablosu \"Cellgraph\" (Angular + TypeScript): 38 fonksiyon, sadece etkilenen formülleri hesaplayan bağımlılık grafiği, dairesel başvuru bulma, fareyle formül yazma, satır/sütun ekle-sil, geri al, Excel'le kopyala-yapıştır ve CSV.",
+   "teknoloji": "Angular 22 (signals, zoneless), TypeScript, Tailwind CSS 4, Vitest",
+   "durum": "yapildi",
+   "yigin": "angular",
+   "gosterir": "Parser yazma, graf algoritmaları, artımlı hesaplama, saf motor + signals.",
+   "ozet_en": "Spreadsheet in Angular + TypeScript with a formula engine written from scratch: 38 functions, a dependency graph that recalculates only what an edit affects, circular reference detection, click-to-write formulas, reference-safe copy, move, insert and delete, full undo, and copy-paste with Excel or CSV."
+  },
+  {
+   "id": "sql-oyun-alani",
+   "ad": "SQL Playground",
+   "kategori": "geliştirici",
+   "ozet": "Tarayıcıda çalışan SQL editörü: örnek veritabanları, CSV'den tablo, şema gezgini, sonuç tablosu ve sorgu geçmişi.",
+   "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, sql.js (WebAssembly), Web Worker",
+   "durum": "bekliyor",
+   "yigin": "react",
+   "gosterir": "WebAssembly, Web Worker, SQL bilgisi, büyük sonuç tablosu.",
+   "ozet_en": "In-browser SQL editor on SQLite (WebAssembly): sample databases, CSV to table, schema explorer, results grid and query history."
+  },
+  {
+   "id": "islem-gunlugu",
+   "ad": "Trading Journal",
+   "kategori": "finans",
+   "ozet": "İşlem günlüğü: CSV içe aktarma, R katı, kazanma oranı, beklenti, en büyük düşüş, sermaye eğrisi ve etikete göre analiz.",
+   "teknoloji": "Angular 22 (signals, zoneless) + TypeScript + Tailwind CSS, Typed Reactive Forms, SVG",
+   "durum": "bekliyor",
+   "yigin": "angular",
+   "gosterir": "Veri modeli, istatistik hesapları, form doğrulama, SVG grafik.",
+   "ozet_en": "Trading journal with CSV import, R-multiples, win rate, expectancy, drawdown, an equity curve and breakdowns by tag."
+  },
+  {
+   "id": "akis-editoru",
+   "ad": "Node Flow Editor",
+   "kategori": "tasarım",
+   "ozet": "Düğümleri sürükleyip bağlayarak veri akışı kurma: yakınlaştırma, bağlantı kuralları, canlı çalıştırma, otomatik yerleşim, SVG/JSON dışa aktarma.",
+   "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, SVG, Zustand",
+   "durum": "bekliyor",
+   "yigin": "react",
+   "gosterir": "Pointer olayları, geometri, graf doğrulama, geri al/yinele.",
+   "ozet_en": "Node editor for building data flows: pan and zoom, typed connections, live execution, auto layout and SVG/JSON export."
+  },
+  {
+   "id": "proje-plani",
+   "ad": "Gantt Project Planner",
+   "kategori": "iş",
+   "ozet": "Bağımlılıklı görevlerle Gantt şeması: kritik yol, sürükleyerek tarih değiştirme, iş günü takvimi ve gecikme etkisi.",
+   "teknoloji": "Angular 22 (signals, zoneless) + TypeScript + Tailwind CSS, SVG, Angular CDK",
+   "durum": "bekliyor",
+   "yigin": "angular",
+   "gosterir": "Kritik yol algoritması, tarih hesapları, sürükle bırak.",
+   "ozet_en": "Gantt planner with task dependencies, critical path, drag to reschedule, a working-day calendar and delay impact."
+  },
+  {
+   "id": "metin-karsilastir",
+   "ad": "Diff Viewer",
+   "kategori": "geliştirici",
+   "ozet": "İki metni ya da dosyayı karşılaştırma: Myers algoritması, satır ve kelime düzeyi fark, yan yana görünüm, parça parça birleştirme.",
+   "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Web Worker",
+   "durum": "bekliyor",
+   "yigin": "react",
+   "gosterir": "Klasik algoritma, sanal liste, klavye ile gezinme.",
+   "ozet_en": "Text and file diff with the Myers algorithm: line and word level changes, split view and hunk-by-hunk merge."
+  },
+  {
+   "id": "strateji-test",
+   "ad": "Strategy Backtester",
+   "kategori": "finans",
+   "ozet": "Mum verisi üzerinde kural tabanlı strateji testi: göstergeler, komisyon ve kayma, işlem listesi, sermaye eğrisi, parametre taraması.",
+   "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Canvas, Web Worker",
+   "durum": "bekliyor",
+   "yigin": "react",
+   "gosterir": "Mum grafiği çizimi, ileriye bakmayan simülasyon, worker'da hesaplama.",
+   "ozet_en": "Rule-based backtester on candle data: indicators, fees and slippage, trade list, equity curve and parameter sweeps."
+  },
+  {
+   "id": "takvim",
+   "ad": "Calendar with Recurring Events",
+   "kategori": "verimlilik",
+   "ozet": "Hafta/ay takvimi: sürükleyerek etkinlik, tekrar kuralları ve istisnalar, çakışan etkinlik yerleşimi, saat dilimi, ICS içe/dışa aktarma.",
+   "teknoloji": "Angular 22 (signals, zoneless) + TypeScript + Tailwind CSS, Angular CDK, IndexedDB",
+   "durum": "bekliyor",
+   "yigin": "angular",
+   "gosterir": "Tekrar kuralları, saat dilimi, yerleşim algoritması.",
+   "ozet_en": "Week and month calendar with drag to create, recurrence rules and exceptions, overlap layout, time zones and ICS import/export."
+  },
+  {
    "id": "klavye-hiz",
    "ad": "Typing Speed Test",
    "kategori": "oyun",
