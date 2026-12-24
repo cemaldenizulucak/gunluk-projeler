@@ -291,7 +291,7 @@
    "kategori": "geliştirici",
    "ozet": "Tarayıcıda çalışan SQL editörü: örnek veritabanları, CSV'den tablo, şema gezgini, sonuç tablosu ve sorgu geçmişi.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, sql.js (WebAssembly), Web Worker",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "react",
    "gosterir": "WebAssembly, Web Worker, SQL bilgisi, büyük sonuç tablosu.",
    "ozet_en": "In-browser SQL editor on SQLite (WebAssembly): sample databases, CSV to table, schema explorer, results grid and query history."

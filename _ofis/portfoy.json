@@ -362,5 +362,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/hesap-tablosu/",
   "test": "128/128 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-24",
+  "id": "sql-oyun-alani",
+  "ad": "SQL Playground",
+  "kategori": "geliştirici",
+  "yigin": "react",
+  "ozet": "Tarayıcıda gerçek SQLite çalıştıran SQL editörü \"Rowlight\" (React + TypeScript, WebAssembly, Web Worker): iki örnek veritabanı, CSV ve .sqlite açma, hatanın tam yerini gösterme ve düzeltme önerisi, bitmeyen sorguyu durdurma, sade dille sorgu planı, otomatik kontrol edilen 12 alıştırma ve kalıcı kayıt.",
+  "ozet_en": "SQL editor in React + TypeScript that runs real SQLite in the browser (WebAssembly in a Web Worker): sample databases, CSV and .sqlite files, errors that point at the exact word with a suggested fix, a stop button for endless queries, query plans in plain words, 12 auto-checked practice tasks and a virtualized results grid.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS 4, SQLite (WebAssembly), Web Worker, CodeMirror 6, Zustand, TanStack Virtual, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/sql-oyun-alani",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/sql-oyun-alani/",
+  "test": "108/108 geçti",
+  "durum": "yayinda"
  }
 ]

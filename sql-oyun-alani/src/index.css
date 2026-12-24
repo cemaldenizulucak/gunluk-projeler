@@ -1,0 +1,80 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #eef2f0;
+  --panel: #ffffff;
+  --sunken: #f5f8f6;
+  --line: #d3ddd8;
+  --ink: #14201b;
+  --muted: #55655e;
+  --accent: #0b7a50;
+  --accent-ink: #ffffff;
+  --accent-soft: #d9f2e6;
+  --bad: #b3261e;
+  --bad-soft: #fde9e7;
+  --warn: #8a5300;
+  --warn-soft: #fdf0d8;
+  --sql-keyword: #0b6b8f;
+  --sql-string: #a13d12;
+  --sql-number: #7a3fa0;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #0b110f;
+  --panel: #121b18;
+  --sunken: #0e1613;
+  --line: #26352f;
+  --ink: #e3ece8;
+  --muted: #93a69e;
+  --accent: #4ade9c;
+  --accent-ink: #06210f;
+  --accent-soft: #15382a;
+  --bad: #ff9d94;
+  --bad-soft: #3b1a18;
+  --warn: #f4c06a;
+  --warn-soft: #35270f;
+  --sql-keyword: #6cc7ea;
+  --sql-string: #f0a583;
+  --sql-number: #cba6e8;
+}
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+}
+
+@layer base {
+  body { @apply bg-bg text-ink antialiased; }
+  button:not(:disabled), select { cursor: pointer; }
+  :focus-visible { @apply outline-2 outline-offset-1 outline-accent; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-8 items-center justify-center gap-1.5 rounded-md border border-line bg-panel px-3 text-sm font-medium whitespace-nowrap text-ink hover:bg-sunken disabled:opacity-50;
+  }
+  .btn-primary { @apply border-accent bg-accent text-accent-ink hover:bg-accent hover:opacity-90; }
+  .btn-quiet { @apply border-transparent bg-transparent; }
+  .field { @apply h-8 rounded-md border border-line bg-panel px-2 text-sm text-ink; }
+  .menu { @apply absolute z-30 mt-1 min-w-56 rounded-lg border border-line bg-panel p-1 shadow-lg; }
+  .menu-item { @apply block w-full rounded-md px-3 py-1.5 text-left text-sm hover:bg-sunken; }
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+kbd { @apply rounded border border-line bg-sunken px-1 font-mono text-[0.85em]; }
