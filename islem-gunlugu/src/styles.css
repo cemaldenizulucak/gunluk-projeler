@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #eef1f5;
+  --surface: #ffffff;
+  --ink: #161a22;
+  --muted: #586172;
+  --line: #d8dde6;
+  --hover: #f2f5f9;
+  --gain: #2563c9;
+  --loss: #c93f35;
+  --alt: #96650a;
+}
+:root.dark {
+  color-scheme: dark;
+  --bg: #0d1015;
+  --surface: #15181e;
+  --ink: #e8ebf1;
+  --muted: #9aa3b3;
+  --line: #2b303a;
+  --hover: #1e222a;
+  --gain: #6ea4f7;
+  --loss: #ee7b6f;
+  --alt: #dfa63c;
+}
+
+@theme inline {
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-hover: var(--hover);
+  --color-gain: var(--gain);
+  --color-loss: var(--loss);
+  --color-alt: var(--alt);
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gain;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-line bg-surface px-3 text-sm font-medium whitespace-nowrap hover:bg-hover disabled:opacity-45;
+  }
+  .btn-main {
+    @apply border-ink bg-ink text-surface hover:bg-ink/85;
+  }
+  .field {
+    @apply h-9 w-full min-w-0 rounded-md border border-line bg-surface px-2.5 text-sm aria-invalid:border-loss;
+  }
+  .panel {
+    @apply rounded-lg border border-line bg-surface p-4 sm:p-5;
+  }
+  .title {
+    @apply text-base font-semibold;
+  }
+  .hint {
+    @apply text-sm text-muted;
+  }
+  .link {
+    @apply rounded-sm text-sm font-medium underline decoration-line decoration-2 underline-offset-4 hover:decoration-ink;
+  }
+  .seg {
+    @apply inline-flex max-w-full overflow-x-auto rounded-md border border-line bg-surface p-0.5;
+  }
+  .seg button {
+    @apply h-7.5 shrink-0 rounded px-2.5 text-sm font-medium text-muted hover:text-ink aria-pressed:bg-ink aria-pressed:text-surface;
+  }
+  .tip {
+    @apply pointer-events-none absolute z-10 w-max max-w-60 rounded-md border border-line bg-surface px-2.5 py-1.5 text-xs shadow-md;
+  }
+  .num {
+    @apply tabular-nums;
+  }
+}

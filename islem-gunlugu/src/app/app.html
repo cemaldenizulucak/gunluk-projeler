@@ -1,0 +1,236 @@
+<header class="border-b border-line bg-surface">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
+    <h1 class="mr-2 text-xl font-bold tracking-tight [font-stretch:115%]">Afterbell</h1>
+    <nav class="seg" aria-label="Views">
+      <button type="button" [attr.aria-pressed]="view() === 'review'" (click)="view.set('review')">
+        Review
+      </button>
+      <button type="button" [attr.aria-pressed]="view() === 'trades'" (click)="view.set('trades')">
+        Trades
+      </button>
+    </nav>
+    <div class="flex flex-wrap items-center gap-2 sm:ml-auto">
+      <button
+        type="button"
+        class="btn w-9 px-0"
+        aria-label="Undo"
+        title="Undo (Ctrl+Z)"
+        [disabled]="!store.canUndo()"
+        (click)="store.undo()"
+      >
+        ↶
+      </button>
+      <button
+        type="button"
+        class="btn w-9 px-0"
+        aria-label="Redo"
+        title="Redo (Ctrl+Y)"
+        [disabled]="!store.canRedo()"
+        (click)="store.redo()"
+      >
+        ↷
+      </button>
+      <button
+        type="button"
+        class="btn w-9 px-0"
+        [attr.aria-label]="dark() ? 'Use light theme' : 'Use dark theme'"
+        (click)="toggleTheme()"
+      >
+        {{ dark() ? '☀' : '☾' }}
+      </button>
+      <button type="button" class="btn num" (click)="dialog.set({ name: 'account' })">
+        <span class="sr-only">Account: </span>Start {{ start() }}
+      </button>
+      <button type="button" class="btn" [disabled]="!store.filtered().length" (click)="exportCsv()">
+        Export
+      </button>
+      <button type="button" class="btn" (click)="dialog.set({ name: 'import' })">Import</button>
+      <button type="button" class="btn btn-main" title="Add trade (N)" (click)="addTrade()">
+        Add trade
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="mx-auto grid max-w-6xl gap-4 px-4 py-5 *:min-w-0">
+  @if (store.saveFailed()) {
+    <p class="rounded-md border border-loss px-4 py-2 text-sm" role="alert">
+      This browser did not save your last change. Export your trades before you close the page.
+    </p>
+  }
+  @if (store.isSample()) {
+    <p class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+      <span
+        ><strong>These are invented sample trades.</strong> They disappear when you add or import
+        your own.</span
+      >
+      <button type="button" class="link" (click)="store.clear()">Start empty</button>
+    </p>
+  }
+
+  @if (store.trades().length) {
+    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filters">
+      <div class="seg">
+        <button
+          type="button"
+          [attr.aria-pressed]="!store.filters().from && !store.filters().to"
+          (click)="store.setFilter({ from: '', to: '' })"
+        >
+          All time
+        </button>
+        @for (p of periods; track p.days) {
+          <button type="button" (click)="store.lastDays(p.days)">{{ p.label }}</button>
+        }
+      </div>
+      <input
+        class="field w-36"
+        type="date"
+        aria-label="From"
+        [value]="store.filters().from"
+        (change)="store.setFilter({ from: $any($event.target).value })"
+      />
+      <input
+        class="field w-36"
+        type="date"
+        aria-label="To"
+        [value]="store.filters().to"
+        (change)="store.setFilter({ to: $any($event.target).value })"
+      />
+      <select
+        class="field w-auto"
+        aria-label="Symbol"
+        (change)="store.setFilter({ symbol: $any($event.target).value })"
+      >
+        <option value="" [selected]="!store.filters().symbol">All symbols</option>
+        @for (s of store.symbols(); track s) {
+          <option [value]="s" [selected]="store.filters().symbol === s">{{ s }}</option>
+        }
+      </select>
+      <select
+        class="field w-auto"
+        aria-label="Side"
+        (change)="store.setFilter({ side: $any($event.target).value })"
+      >
+        <option value="" [selected]="!store.filters().side">Long and short</option>
+        <option value="long" [selected]="store.filters().side === 'long'">Long</option>
+        <option value="short" [selected]="store.filters().side === 'short'">Short</option>
+      </select>
+      @if (store.tags().length) {
+        <select
+          class="field w-auto max-w-44"
+          aria-label="Tag"
+          (change)="store.setFilter({ tag: $any($event.target).value })"
+        >
+          <option value="" [selected]="!store.filters().tag">All tags</option>
+          @for (t of store.tags(); track t) {
+            <option [value]="t" [selected]="store.filters().tag === t">{{ t }}</option>
+          }
+        </select>
+      }
+      @if (store.isFiltered()) {
+        <button type="button" class="link" (click)="store.resetFilters()">Clear filters</button>
+      }
+    </div>
+
+    @if (!store.filtered().length) {
+      <section class="panel py-16 text-center">
+        <p class="font-semibold">No trades match these filters.</p>
+        <button type="button" class="btn mt-3" (click)="store.resetFilters()">
+          Show all trades
+        </button>
+      </section>
+    } @else if (view() === 'trades') {
+      <app-trade-table (edit)="editTrade($event)" />
+    } @else if (!store.closed().length) {
+      <section class="panel py-16 text-center">
+        <p class="font-semibold">Only open positions so far.</p>
+        <p class="hint mt-1">Results appear once a trade has an exit.</p>
+        <button type="button" class="btn mt-3" (click)="view.set('trades')">See open trades</button>
+      </section>
+    } @else {
+      <app-edge-panel />
+      <section class="panel" aria-label="Balance">
+        <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="title">Balance after each trade</h2>
+          @if (store.whatIf()) {
+            <ul class="flex gap-4 text-sm" aria-label="Legend">
+              <li class="flex items-center gap-1.5">
+                <span class="h-0.5 w-5 bg-ink" aria-hidden="true"></span>Actual
+              </li>
+              <li class="flex items-center gap-1.5">
+                <span class="w-5 border-t-2 border-dashed border-alt" aria-hidden="true"></span>What
+                if
+              </li>
+            </ul>
+          } @else if (openCount()) {
+            <p class="hint">
+              {{ openCount() }} open {{ openCount() === 1 ? 'position is' : 'positions are' }} not
+              included
+            </p>
+          }
+        </div>
+        <app-what-if />
+        <app-equity-chart
+          [curve]="store.curve()"
+          [alternative]="store.whatIf()?.curve ?? null"
+          [start]="store.chartStart()"
+          [currency]="store.currency()"
+        />
+      </section>
+      <app-breakdown-panel />
+      <div class="grid gap-4 *:min-w-0 lg:grid-cols-2">
+        <app-r-histogram />
+        <app-month-calendar (pick)="showDay($event)" />
+      </div>
+    }
+  } @else {
+    <section class="panel px-6 py-16 text-center">
+      <h2 class="text-2xl font-semibold">Your journal is empty</h2>
+      <p class="hint mx-auto mt-2 max-w-md">
+        Import a file from your broker or add your last trade. Give each trade a stop, and Afterbell
+        can tell you whether the results are more than luck.
+      </p>
+      <div class="mt-5 flex flex-wrap justify-center gap-2">
+        <button type="button" class="btn btn-main" (click)="dialog.set({ name: 'import' })">
+          Import a file
+        </button>
+        <button type="button" class="btn" (click)="addTrade()">Add a trade</button>
+        <button type="button" class="btn" (click)="store.loadSample()">
+          Look at sample trades
+        </button>
+      </div>
+    </section>
+  }
+</main>
+
+<footer class="mx-auto max-w-6xl px-4 pb-8 text-xs text-muted">
+  Everything stays in this browser. Afterbell describes past trades; it is not financial advice.
+</footer>
+
+<div
+  class="pointer-events-none fixed inset-x-0 bottom-4 z-20 flex justify-center px-4"
+  role="status"
+>
+  @if (store.message(); as m) {
+    <p
+      class="pointer-events-auto flex items-center gap-3 rounded-lg bg-ink px-4 py-2 text-sm text-surface shadow-lg"
+    >
+      {{ m }}
+      <button type="button" class="px-1" aria-label="Dismiss" (click)="store.message.set('')">
+        ✕
+      </button>
+    </p>
+  }
+</div>
+
+@switch (dialog()?.name) {
+  @case ('trade') {
+    <app-trade-form [trade]="dialogTrade()" (closed)="dialog.set(null)" />
+  }
+  @case ('import') {
+    <app-import-dialog (closed)="dialog.set(null)" />
+  }
+  @case ('account') {
+    <app-account-form (closed)="dialog.set(null)" />
+  }
+}

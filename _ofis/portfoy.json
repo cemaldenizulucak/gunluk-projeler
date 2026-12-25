@@ -376,5 +376,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/sql-oyun-alani/",
   "test": "108/108 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-25",
+  "id": "islem-gunlugu",
+  "ad": "Trading Journal",
+  "kategori": "finans",
+  "yigin": "angular",
+  "ozet": "Broker dosyasını içe aktaran işlem günlüğü \"Afterbell\" (Angular + TypeScript): işlem başına ortalama R ve %95 aralıkla \"avantaj mı şans mı\" yorumu, bir alışkanlığı çıkarınca sermaye eğrisini karşılaştırma, tek tek emirleri işleme çevirme, tekrar yüklemede çift kayıt engeli, düşüş analizi, takvim ve geri al.",
+  "ozet_en": "Trading journal in Angular + TypeScript that tests whether results are an edge or luck: average R with a bootstrap 95% range, what-if curves that leave out a habit, broker CSV import that joins single orders into trades and never doubles them, drawdown with recovery date, breakdowns, an R distribution and a daily calendar.",
+  "teknoloji": "Angular 22 (signals, zoneless), TypeScript, Typed Reactive Forms, Tailwind CSS 4, SVG, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/islem-gunlugu",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/islem-gunlugu/",
+  "test": "84/84 geçti",
+  "durum": "yayinda"
  }
 ]

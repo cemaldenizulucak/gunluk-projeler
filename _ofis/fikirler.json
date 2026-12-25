@@ -300,12 +300,12 @@
    "id": "islem-gunlugu",
    "ad": "Trading Journal",
    "kategori": "finans",
-   "ozet": "İşlem günlüğü: CSV içe aktarma, R katı, kazanma oranı, beklenti, en büyük düşüş, sermaye eğrisi ve etikete göre analiz.",
-   "teknoloji": "Angular 22 (signals, zoneless) + TypeScript + Tailwind CSS, Typed Reactive Forms, SVG",
-   "durum": "bekliyor",
+   "ozet": "Broker dosyasını içe aktaran işlem günlüğü \"Afterbell\" (Angular + TypeScript): işlem başına ortalama R ve %95 aralıkla \"avantaj mı şans mı\" yorumu, bir alışkanlığı çıkarınca sermaye eğrisini karşılaştırma, tek tek emirleri işleme çevirme, tekrar yüklemede çift kayıt engeli, düşüş analizi, takvim ve geri al.",
+   "teknoloji": "Angular 22 (signals, zoneless), TypeScript, Typed Reactive Forms, Tailwind CSS 4, SVG, Vitest",
+   "durum": "yapildi",
    "yigin": "angular",
    "gosterir": "Veri modeli, istatistik hesapları, form doğrulama, SVG grafik.",
-   "ozet_en": "Trading journal with CSV import, R-multiples, win rate, expectancy, drawdown, an equity curve and breakdowns by tag."
+   "ozet_en": "Trading journal in Angular + TypeScript that tests whether results are an edge or luck: average R with a bootstrap 95% range, what-if curves that leave out a habit, broker CSV import that joins single orders into trades and never doubles them, drawdown with recovery date, breakdowns, an R distribution and a daily calendar."
   },
   {
    "id": "akis-editoru",
