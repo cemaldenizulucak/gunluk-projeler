@@ -313,7 +313,7 @@
    "kategori": "tasarım",
    "ozet": "Düğümleri sürükleyip bağlayarak veri akışı kurma: yakınlaştırma, bağlantı kuralları, canlı çalıştırma, otomatik yerleşim, SVG/JSON dışa aktarma.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, SVG, Zustand",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "react",
    "gosterir": "Pointer olayları, geometri, graf doğrulama, geri al/yinele.",
    "ozet_en": "Node editor for building data flows: pan and zoom, typed connections, live execution, auto layout and SVG/JSON export."

@@ -390,5 +390,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/islem-gunlugu/",
   "test": "84/84 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-26",
+  "id": "akis-editoru",
+  "ad": "Node Flow Editor",
+  "kategori": "tasarım",
+  "yigin": "react",
+  "ozet": "Düğümleri kablolarla bağlayarak veri akışı kurma aracı \"Millrace\" (React + TypeScript): 15 düğüm türü, tipli bağlantılar ve uymayan bağlantının nedeni, sadece değişen yeri yeniden hesaplama, otomatik yerleşim, kendi yazdığım formül dili, klavye ve dokunma desteği, SVG ve JSON dışa aktarma.",
+  "ozet_en": "Visual data flow editor in React + TypeScript: 15 node types, typed wires that say why a connection is refused, live results that recalculate only what changed, automatic layout with few crossings, a formula language with its own parser, full keyboard and touch support, SVG and JSON export.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS 4, SVG, Zustand, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/akis-editoru",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/akis-editoru/",
+  "test": "115/115 geçti",
+  "durum": "yayinda"
  }
 ]

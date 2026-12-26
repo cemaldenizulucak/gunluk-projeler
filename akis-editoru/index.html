@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Millrace: a node editor for tables and numbers. Connect nodes with typed wires, see every result live, arrange the graph and export it. Built with React, TypeScript and SVG." />
+    <title>Millrace · Node Flow Editor</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 7c8 0 6 10 14 10' fill='none' stroke='%231f62d6' stroke-width='3'/><rect x='1.5' y='3.5' width='7' height='7' rx='1.5' fill='%2360606c'/><circle cx='19' cy='17' r='3.7' fill='%23c4500c'/></svg>" />
+    <script>
+      try {
+        const saved = localStorage.getItem('millrace:theme');
+        if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
