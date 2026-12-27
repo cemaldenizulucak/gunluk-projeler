@@ -1,0 +1,294 @@
+<div
+  #scroller
+  class="relative h-full overflow-auto overscroll-x-contain bg-surface [--left:9.5rem] md:[--left:24rem]"
+  [class.select-none]="dragging()"
+>
+  <div class="relative" [style.width]="'calc(var(--left) + ' + width() + 'px)'">
+    <div class="sticky top-0 z-20 flex border-b border-line" [style.height.px]="headerHeight">
+      <div
+        class="sticky left-0 z-10 flex w-(--left) shrink-0 items-end border-r border-line bg-surface px-3 pb-1.5 text-sm font-medium text-muted"
+        aria-hidden="true"
+      >
+        <span class="flex-1">Task</span>
+        <span class="hidden w-10 text-right md:block">Days</span>
+        <span class="hidden w-16 text-right md:block">Start</span>
+        <span class="hidden w-16 text-right md:block">Finish</span>
+        <span class="hidden w-14 text-right md:block">Slack</span>
+      </div>
+      <svg
+        class="shrink-0 bg-surface text-sm"
+        [attr.width]="width()"
+        [attr.height]="headerHeight"
+        aria-hidden="true"
+      >
+        @for (t of header().top; track t.day) {
+          <line class="stroke-line" [attr.x1]="x(t.day)" [attr.x2]="x(t.day)" y1="0" y2="24" />
+          <text class="fill-ink font-semibold" [attr.x]="x(t.day) + 6" y="17">{{ t.label }}</text>
+        }
+        @for (t of header().bottom; track t.day) {
+          <line class="stroke-line" [attr.x1]="x(t.day)" [attr.x2]="x(t.day)" y1="24" y2="48" />
+          <text class="fill-muted tabular-nums" [attr.x]="x(t.day) + 6" y="41">{{ t.label }}</text>
+        }
+        @if (lines().today; as at) {
+          <circle class="fill-today" [attr.cx]="at" cy="44" r="4" />
+        }
+      </svg>
+    </div>
+
+    <div class="flex">
+      <ol
+        #list
+        class="sticky left-0 z-10 w-(--left) shrink-0 border-r border-line bg-surface"
+        aria-label="Tasks"
+      >
+        @for (r of store.rows(); track r.kind === 'phase' ? 'phase:' + r.name : r.task.id) {
+          @if (r.kind === 'phase') {
+            <li class="border-b border-line bg-off" [style.height.px]="row">
+              <button
+                type="button"
+                class="flex h-full w-full items-center gap-2 px-3 text-left font-semibold -outline-offset-2"
+                [attr.aria-expanded]="r.open"
+                (click)="store.togglePhase(r.name)"
+              >
+                <span
+                  class="text-xs text-muted transition-transform motion-reduce:transition-none"
+                  [class.-rotate-90]="!r.open"
+                  aria-hidden="true"
+                  >▼</span
+                >
+                <span class="truncate">{{ r.name || 'No phase' }}</span>
+                <span class="ml-auto text-sm font-normal text-muted"
+                  >{{ r.tasks.length }}<span class="sr-only"> tasks</span></span
+                >
+              </button>
+            </li>
+          } @else if (slot(r); as s) {
+            <li class="border-b border-line" [style.height.px]="row">
+              <button
+                type="button"
+                class="flex h-full w-full items-center border-l-4 border-transparent pr-3 pl-2 text-left tabular-nums -outline-offset-2 hover:bg-off aria-pressed:border-today aria-pressed:bg-off"
+                [attr.data-row]="r.task.id"
+                [attr.aria-label]="describe(s)"
+                [attr.aria-pressed]="store.selectedId() === r.task.id"
+                aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight Delete"
+                [tabindex]="isTabStop(r) ? 0 : -1"
+                (click)="store.select(r.task.id)"
+                (keydown)="onRowKey($event, r.task)"
+              >
+                <span class="min-w-0 flex-1 truncate">{{ r.task.name }}</span>
+                <span class="hidden w-10 text-right md:block">{{ s.end - s.start || '◆' }}</span>
+                <span class="hidden w-16 text-right md:block">{{ shortDate(s.startDay) }}</span>
+                <span class="hidden w-16 text-right md:block">{{ shortDate(s.finishDay) }}</span>
+                <span
+                  class="hidden w-14 text-right md:block"
+                  [class]="s.critical ? 'font-semibold text-alert' : 'text-muted'"
+                  >{{ s.critical ? 'none' : s.slack }}</span
+                >
+              </button>
+            </li>
+          }
+        }
+      </ol>
+
+      <svg
+        #canvas
+        class="block shrink-0"
+        data-testid="canvas"
+        (touchmove)="keepFinger($event)"
+        [attr.width]="width()"
+        [attr.height]="height()"
+        aria-hidden="true"
+      >
+        <defs>
+          @for (c of ['line', 'near', 'critical', 'wire']; track c) {
+            <marker
+              [attr.id]="'arrow-' + c"
+              viewBox="0 0 8 8"
+              refX="7"
+              refY="4"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto"
+              markerUnits="userSpaceOnUse"
+            >
+              <path
+                d="M0 0.5L8 4L0 7.5Z"
+                [class]="
+                  c === 'critical' ? 'fill-critical' : c === 'line' ? 'fill-muted' : 'fill-today'
+                "
+              />
+            </marker>
+          }
+        </defs>
+
+        @for (t of shading(); track t.day) {
+          <rect
+            class="fill-off"
+            [attr.x]="x(t.day)"
+            y="0"
+            [attr.width]="t.span * px()"
+            [attr.height]="height()"
+          />
+        }
+        @for (r of store.rows(); track $index) {
+          @if (r.kind === 'task' && r.task.id === (wire()?.target?.id ?? store.selectedId())) {
+            <rect
+              class="fill-today/8"
+              x="0"
+              [attr.y]="$index * row"
+              [attr.width]="width()"
+              [attr.height]="row"
+            />
+          }
+          <line
+            class="stroke-line"
+            x1="0"
+            [attr.x2]="width()"
+            [attr.y1]="($index + 1) * row - 0.5"
+            [attr.y2]="($index + 1) * row - 0.5"
+          />
+        }
+
+        @if (lines().today; as at) {
+          <line class="stroke-today" [attr.x1]="at" [attr.x2]="at" y1="0" [attr.y2]="height()" />
+        }
+        @if (lines().target; as at) {
+          <line
+            class="stroke-ink"
+            stroke-width="1.5"
+            stroke-dasharray="2 4"
+            [attr.x1]="at"
+            [attr.x2]="at"
+            y1="0"
+            [attr.y2]="height()"
+          />
+          <text class="fill-ink text-sm font-medium" [attr.x]="at + 6" y="23">Target</text>
+        }
+        @if (store.rows().length) {
+          <line
+            class="stroke-critical"
+            stroke-width="1.5"
+            [attr.x1]="lines().finish"
+            [attr.x2]="lines().finish"
+            y1="0"
+            [attr.y2]="height()"
+          />
+        }
+
+        @for (p of phaseBars(); track p.name) {
+          <path
+            class="fill-ink"
+            [attr.d]="
+              'M' + p.left + ' ' + (p.y - 4) + 'H' + p.right + 'v9l-5 -5H' + (p.left + 5) + 'l-5 5Z'
+            "
+          />
+        }
+
+        @for (a of arrows(); track a.id) {
+          <path
+            fill="none"
+            [class]="a.critical ? 'stroke-critical' : a.near ? 'stroke-today' : 'stroke-muted/70'"
+            [attr.stroke-width]="a.near ? 2 : 1.25"
+            [attr.d]="a.path"
+            [attr.marker-end]="
+              'url(#arrow-' + (a.critical ? 'critical' : a.near ? 'near' : 'line') + ')'
+            "
+          />
+        }
+
+        @for (b of bars(); track b.slot.task.id) {
+          <g class="group" [attr.data-task]="b.slot.task.id" (click)="store.select(b.slot.task.id)">
+            <title>{{ b.title }}</title>
+            @if (b.baseline; as base) {
+              <rect
+                class="fill-muted/45"
+                [attr.x]="base.left"
+                [attr.y]="b.box.y + bar / 2 + 2"
+                [attr.width]="base.right - base.left"
+                height="3"
+              />
+            }
+            @if (b.ghost; as g) {
+              <rect
+                class="fill-none stroke-muted"
+                stroke-dasharray="3 3"
+                [attr.x]="g.left + 0.5"
+                [attr.y]="g.y - bar / 2 + 0.5"
+                [attr.width]="g.right - g.left - 1"
+                [attr.height]="bar - 1"
+              />
+            }
+            @if (b.tail; as end) {
+              <path
+                class="fill-none stroke-bar"
+                stroke-width="1.5"
+                [attr.d]="'M' + b.box.right + ' ' + b.box.y + 'H' + end + 'm0 -4v8'"
+              />
+            }
+            @if (b.diamond) {
+              <path
+                class="cursor-grab"
+                data-part="bar"
+                [class]="b.slot.critical ? 'fill-critical' : 'fill-bar'"
+                [attr.d]="'M' + b.box.left + ' ' + b.box.y + 'l9 -10l9 10l-9 10Z'"
+                (pointerdown)="grab($event, 'move', b.slot.task.id)"
+              />
+            } @else {
+              <rect
+                class="cursor-grab"
+                data-part="bar"
+                rx="2"
+                [class]="b.slot.critical ? 'fill-critical' : 'fill-bar'"
+                [attr.x]="b.box.left"
+                [attr.y]="b.box.y - bar / 2"
+                [attr.width]="b.box.right - b.box.left"
+                [attr.height]="bar"
+                (pointerdown)="grab($event, 'move', b.slot.task.id)"
+              />
+              @if (b.progress) {
+                <rect
+                  class="pointer-events-none"
+                  [class]="b.slot.critical ? 'fill-critical-done' : 'fill-bar-done'"
+                  [attr.x]="b.box.left"
+                  [attr.y]="b.box.y - 3"
+                  [attr.width]="b.progress"
+                  height="6"
+                />
+              }
+              <rect
+                class="cursor-ew-resize fill-transparent"
+                data-part="edge"
+                [attr.x]="b.box.right - edge(b.box)"
+                [attr.y]="b.box.y - bar / 2"
+                [attr.width]="edge(b.box) + 3"
+                [attr.height]="bar"
+                (pointerdown)="grab($event, 'resize', b.slot.task.id)"
+              />
+            }
+            <circle
+              class="cursor-crosshair fill-surface stroke-today group-hover:opacity-100"
+              [class.opacity-0]="store.selectedId() !== b.slot.task.id"
+              data-part="link"
+              stroke-width="2"
+              [attr.cx]="b.box.right + 11"
+              [attr.cy]="b.box.y"
+              r="5"
+              (pointerdown)="grab($event, 'link', b.slot.task.id)"
+            />
+          </g>
+        }
+
+        @if (wire(); as w) {
+          <path
+            class="pointer-events-none"
+            [class]="w.target && !w.allowed ? 'stroke-critical' : 'stroke-today'"
+            stroke-width="2"
+            [attr.stroke-dasharray]="w.allowed ? null : '4 4'"
+            [attr.d]="w.path"
+            marker-end="url(#arrow-wire)"
+          />
+        }
+      </svg>
+    </div>
+  </div>
+</div>

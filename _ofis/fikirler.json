@@ -322,12 +322,12 @@
    "id": "proje-plani",
    "ad": "Gantt Project Planner",
    "kategori": "iş",
-   "ozet": "Bağımlılıklı görevlerle Gantt şeması: kritik yol, sürükleyerek tarih değiştirme, iş günü takvimi ve gecikme etkisi.",
-   "teknoloji": "Angular 22 (signals, zoneless) + TypeScript + Tailwind CSS, SVG, Angular CDK",
-   "durum": "bekliyor",
+   "ozet": "Gecikmenin bitişi kaydırıp kaydırmadığını gösteren Gantt planlayıcı \"Slackline\" (Angular + TypeScript): kritik yol ve bolluk hesabı, kaydırıcıyla gecikme deneme, sürükleyerek taşıma ve bağlama, her tarihin nedeni, dört bağlantı türü, döngü engeli, tatilli iş günü takvimi, baseline ve hedef tarih.",
+   "teknoloji": "Angular 22 (signals, zoneless), TypeScript, Reactive Forms, Tailwind CSS 4, SVG, Pointer Events, Vitest",
+   "durum": "yapildi",
    "yigin": "angular",
    "gosterir": "Kritik yol algoritması, tarih hesapları, sürükle bırak.",
-   "ozet_en": "Gantt planner with task dependencies, critical path, drag to reschedule, a working-day calendar and delay impact."
+   "ozet_en": "Gantt planner in Angular + TypeScript that shows what a delay costs before it happens: critical path and slack, a slip test that lists every task it moves, drag to move, resize and link with live rescheduling, the reason behind every date, four dependency types, loop detection, a working-day calendar, baseline and target date."
   },
   {
    "id": "metin-karsilastir",

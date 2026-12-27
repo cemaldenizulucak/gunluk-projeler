@@ -1,0 +1,186 @@
+@let view = store.shown();
+@let shift = store.finishShift();
+<div class="flex min-h-dvh flex-col lg:h-dvh">
+  <header class="bg-band text-white">
+    <div class="flex flex-wrap items-center gap-2 px-4 pt-3">
+      <p class="mr-1 text-lg font-semibold">Slackline</p>
+      <button
+        type="button"
+        class="max-w-full truncate rounded px-1 text-left text-white/80 underline decoration-white/30 underline-offset-4 outline-white hover:text-white"
+        aria-haspopup="dialog"
+        (click)="dialog.set('plan')"
+      >
+        {{ store.plan().name }}<span class="sr-only">: plan and calendar</span>
+      </button>
+      <div class="flex flex-wrap gap-1.5 sm:ml-auto sm:gap-2">
+        <button
+          type="button"
+          class="band-btn px-0"
+          aria-label="Undo"
+          title="Undo (Ctrl+Z)"
+          [disabled]="!store.canUndo()"
+          (click)="store.undo()"
+        >
+          ↶
+        </button>
+        <button
+          type="button"
+          class="band-btn px-0"
+          aria-label="Redo"
+          title="Redo (Ctrl+Y)"
+          [disabled]="!store.canRedo()"
+          (click)="store.redo()"
+        >
+          ↷
+        </button>
+        <button
+          type="button"
+          class="band-btn px-0"
+          [attr.aria-label]="dark() ? 'Use light theme' : 'Use dark theme'"
+          (click)="toggleTheme()"
+        >
+          {{ dark() ? '☀' : '☾' }}
+        </button>
+        <button type="button" class="band-btn" (click)="dialog.set('plan')">Calendar</button>
+        <button type="button" class="band-btn" (click)="dialog.set('file')">Files</button>
+        <button
+          type="button"
+          class="band-btn border-white bg-white text-[#0f3a40] hover:bg-white/85"
+          title="Add task (N)"
+          (click)="addTask()"
+        >
+          Add task
+        </button>
+      </div>
+    </div>
+
+    @if (store.plan().tasks.length) {
+      <div class="flex flex-wrap items-end gap-x-10 gap-y-2 px-4 pt-3 pb-4">
+        <h1 data-testid="finish">
+          <span class="block text-white/75">{{
+            store.comparing() ? 'Would finish' : 'Finishes'
+          }}</span>&ngsp;
+          <span class="text-4xl leading-none font-semibold tabular-nums">{{
+            longDate(view.finishDay)
+          }}</span>
+          &ngsp;
+          @if (shift) {
+            <span
+              class="ml-2 inline-block rounded px-2 py-0.5 align-top text-lg font-semibold tabular-nums"
+              [class]="shift > 0 ? 'bg-[#ffb08c] text-[#3b1202]' : 'bg-[#a5e0d8] text-[#08302f]'"
+              >{{ signed(shift) }} {{ abs(shift) === 1 ? 'day' : 'days' }}</span
+            >
+          }
+        </h1>
+        @if (store.targetMargin(); as margin) {
+          <p data-testid="target">
+            <span class="block text-white/75">Target</span>&ngsp;
+            <span class="text-xl font-medium" [class.text-[#ffb08c]]="margin < 0">
+              {{ workingDays(abs(margin)) }} {{ margin > 0 ? 'to spare' : 'late' }}
+            </span>
+          </p>
+        } @else if (store.targetMargin() === 0) {
+          <p data-testid="target">
+            <span class="block text-white/75">Target</span>&ngsp;
+            <span class="text-xl font-medium">just in time</span>
+          </p>
+        }
+        <p>
+          <span class="block text-white/75">Critical</span>
+          <span class="text-xl font-medium"
+            >{{ view.critical }} of {{ count(store.plan().tasks.length, 'task') }}</span
+          >
+        </p>
+        <div>
+          <span class="block text-white/75">Baseline</span>
+          <span class="text-xl font-medium" data-testid="baseline">
+            @if (store.baselineShift() === null) {
+              not set
+            } @else if (store.baselineShift()) {
+              {{ signed(store.baselineShift()!) }}
+              {{ abs(store.baselineShift()!) === 1 ? 'day' : 'days' }}
+            } @else {
+              on plan
+            }
+          </span>
+          <button
+            type="button"
+            class="ml-2 rounded underline decoration-white/40 underline-offset-4 outline-white hover:decoration-white"
+            (click)="setBaseline()"
+          >
+            Set to now
+          </button>
+        </div>
+      </div>
+    } @else {
+      <h1 class="px-4 pt-3 pb-4 text-2xl font-semibold">No tasks yet</h1>
+    }
+  </header>
+
+  @if (store.saveFailed()) {
+    <p class="border-b border-line bg-surface px-4 py-2 font-medium text-alert" role="alert">
+      This browser did not save your last change. Save a plan file before you close the page.
+    </p>
+  }
+
+  <main class="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1fr)_21rem]">
+    @if (store.plan().tasks.length) {
+      <section class="flex min-h-0 min-w-0 flex-col" aria-label="Chart">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line px-4 py-2">
+          <div class="seg" role="group" aria-label="Zoom">
+            @for (z of zooms; track z.id) {
+              <button
+                type="button"
+                [attr.aria-pressed]="store.zoom() === z.id"
+                (click)="store.zoom.set(z.id)"
+              >
+                {{ z.label }}
+              </button>
+            }
+          </div>
+          <button type="button" class="link" (click)="chart()?.scrollToToday()">Go to today</button>
+          <p class="min-w-0 flex-1 basis-60" role="status" data-testid="message">
+            @if (store.message(); as m) {
+              {{ m }}
+            } @else if (store.plan().sample) {
+              This is an invented example.
+              <button type="button" class="link" (click)="store.startEmpty()">Start empty</button>
+            }
+          </p>
+        </div>
+        <app-gantt-chart class="max-h-[62dvh] flex-1 lg:max-h-none" />
+      </section>
+      <aside
+        class="min-h-0 overflow-auto border-t border-line bg-surface lg:border-t-0 lg:border-l"
+        aria-label="Details"
+      >
+        @if (store.selected(); as task) {
+          <app-task-panel [task]="task" />
+        } @else {
+          <app-critical-path />
+        }
+      </aside>
+    } @else {
+      <section class="grid content-start justify-items-start gap-4 px-4 py-10 lg:col-span-2">
+        <p class="max-w-prose text-lg">
+          Add the first task, give it a length in working days, and link the next one to it.
+          Slackline works out the dates.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="btn btn-main" (click)="addTask()">Add task</button>
+          <button type="button" class="btn" (click)="store.openSample()">Open the example</button>
+        </div>
+        <p class="text-muted" role="status" data-testid="message">{{ store.message() }}</p>
+      </section>
+    }
+  </main>
+</div>
+
+@switch (dialog()) {
+  @case ('plan') {
+    <app-plan-dialog (closed)="dialog.set(null)" />
+  }
+  @case ('file') {
+    <app-file-dialog (closed)="dialog.set(null)" />
+  }
+}

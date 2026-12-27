@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+@import '@fontsource/barlow-semi-condensed/latin-400.css';
+@import '@fontsource/barlow-semi-condensed/latin-500.css';
+@import '@fontsource/barlow-semi-condensed/latin-600.css';
+@import '@fontsource/barlow-semi-condensed/latin-ext-400.css';
+@import '@fontsource/barlow-semi-condensed/latin-ext-500.css';
+@import '@fontsource/barlow-semi-condensed/latin-ext-600.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --band: #0f3a40;
+  --bg: #e9efee;
+  --surface: #ffffff;
+  --off: #eef2f1;
+  --ink: #12262a;
+  --muted: #52686c;
+  --line: #d3dedc;
+  --bar: #3f8a86;
+  --bar-done: #22605d;
+  --critical: #d9501e;
+  --critical-done: #a03208;
+  --alert: #b93c0d;
+  --today: #2f55c8;
+}
+:root.dark {
+  color-scheme: dark;
+  --band: #0c2c31;
+  --bg: #0a1719;
+  --surface: #102124;
+  --off: #0c1a1d;
+  --ink: #e4eeec;
+  --muted: #97adae;
+  --line: #24393d;
+  --bar: #3f8f8a;
+  --bar-done: #7cc9c1;
+  --critical: #dd5c2c;
+  --critical-done: #ffb08c;
+  --alert: #ff8f63;
+  --today: #8fa9ff;
+}
+
+@theme inline {
+  --font-sans: 'Barlow Semi Condensed', ui-sans-serif, system-ui, sans-serif;
+  --color-band: var(--band);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-off: var(--off);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-bar: var(--bar);
+  --color-bar-done: var(--bar-done);
+  --color-critical: var(--critical);
+  --color-critical-done: var(--critical-done);
+  --color-alert: var(--alert);
+  --color-today: var(--today);
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-base text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-today;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-9 items-center justify-center gap-1.5 rounded border border-line bg-surface px-3 font-medium whitespace-nowrap hover:bg-off disabled:opacity-45;
+  }
+  .btn-main {
+    @apply border-band bg-band text-white hover:bg-band/85 dark:border-bar dark:bg-bar dark:text-bg;
+  }
+  .band-btn {
+    @apply inline-flex h-9 min-w-9 items-center justify-center rounded border border-white/25 px-2.5 font-medium whitespace-nowrap text-white outline-white hover:bg-white/10 disabled:opacity-40;
+  }
+  .field {
+    @apply h-9 w-full min-w-0 rounded border border-line bg-surface px-2.5 aria-invalid:border-alert;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-muted;
+  }
+  .hint {
+    @apply text-sm text-muted;
+  }
+  .link {
+    @apply rounded-sm font-medium underline decoration-line decoration-2 underline-offset-4 hover:decoration-current;
+  }
+  .seg {
+    @apply inline-flex rounded border border-line bg-surface p-0.5;
+  }
+  .seg button {
+    @apply h-7.5 rounded-sm px-2.5 font-medium text-muted hover:text-ink aria-pressed:bg-ink aria-pressed:text-surface;
+  }
+}
