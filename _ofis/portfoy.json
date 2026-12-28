@@ -418,5 +418,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/proje-plani/",
   "test": "69/69 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-28",
+  "id": "metin-karsilastir",
+  "ad": "Diff Viewer",
+  "kategori": "geliştirici",
+  "yigin": "react",
+  "ozet": "Metin ve dosya karşılaştırma ve birleştirme aracı \"Counterpart\" (React + TypeScript): kendi yazdığımız Myers algoritması, değişen kelimeler, taşınan blokları tanıma ve birleştirirken kaybolma/çiftlenme uyarısı, her değişiklikte eski/yeni/ikisi seçimi, 50.000 satırda akıcı liste, klavye kullanımı, git uyumlu yama.",
+  "ozet_en": "Diff and merge tool in React + TypeScript: own Myers algorithm in a Web Worker, changed words, moved blocks with a warning when a merge would lose or double them, keep old, new or both for each change, 50,000 lines with a virtual list, keyboard control and patches that git apply accepts.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS, Web Worker, TanStack Virtual, Zustand, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/metin-karsilastir",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/metin-karsilastir/",
+  "test": "39/39 geçti",
+  "durum": "yayinda"
  }
 ]

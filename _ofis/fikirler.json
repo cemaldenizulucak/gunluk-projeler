@@ -334,11 +334,12 @@
    "ad": "Diff Viewer",
    "kategori": "geliştirici",
    "ozet": "İki metni ya da dosyayı karşılaştırma: Myers algoritması, satır ve kelime düzeyi fark, yan yana görünüm, parça parça birleştirme.",
-   "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Web Worker",
-   "durum": "bekliyor",
+   "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Web Worker, TanStack Virtual, Zustand",
+   "durum": "yapildi",
    "yigin": "react",
    "gosterir": "Klasik algoritma, sanal liste, klavye ile gezinme.",
-   "ozet_en": "Text and file diff with the Myers algorithm: line and word level changes, split view and hunk-by-hunk merge."
+   "ozet_en": "Text and file diff with the Myers algorithm: line and word level changes, split view and hunk-by-hunk merge.",
+   "tarih": "2026-12-28"
   },
   {
    "id": "strateji-test",

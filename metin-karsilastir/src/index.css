@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Vermilion and teal stay apart for people who can't tell red from green. */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --bar: #f1f1ef;
+  --line: #dcdcd8;
+  --edge: #8d8d87;
+  --ink: #161614;
+  --muted: #5c5c57;
+  --old: #b3360b;
+  --old-soft: #fdeee7;
+  --old-mark: #f8c5ae;
+  --new: #08716a;
+  --new-soft: #e2f5f2;
+  --new-mark: #a3ddd5;
+  --moved: #5b3fc4;
+  --moved-soft: #efecfc;
+  --warn: #fff1c2;
+}
+.dark {
+  color-scheme: dark;
+  --page: #151514;
+  --bar: #20201e;
+  --line: #353532;
+  --edge: #7b7b74;
+  --ink: #eeeeea;
+  --muted: #a5a59d;
+  --old: #ff9a72;
+  --old-soft: #351d13;
+  --old-mark: #75371c;
+  --new: #5fd0c3;
+  --new-soft: #0f2d2a;
+  --new-mark: #17594f;
+  --moved: #b5a4ff;
+  --moved-soft: #25203f;
+  --warn: #443608;
+}
+
+@theme inline {
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
+  --color-page: var(--page);
+  --color-bar: var(--bar);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-old: var(--old);
+  --color-old-soft: var(--old-soft);
+  --color-old-mark: var(--old-mark);
+  --color-new: var(--new);
+  --color-new-soft: var(--new-soft);
+  --color-new-mark: var(--new-mark);
+  --color-moved: var(--moved);
+  --color-moved-soft: var(--moved-soft);
+  --color-warn: var(--warn);
+}
+
+@layer base {
+  html, body, #root { @apply h-full; }
+  body { @apply bg-page text-ink antialiased; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { @apply outline-2 outline-offset-1 outline-ink; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-md border border-edge bg-page px-3 text-sm font-medium whitespace-nowrap hover:bg-bar disabled:opacity-40 disabled:hover:bg-page;
+  }
+  .btn-quiet { @apply border-transparent bg-transparent hover:bg-line disabled:hover:bg-transparent; }
+  .btn-icon { @apply w-9 px-0; }
+  .segments { @apply flex shrink-0 rounded-md border border-edge bg-page p-0.5; }
+  .segments button { @apply h-8 rounded px-3 text-sm font-medium whitespace-nowrap hover:bg-bar aria-pressed:bg-ink aria-pressed:text-page; }
+  .check { @apply flex h-9 cursor-pointer items-center gap-2 text-sm whitespace-nowrap; }
+  .check input { @apply size-4 accent-ink; }
+  .code { @apply font-mono text-[13px] leading-[22px] break-words whitespace-pre-wrap; tab-size: 4; font-variant-ligatures: none; overflow-wrap: anywhere; }
+  .num { @apply pr-2 text-right font-mono text-xs leading-[22px] text-muted select-none; }
+  .sign { @apply text-center font-mono text-[13px] leading-[22px] font-bold select-none; }
+  .is-old { @apply bg-old-soft; }
+  .is-new { @apply bg-new-soft; }
+  .is-moved { @apply bg-moved-soft; }
+  .is-old mark { @apply rounded-xs bg-old-mark text-ink; }
+  .is-new mark { @apply rounded-xs bg-new-mark text-ink; }
+  /* A side that will not be in the result. */
+  .is-dropped { @apply bg-bar; }
+  .is-dropped .code { @apply text-muted line-through; }
+  .is-dropped mark { @apply bg-transparent text-muted; }
+}

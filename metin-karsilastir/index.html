@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Counterpart: compare two texts or files, see changed words and moved blocks, keep the old or new version of each change and save the merged result. Built with React and TypeScript." />
+    <title>Counterpart · Diff Viewer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24'><path d='M2 2h10v5h3v4h-3v11H2z' fill='%23d2491a'/><path d='M26 2H14v3.5h3v7h-3V22h12z' fill='%23109a8f'/></svg>" />
+    <script>
+      try {
+        const saved = localStorage.getItem('counterpart:theme');
+        if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
