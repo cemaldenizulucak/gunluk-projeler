@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Prices and the account are drawn in ink. Colour is kept for what the strategy did: blue earned, orange lost. */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --panel: #eef1f4;
+  --line: #d3dae1;
+  --edge: #7b8894;
+  --ink: #10202e;
+  --muted: #51606d;
+  --gain: #1467c8;
+  --loss: #c4461a;
+  --loss-soft: #f9e4db;
+  --mid: #e6eaee;
+  --s1: #7a3fc2;
+  --s2: #b07a00;
+  --s3: #0a8f86;
+}
+.dark {
+  color-scheme: dark;
+  --page: #12171d;
+  --panel: #1b222a;
+  --line: #313b46;
+  --edge: #74828f;
+  --ink: #e9eef3;
+  --muted: #a0adb9;
+  --gain: #4b93ea;
+  --loss: #dd6a3c;
+  --loss-soft: #40261b;
+  --mid: #2a333d;
+  --s1: #a57bea;
+  --s2: #b98a1c;
+  --s3: #1fa398;
+}
+
+@theme inline {
+  --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-gain: var(--gain);
+  --color-loss: var(--loss);
+  --color-loss-soft: var(--loss-soft);
+}
+
+@layer base {
+  html, body, #root { @apply h-full; }
+  body { @apply bg-page text-ink antialiased; }
+  button:not(:disabled), select { cursor: pointer; }
+  :focus-visible { @apply outline-2 outline-offset-1 outline-ink; }
+  h2 { @apply text-base font-semibold; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded border border-edge bg-page px-3 text-sm font-medium whitespace-nowrap hover:bg-panel disabled:opacity-40 disabled:hover:bg-page;
+  }
+  .btn-main { @apply border-ink bg-ink text-page hover:bg-ink/85 disabled:hover:bg-ink; }
+  .btn-quiet { @apply border-transparent bg-transparent hover:bg-line disabled:hover:bg-transparent; }
+  .btn-icon { @apply w-9 px-0; }
+  .field { @apply h-9 min-w-0 rounded border border-edge bg-page px-2 text-sm; }
+  .field[aria-invalid='true'] { @apply border-loss outline-loss; }
+  .segments { @apply flex shrink-0 rounded border border-edge bg-page p-0.5; }
+  .segments button { @apply h-[30px] rounded-xs px-3 text-sm font-medium whitespace-nowrap hover:bg-panel aria-pressed:bg-ink aria-pressed:text-page; }
+  .table { @apply w-full text-sm whitespace-nowrap tabular-nums; }
+  .table th { @apply h-9 px-3 text-right font-medium text-muted; }
+  .table td { @apply h-9 border-t border-line px-3 text-right; }
+  .table .start { @apply text-left; }
+}

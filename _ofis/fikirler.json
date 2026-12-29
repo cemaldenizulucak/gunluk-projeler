@@ -347,7 +347,7 @@
    "kategori": "finans",
    "ozet": "Mum verisi üzerinde kural tabanlı strateji testi: göstergeler, komisyon ve kayma, işlem listesi, sermaye eğrisi, parametre taraması.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Canvas, Web Worker",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "react",
    "gosterir": "Mum grafiği çizimi, ileriye bakmayan simülasyon, worker'da hesaplama.",
    "ozet_en": "Rule-based backtester on candle data: indicators, fees and slippage, trade list, equity curve and parameter sweeps."

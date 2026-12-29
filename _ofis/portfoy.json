@@ -432,5 +432,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/metin-karsilastir/",
   "test": "39/39 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2026-12-29",
+  "id": "strateji-test",
+  "ad": "Strategy Backtester",
+  "kategori": "finans",
+  "yigin": "react",
+  "ozet": "Kodsuz strateji testi \"Barwise\" (React + TypeScript): kural düzenleyici, sonraki açılışta dolan emirler, stop/hedef, komisyon ve kayma, Canvas mum grafiği, sermaye eğrisi, Binance ya da CSV fiyatları; ayar taraması ilk %70'te seçip son %30'da kontrol ediyor.",
+  "ozet_en": "Rule-based backtester on candle data: orders fill at the next open, with stops, fees and slippage, a canvas candle chart, and parameter sweeps in a Web Worker that are chosen on the first 70% of prices and checked on the last 30%.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS, Canvas 2D, Web Worker, Zustand, Zod, Binance public API, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/strateji-test",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/strateji-test/",
+  "test": "53/53 geçti",
+  "durum": "yayinda"
  }
 ]

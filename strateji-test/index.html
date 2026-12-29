@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Barwise: write trading rules, test them bar by bar on candle data with fees and slippage, and see whether tuned settings survive on data they have not seen. Built with React and TypeScript." />
+    <title>Barwise · Strategy Backtester</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%2310202e'/><path d='M8 4v16M16 4v16' stroke='white' stroke-width='1.6'/><path d='M5.5 8h5v8h-5z' fill='white'/><path d='M13.5 7h5v7h-5z' fill='%2310202e' stroke='white' stroke-width='1.6'/></svg>" />
+    <script>
+      try {
+        const saved = localStorage.getItem('barwise:theme');
+        if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
