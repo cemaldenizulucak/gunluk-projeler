@@ -1,0 +1,180 @@
+<div
+  #scroller
+  class="h-full overflow-y-auto overscroll-contain"
+  [style.--gutter]="second() ? '108px' : '50px'"
+>
+  <div class="sticky top-0 z-30 border-b border-line bg-surface">
+    <div class="grid" [style.grid-template-columns]="columns()">
+      <div class="flex items-end pb-1 text-xs text-muted">
+        @if (second()) {
+          <span class="w-[54px] px-1 text-right text-[11px] leading-tight" [title]="second()">{{
+            city(second())
+          }}</span>
+          <span class="w-[54px] px-1 text-right text-[11px] leading-tight" [title]="zone()">{{
+            city(zone())
+          }}</span>
+        }
+      </div>
+      @for (day of days(); track $index) {
+        <button
+          type="button"
+          class="flex items-baseline gap-1.5 border-l border-line px-2 pt-1.5 pb-1 text-left hover:bg-quiet"
+          [class.text-red]="isSunday(day) && day !== store.today()"
+          [attr.aria-label]="long(day) + ', open day'"
+          [attr.aria-current]="day === store.today() ? 'date' : null"
+          (click)="store.openDay(day)"
+        >
+          <span
+            class="font-tall text-[34px] leading-none font-bold tabular-nums"
+            [class]="day === store.today() ? 'rounded-sm bg-red-fill px-1.5 text-white' : ''"
+            >{{ date(day) }}</span
+          >
+          <span class="text-sm font-semibold" [class.text-red]="day === store.today()">{{
+            weekdayName(day)
+          }}</span>
+        </button>
+      }
+    </div>
+    @if (bars().length) {
+      <div class="grid border-t border-line" [style.grid-template-columns]="'var(--gutter) 1fr'">
+        <span class="px-1.5 pt-1 text-right text-xs text-muted">all day</span>
+        <div
+          #barRow
+          class="relative my-1 max-h-32 overflow-y-auto"
+          [style.height.px]="barRows() * 24"
+        >
+          @for (b of bars(); track b.o.id) {
+            <button
+              type="button"
+              class="event absolute flex h-[22px] items-center gap-1 px-1.5 text-sm font-semibold"
+              [attr.data-cal]="b.o.cal"
+              [attr.data-open]="isOpen()(b.o)"
+              [style.left]="'calc(' + b.left + '% + 2px)'"
+              [style.width]="'calc(' + b.width + '% - 4px)'"
+              [style.top.px]="b.lane * 24 + 1"
+              [attr.aria-label]="label(b.o)"
+              (pointerdown)="dragBar($event, b.o)"
+              (click)="store.open(b.o.eventId, b.o.key)"
+              (keydown)="nudge($event, b.o)"
+            >
+              <span class="truncate">{{ b.o.title || 'Untitled' }}</span>
+              @if (b.o.repeats) {
+                <app-icon name="repeat" [size]="12" class="opacity-70" />
+              }
+            </button>
+          }
+        </div>
+      </div>
+    }
+    @for (note of store.clockNotes(); track note) {
+      <p class="border-t border-line bg-ink px-3 py-1.5 text-sm text-surface">{{ note }}</p>
+    }
+  </div>
+
+  <div
+    class="relative grid"
+    [style.grid-template-columns]="'var(--gutter) 1fr'"
+    [style.height.px]="24 * hour"
+  >
+    <div class="relative text-xs text-muted tabular-nums" aria-hidden="true">
+      @for (h of hours(); track h.at) {
+        <div class="absolute flex w-full -translate-y-1/2" [style.top.px]="h.at * hour">
+          @if (second()) {
+            <span class="w-[54px] px-1.5 text-right" [class.font-semibold]="h.newDay">{{
+              h.other
+            }}</span>
+          }
+          <span class="flex-1 px-1.5 text-right">{{ h.own }}</span>
+        </div>
+      }
+    </div>
+    <div
+      #layer
+      class="relative"
+      [class.cursor-cell]="true"
+      (pointerdown)="startCreate($event)"
+      (click)="tapCreate($event)"
+      [style.background-image]="'linear-gradient(var(--line) 1px, transparent 1px)'"
+      [style.background-size]="'100% ' + hour + 'px'"
+    >
+      @for (day of days(); track $index; let i = $index) {
+        <div
+          class="pointer-events-none absolute inset-y-0 border-l border-line"
+          [class.bg-ink/3]="day === store.today()"
+          [style.left.%]="(i * 100) / days().length"
+          [style.width.%]="100 / days().length"
+        ></div>
+      }
+      @if (ghost(); as g) {
+        <div
+          class="pointer-events-none absolute z-20 rounded-sm bg-ink/85 px-1.5 py-0.5 text-sm font-semibold text-surface tabular-nums"
+          [style.left.%]="((g.day - days()[0]) * 100) / days().length"
+          [style.width.%]="100 / days().length"
+          [style.top.px]="(g.from / 60) * hour"
+          [style.height.px]="((g.to - g.from) / 60) * hour"
+        >
+          {{ time(g.from) }} to {{ time(g.to) }}
+        </div>
+      }
+      @for (s of segments(); track s.id) {
+        <button
+          type="button"
+          class="event absolute flex cursor-pointer flex-col px-1.5 ring-1 ring-surface"
+          [attr.data-cal]="s.o.cal"
+          [attr.data-open]="isOpen()(s.o)"
+          [class.shadow-lg]="dragging() === s.o.id"
+          [class.justify-center]="s.height < 30"
+          [style.left]="'calc(' + s.left + '% + 1px)'"
+          [style.width]="'calc(' + s.width + '% - 3px)'"
+          [style.top.px]="s.top"
+          [style.height.px]="s.height"
+          [attr.aria-label]="label(s.o)"
+          [title]="label(s.o)"
+          (pointerdown)="startMove($event, s.o, s.day)"
+          (click)="$event.stopPropagation(); store.open(s.o.eventId, s.o.key)"
+          (keydown)="nudge($event, s.o)"
+        >
+          <span
+            class="flex w-full items-center gap-1 leading-tight font-semibold"
+            [class.text-sm]="s.height < 30"
+            [class.pt-0.5]="s.height >= 30"
+          >
+            <span [class]="s.height >= 62 ? 'line-clamp-2 break-words' : 'truncate'">{{
+              s.o.title || 'Untitled'
+            }}</span>
+          </span>
+          @if (s.height >= 40) {
+            <span class="flex items-center gap-1 truncate text-sm tabular-nums"
+              >{{ time(s.o.startMin) }}
+              @if (!s.shared) {
+                to {{ time(s.o.endMin) }}
+              }
+              @if (s.o.repeats) {
+                <app-icon name="repeat" [size]="12" class="opacity-70" />
+              }
+            </span>
+          }
+          @if (s.height >= 80 && s.o.place) {
+            <span class="truncate text-sm">{{ s.o.place }}</span>
+          }
+          @if (s.last) {
+            <span
+              class="absolute inset-x-0 bottom-0 h-1.5 cursor-ns-resize"
+              (pointerdown)="startResize($event, s.o, s.day)"
+            ></span>
+          }
+        </button>
+      }
+      @if (nowLine(); as n) {
+        <div
+          class="pointer-events-none absolute z-20 h-0.5 bg-red-fill"
+          [style.top.px]="n.top"
+          [style.left.%]="n.left"
+          [style.width.%]="n.width"
+        >
+          <span class="absolute -top-1 -left-1 size-2.5 rounded-full bg-red-fill"></span>
+        </div>
+      }
+    </div>
+  </div>
+</div>

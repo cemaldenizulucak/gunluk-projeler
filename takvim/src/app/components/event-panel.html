@@ -1,0 +1,303 @@
+<form
+  class="flex min-h-0 flex-1 flex-col"
+  (submit)="$event.preventDefault(); store.save()"
+  (keydown.control.enter)="store.save()"
+>
+  <div class="flex items-center justify-between border-b border-line py-1.5 pr-1.5 pl-4">
+    <h2 class="font-semibold">{{ draft().isNew ? 'New event' : 'Edit event' }}</h2>
+    <button type="button" class="btn-icon" aria-label="Close" (click)="store.cancel()">
+      <app-icon name="close" />
+    </button>
+  </div>
+  <div class="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
+    <label class="block"
+      ><span class="label">Title</span>
+      <input
+        #title
+        class="field text-lg font-semibold"
+        maxlength="200"
+        placeholder="Untitled"
+        [value]="f().title"
+        (input)="store.patchFields({ title: value($event) })"
+      />
+    </label>
+
+    @if (draft().beforeRule) {
+      <div>
+        <span class="label" id="scope">Change</span>
+        <div class="seg flex w-full" role="group" aria-labelledby="scope">
+          @for (s of scopes; track s.id) {
+            <button
+              type="button"
+              class="flex-auto"
+              [attr.aria-pressed]="draft().scope === s.id"
+              (click)="store.setScope(s.id)"
+            >
+              {{ s.label }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+
+    <div>
+      <div class="grid grid-cols-[minmax(0,1fr)_6.75rem] gap-2">
+        <label
+          ><span class="label">Starts</span
+          ><input
+            type="date"
+            class="field"
+            required
+            [value]="iso(f().day)"
+            (change)="setStart(value($event))"
+        /></label>
+        @if (!f().allDay) {
+          <label
+            ><span class="label">Time</span
+            ><input
+              type="time"
+              class="field"
+              required
+              [value]="time(f().min)"
+              (change)="setStartTime(value($event))"
+          /></label>
+        }
+        <label class="col-start-1"
+          ><span class="label">Ends</span>
+          <input
+            #endDay
+            type="date"
+            class="field"
+            required
+            [value]="iso(end().day)"
+            [attr.aria-invalid]="badEnd() ? true : null"
+            (change)="setEnd(readDay(endDay.value), f().allDay ? 0 : end().min)"
+        /></label>
+        @if (!f().allDay) {
+          <label
+            ><span class="label">Time</span
+            ><input
+              type="time"
+              class="field"
+              required
+              [value]="time(end().min)"
+              [attr.aria-invalid]="badEnd() ? true : null"
+              (change)="setEnd(end().day, readTime(value($event)))"
+          /></label>
+        }
+      </div>
+      @if (badEnd()) {
+        <p class="mt-1 text-sm font-semibold text-red" role="alert">{{ badEnd() }}</p>
+      }
+      <label class="mt-2 flex items-center gap-2"
+        ><input
+          type="checkbox"
+          class="size-4 accent-ink"
+          [checked]="f().allDay"
+          (change)="setAllDay(!f().allDay)"
+        />All day
+        @if (length()) {
+          <span class="ml-auto text-sm text-muted">{{ length() }}</span>
+        }
+      </label>
+    </div>
+
+    @if (!f().allDay) {
+      <label class="block"
+        ><span class="label">Kept in the time of</span>
+        <select class="field" (change)="store.patchFields({ zone: value($event) })">
+          @for (z of zones(); track z) {
+            <option [value]="z" [selected]="z === f().zone">{{ z.replaceAll('_', ' ') }}</option>
+          }
+        </select>
+        @if (here()) {
+          <span class="mt-1 block text-sm text-muted">{{ here() }}</span>
+        }
+      </label>
+    }
+
+    <div class="space-y-2">
+      <label class="block"
+        ><span class="label">Repeats</span>
+        <select class="field" (change)="setFreq(value($event))">
+          @for (r of freqs; track r.id) {
+            <option [value]="r.id" [selected]="(rule()?.freq ?? '') === r.id">{{ r.label }}</option>
+          }
+        </select>
+      </label>
+      @if (rule(); as r) {
+        <label class="flex items-center gap-2"
+          >Every
+          <input
+            type="number"
+            min="1"
+            max="99"
+            class="field w-16!"
+            [value]="r.every"
+            (change)="setEvery($event)"
+          />
+          {{ { daily: 'days', weekly: 'weeks', monthly: 'months', yearly: 'years' }[r.freq] }}
+        </label>
+        @if (r.freq === 'weekly') {
+          <div class="flex gap-1" role="group" aria-label="On these days">
+            @for (n of names; track n; let i = $index) {
+              <button
+                type="button"
+                class="h-9 flex-1 rounded-md border border-line font-semibold hover:bg-quiet aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-surface"
+                [attr.aria-label]="n"
+                [attr.aria-pressed]="r.days.includes(i)"
+                (click)="toggleDay(i)"
+              >
+                {{ n.slice(0, 2) }}
+              </button>
+            }
+          </div>
+        }
+        @if (r.freq === 'monthly' || r.freq === 'yearly') {
+          @for (by of monthChoices(); track by) {
+            <label class="flex items-center gap-2"
+              ><input
+                type="radio"
+                name="by"
+                class="size-4 accent-ink"
+                [checked]="r.by === by"
+                (change)="patchRule({ by })"
+              />{{ byLabel(by, f().day) }}</label
+            >
+          }
+        }
+        <div class="flex items-center gap-2">
+          <select class="field flex-1" aria-label="Series ends" (change)="setEnds(value($event))">
+            <option value="never" [selected]="ends() === 'never'">Without end</option>
+            <option value="until" [selected]="ends() === 'until'">Until</option>
+            <option value="count" [selected]="ends() === 'count'">Number of times</option>
+          </select>
+          @if (r.until !== null) {
+            <input
+              type="date"
+              class="field flex-1"
+              aria-label="Last day"
+              [value]="iso(r.until)"
+              (change)="setUntil(value($event))"
+            />
+          }
+          @if (r.count !== null) {
+            <input
+              type="number"
+              min="1"
+              [max]="maxCount"
+              class="field w-20!"
+              aria-label="Number of times"
+              [value]="r.count"
+              (change)="setCount($event)"
+            />
+          }
+        </div>
+      }
+    </div>
+
+    @if (summary()) {
+      <section class="border-t border-line pt-3">
+        <h3 class="font-semibold">{{ summary() }}</h3>
+        @if (gap()) {
+          <p class="mt-1 text-sm text-muted">{{ gap() }}</p>
+        }
+        <ul class="mt-2">
+          @for (d of dates(); track d.key) {
+            <li class="flex items-baseline gap-2 border-b border-line py-1 last:border-0">
+              <button
+                type="button"
+                class="rounded-sm text-left tabular-nums hover:underline"
+                [class.line-through]="d.state === 'skipped'"
+                [class.text-muted]="d.state === 'skipped'"
+                [class.font-semibold]="isSelf(d)"
+                (click)="store.goTo(d.at.fromDay)"
+              >
+                {{ short(d.at.fromDay) }}
+                @if (!d.at.allDay) {
+                  , {{ time(d.at.startMin) }}
+                }
+              </button>
+              @if (d.clash.length) {
+                <span class="min-w-0 truncate text-sm text-muted">{{ clashText(d.clash) }}</span>
+              }
+              @if (d.state !== 'normal' && !store.dirty()) {
+                <span class="ml-auto shrink-0 text-sm text-muted"
+                  >{{ d.state === 'skipped' ? 'removed' : 'changed' }}
+                  <button
+                    type="button"
+                    class="link ml-1 text-ink"
+                    (click)="store.restore(draft().id, d.key)"
+                    [attr.aria-label]="'Put ' + short(d.key) + ' back'"
+                  >
+                    Put back
+                  </button></span
+                >
+              }
+            </li>
+          }
+        </ul>
+        @if (dates().length === limit()) {
+          <button type="button" class="link mt-2 text-sm" (click)="limit.set(limit() + 12)">
+            More dates
+          </button>
+        }
+        @if (shift(); as s) {
+          <p class="mt-3 rounded-md bg-ink px-3 py-2 text-sm text-surface">
+            From
+            <button
+              type="button"
+              class="font-semibold underline underline-offset-2 outline-surface"
+              (click)="store.goTo(s.day)"
+            >
+              {{ short(s.day) }}
+            </button>
+            this is at {{ time(s.to) }} instead of {{ time(s.from) }} here, because the clocks
+            change.
+          </p>
+        }
+      </section>
+    }
+
+    <fieldset class="flex flex-wrap gap-x-4 gap-y-1.5">
+      <legend class="label">Calendar</legend>
+      @for (c of store.calendars(); track c.id) {
+        <label class="flex items-center gap-1.5" [attr.data-cal]="c.id">
+          <input
+            type="radio"
+            name="cal"
+            class="size-4 accent-(--full)"
+            [checked]="f().cal === c.id"
+            (change)="store.patchFields({ cal: c.id })"
+          /><span class="size-2.5 rounded-full bg-full"></span>{{ c.name }}
+        </label>
+      }
+    </fieldset>
+
+    <label class="block"
+      ><span class="label">Place</span
+      ><input
+        class="field"
+        maxlength="200"
+        [value]="f().place"
+        (input)="store.patchFields({ place: value($event) })"
+    /></label>
+    <label class="block"
+      ><span class="label">Notes</span
+      ><textarea
+        class="field h-20! py-2"
+        maxlength="4000"
+        [value]="f().notes"
+        (input)="store.patchFields({ notes: value($event) })"
+      ></textarea>
+    </label>
+  </div>
+  <div class="flex items-center gap-2 border-t border-line p-3">
+    <button type="submit" class="btn btn-main" [disabled]="!store.dirty()">Save</button>
+    @if (!draft().isNew) {
+      <button type="button" class="btn ml-auto text-red" (click)="store.remove()">
+        {{ deleteLabel() }}
+      </button>
+    }
+  </div>
+</form>

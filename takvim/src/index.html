@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Standing · a calendar for things that repeat</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Week and month calendar in the browser: repeating events with exceptions, time zones that survive clock changes, and calendar files that other apps can read."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='2' y='2' width='20' height='20' rx='3' fill='%23fff' stroke='%2317181c' stroke-width='2'/><path d='M2 5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v4H2z' fill='%23c8202f'/><path d='M8 13h8M8 17h5' stroke='%2317181c' stroke-width='2.4'/></svg>"
+    />
+    <script>
+      try {
+        var t = localStorage.getItem('standing:theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

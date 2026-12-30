@@ -1,0 +1,131 @@
+<div class="grid grid-cols-7 border-b border-line text-sm font-semibold text-muted">
+  @for (name of names; track name; let i = $index) {
+    <span class="px-2 py-1.5" [class.text-red]="i === 6">{{ name.slice(0, 3) }}</span>
+  }
+</div>
+<div #grid class="flex flex-col" [class]="store.narrow() ? '' : 'min-h-[560px] flex-1'">
+  @for (week of weeks(); track $index) {
+    <div
+      class="relative grid flex-1 grid-cols-7 border-b border-line last:border-b-0"
+      [class.min-h-14]="store.narrow()"
+    >
+      @for (d of week.days; track $index; let i = $index) {
+        <div
+          class="min-w-0 border-l border-line first:border-l-0"
+          [class.bg-quiet]="outside(d.day)"
+          [class.cursor-cell]="!store.narrow()"
+          (click)="pick(d.day)"
+        >
+          @if (store.narrow()) {
+            <button
+              type="button"
+              class="flex size-full flex-col items-center gap-1 py-1.5"
+              [class.bg-ink/8]="d.day === store.focus()"
+              [attr.aria-pressed]="d.day === store.focus()"
+              [attr.aria-label]="long(d.day) + ', ' + d.all.length + ' events'"
+            >
+              <span
+                class="font-tall text-xl leading-none font-bold tabular-nums"
+                [class]="
+                  d.day === store.today()
+                    ? 'rounded-sm bg-red-fill px-1.5 text-white'
+                    : i === 6
+                      ? 'text-red'
+                      : outside(d.day)
+                        ? 'text-muted'
+                        : ''
+                "
+                >{{ date(d.day) }}</span
+              >
+              <span class="flex h-1.5 gap-0.5">
+                @for (o of d.all.slice(0, 4); track o.id) {
+                  <span class="size-1.5 rounded-full bg-full" [attr.data-cal]="o.cal"></span>
+                }
+              </span>
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="m-1 rounded-sm px-1 font-tall text-2xl leading-none font-bold tabular-nums hover:bg-ink/8"
+              [class]="
+                d.day === store.today()
+                  ? 'bg-red-fill text-white hover:bg-red-fill'
+                  : i === 6
+                    ? 'text-red'
+                    : outside(d.day)
+                      ? 'text-muted'
+                      : ''
+              "
+              [attr.aria-label]="long(d.day) + ', open day'"
+              [attr.aria-current]="d.day === store.today() ? 'date' : null"
+              (click)="$event.stopPropagation(); store.openDay(d.day)"
+            >
+              {{ date(d.day) }}
+            </button>
+          }
+        </div>
+      }
+      @if (!store.narrow()) {
+        @for (x of week.items; track x.id) {
+          <button
+            type="button"
+            class="event absolute flex h-[21px] items-center gap-1 px-1.5 text-sm"
+            [class]="isBar(x.o) ? 'font-semibold' : 'bg-transparent! text-ink! hover:bg-ink/8!'"
+            [class.bg-full!]="!isBar(x.o) && store.isOpen()(x.o)"
+            [class.text-white!]="!isBar(x.o) && store.isOpen()(x.o)"
+            [attr.data-cal]="x.o.cal"
+            [attr.data-open]="store.isOpen()(x.o)"
+            [style.top.px]="head + x.lane * lane"
+            [style.left]="'calc(' + (x.col * 100) / 7 + '% + 2px)'"
+            [style.width]="'calc(' + (x.size * 100) / 7 + '% - 5px)'"
+            [attr.aria-label]="label(x.o)"
+            [title]="label(x.o)"
+            (pointerdown)="startMove($event, x.o)"
+            (click)="store.open(x.o.eventId, x.o.key)"
+            (keydown)="nudge($event, x.o)"
+          >
+            @if (!isBar(x.o)) {
+              <span class="size-2 shrink-0 rounded-full bg-full"></span
+              ><span class="tabular-nums opacity-75">{{ time(x.o.startMin) }}</span>
+            }
+            <span class="truncate">{{ x.o.title || 'Untitled' }}</span>
+          </button>
+        }
+        @for (d of week.days; track $index; let i = $index) {
+          @if (d.more) {
+            <button
+              type="button"
+              class="absolute h-[21px] rounded-sm px-1.5 text-sm font-semibold text-muted hover:bg-ink/8 hover:text-ink"
+              [style.top.px]="head + week.cap * lane"
+              [style.left]="'calc(' + (i * 100) / 7 + '% + 2px)'"
+              (click)="store.openDay(d.day)"
+              [attr.aria-label]="d.more + ' more on ' + long(d.day)"
+            >
+              {{ d.more }} more
+            </button>
+          }
+        }
+      }
+    </div>
+  }
+</div>
+@if (store.narrow()) {
+  <section class="min-h-0 flex-1 overflow-y-auto border-t border-line p-3">
+    <h2 class="mb-2 font-semibold">{{ long(store.focus()) }}</h2>
+    @for (o of agenda(); track o.id) {
+      <button
+        type="button"
+        class="event mb-1.5 flex w-full items-baseline gap-3 px-3 py-2"
+        [attr.data-cal]="o.cal"
+        (click)="store.open(o.eventId, o.key)"
+      >
+        <span class="w-24 shrink-0 text-sm tabular-nums">{{
+          o.allDay ? 'All day' : time(o.startMin) + ' to ' + time(o.endMin)
+        }}</span>
+        <span class="min-w-0 font-semibold break-words">{{ o.title || 'Untitled' }}</span>
+      </button>
+    } @empty {
+      <p class="text-muted">Nothing on this day.</p>
+    }
+  </section>
+}

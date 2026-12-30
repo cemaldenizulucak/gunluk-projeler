@@ -358,7 +358,7 @@
    "kategori": "verimlilik",
    "ozet": "Hafta/ay takvimi: sürükleyerek etkinlik, tekrar kuralları ve istisnalar, çakışan etkinlik yerleşimi, saat dilimi, ICS içe/dışa aktarma.",
    "teknoloji": "Angular 22 (signals, zoneless) + TypeScript + Tailwind CSS, Angular CDK, IndexedDB",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "angular",
    "gosterir": "Tekrar kuralları, saat dilimi, yerleşim algoritması.",
    "ozet_en": "Week and month calendar with drag to create, recurrence rules and exceptions, overlap layout, time zones and ICS import/export."

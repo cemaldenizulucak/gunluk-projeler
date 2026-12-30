@@ -1,0 +1,164 @@
+<div class="flex h-dvh flex-col md:flex-row">
+  @if (!store.narrow() || menu()) {
+    <aside
+      class="shrink-0 overflow-hidden"
+      [class]="
+        store.narrow() ? 'fixed inset-0 z-50 flex flex-col bg-bg' : 'w-[316px] border-r border-line'
+      "
+      [cdkTrapFocus]="store.narrow()"
+      [cdkTrapFocusAutoCapture]="store.narrow()"
+      [attr.role]="store.narrow() ? 'dialog' : null"
+      [attr.aria-label]="store.narrow() ? 'Calendars and settings' : null"
+    >
+      @if (store.narrow()) {
+        <div class="flex justify-end p-1">
+          <button type="button" class="btn-icon" aria-label="Close" (click)="menu.set(false)">
+            <app-icon name="close" />
+          </button>
+        </div>
+      }
+      @if (store.draft() && !store.narrow()) {
+        @for (id of [store.draft()!.id]; track id) {
+          <app-event-panel class="h-full" />
+        }
+      } @else {
+        <div class="h-full overflow-y-auto p-4">
+          <app-side-bar (files)="openFiles()" (picked)="menu.set(false)" />
+        </div>
+      }
+    </aside>
+  }
+
+  <main class="flex min-h-0 min-w-0 flex-1 flex-col bg-surface">
+    <header
+      class="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-line px-2 py-1.5 md:px-4"
+    >
+      @if (store.narrow()) {
+        <button
+          type="button"
+          class="btn-icon"
+          aria-label="Calendars and settings"
+          (click)="menu.set(true)"
+        >
+          <app-icon name="menu" />
+        </button>
+      }
+      <h1
+        class="mr-auto flex items-baseline gap-2 font-tall text-[34px] leading-none font-bold whitespace-nowrap"
+        aria-live="polite"
+      >
+        {{ store.title().text }} <span class="text-muted">{{ store.title().year }}</span>
+      </h1>
+      @if (store.status() === 'unsaved') {
+        <span class="text-sm font-semibold text-red">Not saved: this browser blocks storage</span>
+      }
+      <button
+        type="button"
+        class="btn-icon max-sm:hidden"
+        aria-label="Undo"
+        title="Undo (Ctrl+Z)"
+        [disabled]="!store.canUndo()"
+        (click)="store.undo()"
+      >
+        <app-icon name="undo" />
+      </button>
+      <button
+        type="button"
+        class="btn-icon max-sm:hidden"
+        aria-label="Redo"
+        title="Redo (Ctrl+Shift+Z)"
+        [disabled]="!store.canRedo()"
+        (click)="store.redo()"
+      >
+        <app-icon name="redo" />
+      </button>
+      <button
+        type="button"
+        class="btn-icon"
+        aria-label="Light or dark theme"
+        (click)="toggleTheme()"
+      >
+        <app-icon name="theme" />
+      </button>
+      <span class="flex items-center">
+        <button type="button" class="btn-icon" aria-label="Earlier" (click)="store.step(-1)">
+          <app-icon name="left" />
+        </button>
+        <button type="button" class="btn" (click)="store.goTo(store.today())">Today</button>
+        <button type="button" class="btn-icon" aria-label="Later" (click)="store.step(1)">
+          <app-icon name="right" />
+        </button>
+      </span>
+      <span class="seg" role="group" aria-label="View">
+        @for (v of views(); track v.id) {
+          <button
+            type="button"
+            [attr.aria-pressed]="store.view() === v.id"
+            (click)="store.setView(v.id)"
+          >
+            {{ v.label }}
+          </button>
+        }
+      </span>
+      <button
+        type="button"
+        class="btn btn-main max-sm:fixed max-sm:right-4 max-sm:bottom-4 max-sm:z-40 max-sm:h-12 max-sm:shadow-lg"
+        (click)="store.createHere()"
+      >
+        <app-icon name="plus" />New event
+      </button>
+    </header>
+
+    @if (store.status() === 'loading') {
+      <p class="p-6 text-muted">Opening your calendar…</p>
+    } @else if (store.view() === 'month') {
+      <app-month-view class="flex-1 overflow-y-auto" />
+    } @else {
+      <app-week-view class="flex-1" />
+    }
+  </main>
+
+  @if (store.draft() && store.narrow()) {
+    @for (id of [store.draft()!.id]; track id) {
+      <div
+        class="fixed inset-0 z-50 flex flex-col"
+        role="dialog"
+        aria-label="Event"
+        cdkTrapFocus
+        [cdkTrapFocusAutoCapture]="true"
+      >
+        <app-event-panel class="flex-1" />
+      </div>
+    }
+  }
+
+  <div
+    class="pointer-events-none fixed inset-x-0 bottom-0 z-60 flex justify-center p-4 max-sm:bottom-16"
+    role="status"
+  >
+    @if (store.notice(); as n) {
+      <div
+        class="pointer-events-auto flex flex-wrap items-center gap-x-4 gap-y-1 rounded-md bg-ink py-2 pr-2 pl-4 text-surface shadow-lg"
+      >
+        <span>{{ n.text }}</span>
+        @for (a of n.actions; track a.label) {
+          <button
+            type="button"
+            class="font-semibold underline underline-offset-4 outline-surface"
+            (click)="a.run()"
+          >
+            {{ a.label }}
+          </button>
+        }
+        <button
+          type="button"
+          class="btn-icon size-7! outline-surface hover:bg-surface/20"
+          aria-label="Dismiss"
+          (click)="store.notice.set(null)"
+        >
+          <app-icon name="close" [size]="16" />
+        </button>
+      </div>
+    }
+  </div>
+</div>

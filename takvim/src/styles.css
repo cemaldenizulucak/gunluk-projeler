@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+@import '@angular/cdk/overlay-prebuilt.css' layer(base);
+@import '@fontsource/sofia-sans/latin-400.css';
+@import '@fontsource/sofia-sans/latin-600.css';
+@import '@fontsource/sofia-sans/latin-ext-400.css';
+@import '@fontsource/sofia-sans/latin-ext-600.css';
+@import '@fontsource/sofia-sans-extra-condensed/latin-700.css';
+@import '@fontsource/sofia-sans-extra-condensed/latin-ext-700.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Two inks, like a printed wall calendar: black for the days, red for Sundays and today. */
+:root {
+  color-scheme: light;
+  --bg: #eceef1;
+  --surface: #ffffff;
+  --quiet: #f5f6f8;
+  --ink: #17181c;
+  --muted: #5b5f69;
+  --line: #d9dce2;
+  --red: #c8202f;
+  --red-fill: #c8202f;
+  --work: #dbe5fb;
+  --work-ink: #173a7a;
+  --work-full: #2b5cc0;
+  --home: #d3eddd;
+  --home-ink: #124a34;
+  --home-full: #1c7550;
+  --health: #fae4bd;
+  --health-ink: #633d00;
+  --health-full: #955a00;
+  --travel: #e8def9;
+  --travel-ink: #462780;
+  --travel-full: #6d40bd;
+}
+:root.dark {
+  color-scheme: dark;
+  --bg: #111215;
+  --surface: #1a1c20;
+  --quiet: #15171a;
+  --ink: #ededf0;
+  --muted: #a0a4ae;
+  --line: #31343b;
+  --red: #ff7277;
+  --red-fill: #cf2f3c;
+  --work: #1f3157;
+  --work-ink: #c9dafc;
+  --work-full: #3567cc;
+  --home: #163d2d;
+  --home-ink: #bdeace;
+  --home-full: #22805a;
+  --health: #47320d;
+  --health-ink: #fbdca4;
+  --health-full: #96600d;
+  --travel: #37265a;
+  --travel-ink: #e0d1fb;
+  --travel-full: #7a4dcb;
+}
+[data-cal='work'] {
+  --tint: var(--work);
+  --tint-ink: var(--work-ink);
+  --full: var(--work-full);
+}
+[data-cal='home'] {
+  --tint: var(--home);
+  --tint-ink: var(--home-ink);
+  --full: var(--home-full);
+}
+[data-cal='health'] {
+  --tint: var(--health);
+  --tint-ink: var(--health-ink);
+  --full: var(--health-full);
+}
+[data-cal='travel'] {
+  --tint: var(--travel);
+  --tint-ink: var(--travel-ink);
+  --full: var(--travel-full);
+}
+
+@theme inline {
+  --font-sans: 'Sofia Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-tall: 'Sofia Sans Extra Condensed', 'Sofia Sans', ui-sans-serif, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-quiet: var(--quiet);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-red: var(--red);
+  --color-red-fill: var(--red-fill);
+  --color-tint: var(--tint);
+  --color-tint-ink: var(--tint-ink);
+  --color-full: var(--full);
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-base text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink;
+  }
+  input[type='time']::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-line bg-surface px-3 font-semibold whitespace-nowrap hover:bg-quiet disabled:opacity-40;
+  }
+  .btn-main {
+    @apply border-ink bg-ink text-surface hover:bg-ink/85;
+  }
+  .btn-icon {
+    @apply inline-flex size-9 shrink-0 items-center justify-center rounded-md hover:bg-ink/8 disabled:opacity-35;
+  }
+  .field {
+    @apply h-9 w-full min-w-0 rounded-md border border-line bg-surface px-2.5 aria-invalid:border-red;
+  }
+  .label {
+    @apply mb-1 block text-sm font-semibold text-muted;
+  }
+  .link {
+    @apply rounded-sm font-semibold underline decoration-line decoration-2 underline-offset-4 hover:decoration-current;
+  }
+  .seg {
+    @apply inline-flex rounded-md border border-line bg-surface p-0.5;
+  }
+  .seg button {
+    @apply h-7.5 rounded-sm px-2.5 font-semibold text-muted hover:text-ink aria-pressed:bg-ink aria-pressed:text-surface;
+  }
+  /* One event, in any view. */
+  .event {
+    @apply overflow-hidden rounded-sm bg-tint text-left text-tint-ink select-none;
+  }
+  .event[data-open='true'] {
+    @apply z-20 bg-full text-white;
+  }
+}
