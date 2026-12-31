@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --band: #ffd43b;
+  --band-ink: #1b1a17;
+  --band-line: #c79a00;
+  --ink: #1b1a17;
+  --muted: #5d5a52;
+  --line: #dedbd2;
+  --edge: #8c887d;
+  --hover: #f3f1ea;
+  --ada: #1a49c4;
+  --ada-soft: #dbe5ff;
+  --ben: #bd1550;
+  --ben-soft: #ffdde7;
+  --guest: #0c6b45;
+  --guest-soft: #d3f1e2;
+}
+.dark {
+  color-scheme: dark;
+  --page: #171613;
+  --band: #2c2a22;
+  --band-ink: #f4f1e6;
+  --band-line: #6d6540;
+  --ink: #f0eee6;
+  --muted: #aba79b;
+  --line: #3a3831;
+  --edge: #7f7b6f;
+  --hover: #25231e;
+  --ada: #9db8ff;
+  --ada-soft: #1f2f5e;
+  --ben: #ff9dba;
+  --ben-soft: #571e33;
+  --guest: #7fdcb0;
+  --guest-soft: #164431;
+}
+
+@theme inline {
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-text: 'Literata Variable', Georgia, serif;
+  --color-page: var(--page);
+  --color-band: var(--band);
+  --color-band-ink: var(--band-ink);
+  --color-band-line: var(--band-line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-hover: var(--hover);
+}
+
+@layer base {
+  html, body, #root { @apply h-full; }
+  body { @apply bg-page text-ink antialiased; }
+  button:not(:disabled), select, [role='switch'] { cursor: pointer; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-ink; }
+}
+
+/* Whoever wrote or did something is always shown in the same colour. */
+.who-Ada { --who: var(--ada); --who-soft: var(--ada-soft); }
+.who-Ben { --who: var(--ben); --who-soft: var(--ben-soft); }
+.who-guest { --who: var(--guest); --who-soft: var(--guest-soft); }
+
+@layer components {
+  .btn {
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-md border border-edge px-3 text-sm font-medium whitespace-nowrap hover:bg-hover disabled:opacity-40 disabled:hover:bg-transparent;
+  }
+  .btn-quiet { @apply border-transparent; }
+  .btn-icon { @apply w-9 px-0; }
+  .btn-strong { @apply border-band-ink bg-band-ink text-band hover:bg-band-ink hover:opacity-85; }
+  .dark .btn-strong { @apply text-page; }
+  .on-band { @apply text-band-ink; }
+  .on-band .btn:not(.btn-strong), .on-band.btn { @apply hover:bg-band-ink/10; }
+  .field { @apply h-9 rounded-md border border-current bg-transparent px-2 text-sm; }
+  .field option { @apply bg-page text-ink; }
+  .name { color: var(--who); @apply font-semibold; }
+  .tint { background: var(--who-soft); @apply rounded-xs; }
+
+  /* The text field lies exactly on top of a copy of its text. The copy carries colours and carets. */
+  .sheet { @apply grid min-h-full font-text text-[17px] leading-[1.65]; }
+  .sheet > * { @apply col-start-1 row-start-1 m-0 min-w-0 px-5 pt-5 pb-10 break-words whitespace-pre-wrap sm:px-8; overflow-wrap: anywhere; font: inherit; line-height: inherit; }
+  .sheet > .copy { @apply text-transparent select-none; }
+  .sheet > textarea { @apply resize-none overflow-hidden bg-transparent text-ink outline-none; }
+  .caret { @apply relative; }
+  .caret::before { content: ''; background: var(--who); @apply absolute -top-0.5 -left-px h-[1.35em] w-0.5; }
+  .caret > span { background: var(--who); @apply absolute -top-4 -left-px rounded-xs px-1 font-sans text-[11px] leading-4 font-semibold whitespace-nowrap text-page; }
+
+  .switch { @apply inline-flex h-9 items-center gap-2 text-sm font-medium; }
+  .switch i { @apply relative h-5 w-9 rounded-full border border-edge bg-transparent transition-colors; }
+  .switch i::after { content: ''; @apply absolute top-[3px] left-[3px] size-3 rounded-full bg-edge transition-transform; }
+  .switch[aria-checked='true'] i { background: var(--who); border-color: var(--who); }
+  .switch[aria-checked='true'] i::after { @apply translate-x-4 bg-page; }
+
+  .tab { @apply h-11 border-b-3 border-transparent px-1 text-sm font-medium text-muted hover:text-ink aria-selected:border-ink aria-selected:text-ink; }
+}
+
+.wire { transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.6, 1); }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

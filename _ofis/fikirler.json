@@ -364,6 +364,73 @@
    "ozet_en": "Week and month calendar with drag to create, recurrence rules and exceptions, overlap layout, time zones and ICS import/export."
   },
   {
+   "id": "ortak-metin",
+   "ad": "Offline-First Shared Editor",
+   "kategori": "geliştirici",
+   "ozet": "İki kişinin çevrimdışıyken de aynı metni değiştirebildiği editör: sunucusuz birleştirme (CRDT), kontrol edilecek yerlerin listesi, kişiye özel geri alma, değişiklikleri baştan oynatma.",
+   "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, BroadcastChannel, Web Locks",
+   "durum": "yapildi",
+   "yigin": "react",
+   "gosterir": "Dağıtık veri yapısı, senkron protokolü, rastgele testler.",
+   "ozet_en": "Text editor two people can use while offline: serverless merging with a CRDT, a list of places to check, per-person undo and replay.",
+   "tarih": "2026-12-31"
+  },
+  {
+   "id": "vardiya-plani",
+   "ad": "Shift Scheduler",
+   "kategori": "iş",
+   "ozet": "Ekip vardiya planı: kurallar (dinlenme, izin, yetkinlik), otomatik dağıtım, çözülemeyen kuralın nedenini gösterme, adalet dengesi.",
+   "teknoloji": "Angular 22 (signals, zoneless) + TypeScript + Tailwind CSS, Angular CDK, Web Worker",
+   "durum": "bekliyor",
+   "yigin": "angular",
+   "gosterir": "Kısıt çözme algoritması, sürükle bırak, nedenini açıklayan sonuç.",
+   "ozet_en": "Team shift planner with rules, automatic assignment, reasons for what cannot be solved and a fairness balance."
+  },
+  {
+   "id": "devre-simulatoru",
+   "ad": "Logic Circuit Simulator",
+   "kategori": "eğitim",
+   "ozet": "Mantık kapılarıyla devre kurma: canlı sinyal, doğruluk tablosu, zaman çizelgesi, devreyi tek parça olarak yeniden kullanma.",
+   "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, SVG, Zustand",
+   "durum": "bekliyor",
+   "yigin": "react",
+   "gosterir": "Olay tabanlı simülasyon, graf, SVG etkileşimi.",
+   "ozet_en": "Build circuits from logic gates with live signals, truth tables, timing diagrams and reusable parts."
+  },
+  {
+   "id": "ortak-harcama",
+   "ad": "Group Expense Splitter",
+   "kategori": "finans",
+   "ozet": "Ortak harcama hesabı: eşit, oranlı ya da kalem kalem bölme, kuruş kaybetmeyen yuvarlama, en az ödemeyle hesaplaşma, çoklu para birimi.",
+   "teknoloji": "Angular 22 (signals, zoneless) + TypeScript + Tailwind CSS, Typed Reactive Forms, IndexedDB",
+   "durum": "bekliyor",
+   "yigin": "angular",
+   "gosterir": "Para hesabında yuvarlama, borç sadeleştirme, tipli formlar.",
+   "ozet_en": "Shared expenses with equal, weighted or itemised splits, rounding that never loses a cent and settling up in few payments."
+  },
+  {
+   "id": "csv-temizleyici",
+   "ad": "CSV Cleaner",
+   "kategori": "veri",
+   "ozet": "Dağınık CSV dosyasını düzeltme: tür algılama, hatalı hücreler, yazımı farklı aynı değerleri birleştirme, adımları kaydedip yeni dosyaya uygulama.",
+   "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, Web Worker, TanStack Virtual, Zod",
+   "durum": "bekliyor",
+   "yigin": "react",
+   "gosterir": "Büyük veri işleme, sanal liste, bulanık eşleştirme.",
+   "ozet_en": "Repairs messy CSV files: type detection, bad cells, merging of near-duplicate values and saved steps for the next file."
+  },
+  {
+   "id": "koltuk-secimi",
+   "ad": "Seat Booking",
+   "kategori": "iş",
+   "ozet": "Salon planından bilet alma: yan yana koltuk önerisi, süreli rezervasyon, iki kişinin aynı koltuğu seçmesi, salon düzenleyici.",
+   "teknoloji": "Angular 22 (signals, zoneless) + TypeScript + Tailwind CSS, SVG, RxJS",
+   "durum": "bekliyor",
+   "yigin": "angular",
+   "gosterir": "Yarış durumu, süreli kilit, durum makinesi, SVG harita.",
+   "ozet_en": "Seat map booking with adjacent seat suggestions, timed holds, conflicts between two buyers and a hall editor."
+  },
+  {
    "id": "klavye-hiz",
    "ad": "Typing Speed Test",
    "kategori": "oyun",

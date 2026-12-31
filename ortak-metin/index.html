@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Meanwhile: two people write in the same text while offline, then the copies merge without a server and the app points out what to check. Built with React and TypeScript." />
+    <title>Meanwhile · Offline-First Shared Editor</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24'><rect width='28' height='24' rx='4' fill='%23ffd43b'/><path d='M4 7h9v3H4zM4 14h6v3H4z' fill='%231a49c4'/><path d='M15 7h9v3h-9zM18 14h6v3h-6z' fill='%23bd1550'/></svg>" />
+    <script>
+      try {
+        const saved = localStorage.getItem('meanwhile:theme');
+        if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
