@@ -1,0 +1,176 @@
+<section aria-label="Result">
+  <h2 class="text-xl leading-snug" [class.text-alarm]="store.open().length && store.slots().length">
+    {{ headline() }}
+  </h2>
+  <p class="text-muted">
+    {{ store.slots().length - store.open().length }} of
+    {{ plural(store.slots().length, 'shift') }} filled
+  </p>
+  @if (verdict()) {
+    <p class="mt-2">{{ verdict() }}</p>
+  }
+  @if (store.broken().size) {
+    <p class="mt-2 text-alarm">
+      {{ plural(store.broken().size, 'shift') }}
+      {{ store.broken().size === 1 ? 'breaks' : 'break' }} a rule, marked with a red outline.
+    </p>
+  }
+  @if (!store.stage() && !store.answer() && store.open().length && store.roster().people.length) {
+    <button type="button" class="btn mt-3" (click)="store.run('explain')">
+      Why are they open?
+    </button>
+  }
+</section>
+
+@if (store.answer(); as a) {
+  @if (a.mode === 'repair') {
+    <section>
+      <h3>
+        {{
+          a.changes.length
+            ? plural(a.changes.length, 'change') + ' to the old plan'
+            : 'Nothing had to change'
+        }}
+      </h3>
+      <ul class="mt-1 divide-y divide-line">
+        @for (c of a.changes; track c.slot.id) {
+          <li class="flex flex-wrap justify-between gap-x-3 py-1.5">
+            <button type="button" class="link font-normal" (click)="show(c.slot)">
+              {{ shortDay(c.slot.day) }} {{ c.slot.name }} {{ c.slot.skill }}
+            </button>
+            <span
+              ><span class="text-muted">{{ c.from }} →</span> {{ c.to }}</span
+            >
+          </li>
+        }
+      </ul>
+    </section>
+  }
+}
+
+@for (g of groups(); track g.key) {
+  <section class="rounded-lg border border-line p-4">
+    <h3>{{ g.title }}</h3>
+    @if (g.range) {
+      <p class="text-muted">{{ g.range }}</p>
+    }
+    <div class="mt-2 flex flex-wrap gap-1.5">
+      @for (s of g.slots; track s.id) {
+        <button
+          type="button"
+          class="rounded-md border border-line px-2 py-0.5 text-sm hover:border-muted"
+          (click)="show(s)"
+        >
+          {{ shortDay(s.day).slice(0, 3) }} {{ s.name }}
+        </button>
+      }
+    </div>
+    <table class="mt-3 w-full text-sm">
+      <thead class="text-left text-muted">
+        <tr>
+          <th scope="col" class="font-normal">Trained</th>
+          <th scope="col" class="px-2 text-right font-normal">At most</th>
+          <th scope="col" class="font-normal">Because</th>
+        </tr>
+      </thead>
+      <tbody class="align-baseline">
+        @for (p of g.people; track p.name) {
+          <tr class="border-t border-line">
+            <td class="py-1 font-semibold">{{ p.name }}</td>
+            <td class="px-2 py-1 text-right tabular-nums">{{ p.most }}</td>
+            <td class="py-1 text-muted">{{ p.why }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="3" class="py-1">Nobody has this skill.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (g.sum && g.people.length) {
+      <p class="mt-2 text-sm">{{ g.sum }}</p>
+    }
+  </section>
+}
+
+@if (groups().length) {
+  <section>
+    <h3>
+      {{
+        fixes().length
+          ? store.open().length === 1
+            ? 'Any of these would fill it'
+            : 'Any of these fills one more'
+          : 'No single change would help'
+      }}
+    </h3>
+    @if (fixes().length) {
+      <ul class="mt-1 divide-y divide-line">
+        @for (f of fixes(); track f.text) {
+          <li class="flex items-center justify-between gap-3 py-1.5">
+            <span>{{ f.text }}</span>
+            <button
+              type="button"
+              class="btn min-h-8 px-2.5"
+              [attr.aria-label]="'Apply: ' + f.text"
+              (click)="store.applyFix(f.fix)"
+            >
+              Apply
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="text-muted">
+        One person giving up a day off or working one more shift is not enough.
+      </p>
+    }
+  </section>
+}
+
+@if (balance().length) {
+  <section>
+    <h3>Nights and weekends</h3>
+    <p class="text-sm text-muted">
+      This week and the {{ store.balanceWeeks - 1 }} before. Part-time counts for less.
+    </p>
+    <table class="mt-2 w-full text-sm">
+      <thead class="text-left text-muted">
+        <tr>
+          <th scope="col" class="font-normal"><span class="sr-only">Person</span></th>
+          <th scope="col" class="w-2/5 font-normal">Nights</th>
+          <th scope="col" class="w-1/3 font-normal">Weekend days</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (b of balance(); track b.person.id) {
+          <tr>
+            <td class="max-w-24 truncate py-0.5 pr-2">{{ b.name }}</td>
+            <td class="py-0.5 pr-3">
+              <span class="flex items-center gap-1.5 tabular-nums">
+                <span class="w-4 text-right">{{ b.nights }}</span>
+                <span class="h-2 flex-1"
+                  ><span
+                    class="block h-2 rounded-r-sm bg-(--night)"
+                    [style.width.%]="b.nightWidth"
+                  ></span
+                ></span>
+              </span>
+            </td>
+            <td class="py-0.5">
+              <span class="flex items-center gap-1.5 tabular-nums">
+                <span class="w-4 text-right">{{ b.weekends }}</span>
+                <span class="h-2 flex-1"
+                  ><span
+                    class="block h-2 rounded-r-sm bg-muted"
+                    [style.width.%]="b.weekendWidth"
+                  ></span
+                ></span>
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+}

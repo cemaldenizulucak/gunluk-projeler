@@ -474,5 +474,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/ortak-metin/",
   "test": "35/35 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2027-01-01",
+  "id": "vardiya-plani",
+  "ad": "Shift Scheduler",
+  "kategori": "iş",
+  "yigin": "angular",
+  "ozet": "Haftalık vardiya planlayıcı \"Handover\" (Angular + TypeScript): kurallara uyan otomatik dağıtım, boş kalan vardiyanın en küçük nedeni ve ispatı, denenmiş öneriler, az değişiklikle onarma, adil gece ve hafta sonu dağılımı, sürükle bırak.",
+  "ozet_en": "Plans a week of shifts and explains what stays open: the smallest group of shifts that clash, a proof that no plan can fill them all and tested suggestions. Repairs a week with few changes and shares nights fairly.",
+  "teknoloji": "Angular 22, TypeScript, Tailwind CSS, Angular CDK, Web Worker, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/vardiya-plani",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/vardiya-plani/",
+  "test": "27/27 geçti",
+  "durum": "yayinda"
  }
 ]

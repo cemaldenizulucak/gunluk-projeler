@@ -1,0 +1,145 @@
+<header
+  class="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-line bg-surface px-4 py-2.5 sm:px-5 print:border-0"
+>
+  <div class="min-w-0">
+    <h1 class="text-lg leading-tight font-semibold">Handover</h1>
+    <p class="truncate text-sm text-muted">{{ store.roster().name }}</p>
+  </div>
+  <div class="flex items-center">
+    <button
+      type="button"
+      class="btn-icon print:hidden"
+      aria-label="Week before"
+      (click)="store.goTo(store.week() - 7)"
+    >
+      <app-icon name="left" />
+    </button>
+    <span class="min-w-40 text-center text-lg font-semibold tabular-nums" aria-live="polite">{{
+      label()
+    }}</span>
+    <button
+      type="button"
+      class="btn-icon print:hidden"
+      aria-label="Week after"
+      (click)="store.goTo(store.week() + 7)"
+    >
+      <app-icon name="right" />
+    </button>
+  </div>
+  <div class="ml-auto flex flex-wrap items-center gap-2 print:hidden">
+    <span class="flex">
+      <button
+        type="button"
+        class="btn-icon"
+        aria-label="Undo"
+        [disabled]="!store.canUndo()"
+        (click)="store.undo()"
+      >
+        <app-icon name="undo" />
+      </button>
+      <button
+        type="button"
+        class="btn-icon"
+        aria-label="Redo"
+        [disabled]="!store.canRedo()"
+        (click)="store.redo()"
+      >
+        <app-icon name="redo" />
+      </button>
+      <button type="button" class="btn-icon" aria-label="Light or dark" (click)="toggleTheme()">
+        <app-icon name="theme" />
+      </button>
+    </span>
+    <button type="button" class="btn" aria-label="Shifts and rules" (click)="setup.set(true)">
+      <span class="sm:hidden">Rules</span><span class="max-sm:hidden">Shifts and rules</span>
+    </button>
+    @if (planned()) {
+      <button
+        type="button"
+        class="btn"
+        title="Fills gaps and fixes broken rules, and changes as little as possible"
+        [disabled]="!!store.stage()"
+        (click)="store.run('repair')"
+      >
+        Repair
+      </button>
+    }
+    @if (store.stage()) {
+      <button type="button" class="btn btn-main min-w-28" (click)="store.stop()">Stop</button>
+    } @else {
+      <button
+        type="button"
+        class="btn btn-main min-w-28"
+        title="Plans the whole week again, except locked shifts"
+        [disabled]="!ready()"
+        (click)="store.run('fresh')"
+      >
+        Plan week
+      </button>
+    }
+  </div>
+</header>
+
+@if (store.saveFailed()) {
+  <p class="bg-alarm-soft px-5 py-2 text-alarm">
+    The browser cannot save. Your changes are lost when you close this page.
+  </p>
+}
+
+<main
+  class="grid items-start gap-5 p-3 sm:p-5 lg:grid-cols-[minmax(0,1fr)_20rem] print:block print:p-0"
+>
+  <div class="min-w-0">
+    <app-roster-grid />
+    <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 print:hidden">
+      <button type="button" class="link" (click)="store.addPerson()">Add a person</button>
+      <button type="button" class="link" (click)="download()">Download CSV</button>
+      <button type="button" class="link" (click)="print()">Print</button>
+      @if (planned()) {
+        <button type="button" class="link" (click)="store.clearWeek()">Clear week</button>
+      }
+      <p class="flex items-center gap-4 text-sm text-muted sm:ml-auto">
+        <span class="flex items-center gap-1.5"
+          ><span class="away size-4 border border-line"></span>Away</span
+        >
+        <span class="flex items-center gap-1.5"
+          ><span class="rather size-4 border border-line"></span>Rather not</span
+        >
+      </p>
+    </div>
+  </div>
+
+  <aside
+    class="print:hidden"
+    [class]="
+      store.selection()
+        ? 'max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-50 max-lg:max-h-[62dvh] max-lg:overflow-y-auto max-lg:rounded-t-xl max-lg:border-t max-lg:border-line max-lg:bg-surface max-lg:p-4 max-lg:shadow-2xl'
+        : 'max-lg:px-1'
+    "
+  >
+    @switch (store.selection()?.kind) {
+      @case ('slot') {
+        <app-slot-panel [id]="store.selection()!.id" />
+      }
+      @case ('person') {
+        <app-person-panel [id]="store.selection()!.id" />
+      }
+      @default {
+        <app-result-panel />
+      }
+    }
+  </aside>
+</main>
+
+<div
+  class="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex justify-center print:hidden"
+  role="status"
+>
+  @if (store.stage() ? store.stage() + '…' : store.notice(); as text) {
+    <p class="max-w-[92vw] rounded-md bg-ink px-4 py-2 text-surface shadow-lg">{{ text }}</p>
+  }
+</div>
+
+@if (setup()) {
+  <app-setup-dialog (closed)="setup.set(false)" />
+}

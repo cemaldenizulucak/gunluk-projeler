@@ -381,10 +381,11 @@
    "kategori": "iş",
    "ozet": "Ekip vardiya planı: kurallar (dinlenme, izin, yetkinlik), otomatik dağıtım, çözülemeyen kuralın nedenini gösterme, adalet dengesi.",
    "teknoloji": "Angular 22 (signals, zoneless) + TypeScript + Tailwind CSS, Angular CDK, Web Worker",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "angular",
    "gosterir": "Kısıt çözme algoritması, sürükle bırak, nedenini açıklayan sonuç.",
-   "ozet_en": "Team shift planner with rules, automatic assignment, reasons for what cannot be solved and a fairness balance."
+   "ozet_en": "Team shift planner with rules, automatic assignment, reasons for what cannot be solved and a fairness balance.",
+   "tarih": "2027-01-01"
   },
   {
    "id": "devre-simulatoru",

@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+@import '@fontsource/asap/latin-400.css';
+@import '@fontsource/asap/latin-600.css';
+@import '@fontsource/asap/latin-ext-400.css';
+@import '@fontsource/asap/latin-ext-600.css';
+@import '@fontsource/asap-condensed/latin-500.css';
+@import '@fontsource/asap-condensed/latin-600.css';
+@import '@fontsource/asap-condensed/latin-ext-500.css';
+@import '@fontsource/asap-condensed/latin-ext-600.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* A shift has the colour of its light: morning yellow, afternoon orange, night indigo. */
+:root {
+  color-scheme: light;
+  --bg: #f3f3f8;
+  --surface: #ffffff;
+  --dusk: #ebebf4;
+  --ink: #1f1b3d;
+  --muted: #5d5a78;
+  --line: #d8d7e5;
+  --strong: #392f86;
+  --strong-ink: #ffffff;
+  --alarm: #c1123f;
+  --alarm-soft: #fde7ec;
+  --good: #11704a;
+  --morning: #ffd24d;
+  --morning-ink: #3b2a00;
+  --afternoon: #ff9a62;
+  --afternoon-ink: #421600;
+  --night: #43389a;
+  --night-ink: #ffffff;
+}
+:root.dark {
+  color-scheme: dark;
+  --bg: #131223;
+  --surface: #1b1a2f;
+  --dusk: #151426;
+  --ink: #eeedf8;
+  --muted: #a9a6c6;
+  --line: #34324f;
+  --strong: #b9b0ff;
+  --strong-ink: #1a1538;
+  --alarm: #ff7d98;
+  --alarm-soft: #43182a;
+  --good: #6fd3a5;
+  --morning: #f0c245;
+  --afternoon: #f08c55;
+  --night: #6456cf;
+}
+[data-light='morning'] {
+  --bar: var(--morning);
+  --bar-ink: var(--morning-ink);
+}
+[data-light='afternoon'] {
+  --bar: var(--afternoon);
+  --bar-ink: var(--afternoon-ink);
+}
+[data-light='night'] {
+  --bar: var(--night);
+  --bar-ink: var(--night-ink);
+}
+
+@theme inline {
+  --font-sans: 'Asap', ui-sans-serif, system-ui, sans-serif;
+  --font-slim: 'Asap Condensed', 'Asap', ui-sans-serif, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-dusk: var(--dusk);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-strong: var(--strong);
+  --color-strong-ink: var(--strong-ink);
+  --color-alarm: var(--alarm);
+  --color-alarm-soft: var(--alarm-soft);
+  --color-good: var(--good);
+  --color-bar: var(--bar);
+  --color-bar-ink: var(--bar-ink);
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-[15px] leading-normal text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-strong;
+  }
+  input[type='time']::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  h2,
+  h3 {
+    @apply font-semibold text-balance;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-9 items-center justify-center gap-1.5 rounded-md border border-line bg-surface px-3 font-semibold whitespace-nowrap hover:border-muted disabled:opacity-40;
+  }
+  .btn-main {
+    @apply border-strong bg-strong text-strong-ink hover:border-ink hover:bg-ink hover:text-surface;
+  }
+  .btn-icon {
+    @apply inline-flex size-9 shrink-0 items-center justify-center rounded-md hover:bg-ink/8 disabled:opacity-35;
+  }
+  .field {
+    @apply h-9 w-full min-w-0 rounded-md border border-line bg-surface px-2.5 aria-invalid:border-alarm;
+  }
+  .label {
+    @apply mb-1 block text-sm font-semibold text-muted;
+  }
+  .link {
+    @apply rounded-sm font-semibold underline decoration-line decoration-2 underline-offset-4 hover:decoration-current;
+  }
+  /* One shift of one person. */
+  .bar {
+    @apply absolute flex flex-col justify-center overflow-hidden rounded-[5px] bg-bar px-[3px] text-left font-slim text-[13px] leading-[1.15] font-semibold text-bar-ink select-none;
+  }
+  .bar span {
+    @apply truncate;
+  }
+  .bar-open {
+    @apply border-2 border-dashed border-alarm bg-surface text-alarm;
+  }
+  .bar[aria-pressed='true'] {
+    @apply z-20 ring-3 ring-ink ring-offset-1 ring-offset-surface;
+  }
+  .bar[data-broken='true'] {
+    @apply ring-2 ring-alarm;
+  }
+  .cdk-drag-dragging {
+    @apply z-30 cursor-grabbing opacity-90 shadow-lg;
+  }
+  .away {
+    background: repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--muted) 34%, transparent) 0 2px,
+      transparent 2px 7px
+    );
+  }
+  .rather {
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--muted) 45%, transparent) 1.2px,
+        transparent 1.4px
+      )
+      0 0 / 8px 8px;
+  }
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

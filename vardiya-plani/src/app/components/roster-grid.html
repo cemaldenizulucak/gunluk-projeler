@@ -1,0 +1,177 @@
+<div class="overflow-x-auto rounded-lg border border-line bg-surface print:overflow-visible">
+  <div
+    class="relative min-w-[900px] [--name:132px] sm:min-w-[960px] sm:[--name:186px] print:min-w-0"
+  >
+    <!-- Nights and days behind all rows -->
+    <div class="pointer-events-none absolute inset-y-0 right-0 left-(--name)" aria-hidden="true">
+      @for (n of nights; track $index) {
+        <div
+          class="absolute inset-y-0 bg-dusk"
+          [style.left.%]="n.left"
+          [style.width.%]="n.width"
+        ></div>
+      }
+      @for (d of days(); track d.day) {
+        <div class="absolute inset-y-0 w-px bg-line" [style.left.%]="d.left"></div>
+      }
+    </div>
+
+    <div class="relative flex h-11 border-b border-line">
+      <div class="sticky left-0 z-40 w-(--name) shrink-0 bg-surface"></div>
+      <div class="relative flex-1">
+        @for (d of days(); track d.day) {
+          <div
+            class="absolute inset-y-0 flex items-center gap-1.5 pl-2"
+            [style.left.%]="d.left"
+            [style.width.%]="dayWidth"
+          >
+            <span class="text-lg font-semibold">{{ d.date }}</span>
+            <span class="text-muted">{{ d.name }}</span>
+            @if (d.today) {
+              <span class="rounded-sm bg-strong px-1 text-xs font-semibold text-strong-ink"
+                >Today</span
+              >
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <div
+      class="relative flex border-b-2 border-line"
+      data-row="open"
+      role="group"
+      aria-label="Open shifts"
+      [class.bg-alarm-soft]="over() === 'open'"
+    >
+      <div
+        class="sticky left-0 z-40 flex w-(--name) shrink-0 flex-col justify-center bg-surface px-3"
+      >
+        <span class="font-semibold" [class.text-alarm]="store.open().length">Open shifts</span>
+        <span class="text-sm text-muted">{{ store.open().length || 'None' }}</span>
+      </div>
+      <div class="relative flex-1" [style.height.px]="openRows().height">
+        @for (b of openRows().bars; track b.slot.id) {
+          <button
+            type="button"
+            class="bar bar-open h-[34px]"
+            cdkDrag
+            cdkDragLockAxis="y"
+            [cdkDragStartDelay]="{ touch: 180, mouse: 0 }"
+            [cdkDragDisabled]="!!store.stage()"
+            (cdkDragStarted)="startDrag(b.slot.id)"
+            (cdkDragMoved)="moveDrag($event)"
+            (cdkDragEnded)="endDrag($event, b.slot.id)"
+            [style.left.%]="b.left"
+            [style.width.%]="b.width"
+            [style.top.px]="b.top"
+            [attr.aria-label]="b.label"
+            [attr.aria-pressed]="isSelected('slot', b.slot.id)"
+            [title]="b.label"
+            (click)="select('slot', b.slot.id)"
+          >
+            <span>{{ b.slot.name }}</span><span class="font-medium">{{ b.slot.skill }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    @for (r of rows(); track r.person.id) {
+      <div
+        class="relative flex border-b border-line last:border-b-0"
+        [attr.data-row]="r.person.id"
+        role="group"
+        [attr.aria-label]="r.person.name"
+        [class.bg-strong/15]="over() === r.person.id && r.option?.state !== 'blocked'"
+        [class.bg-alarm-soft]="over() === r.person.id && r.option?.state === 'blocked'"
+      >
+        <button
+          type="button"
+          class="sticky left-0 z-40 flex w-(--name) shrink-0 flex-col items-start justify-center border-l-4 border-transparent bg-surface pr-2 pl-2 text-left hover:bg-dusk aria-pressed:border-strong aria-pressed:bg-dusk"
+          [attr.aria-pressed]="isSelected('person', r.person.id)"
+          (click)="select('person', r.person.id)"
+        >
+          <span class="w-full truncate leading-tight font-semibold">{{ r.person.name }}</span>
+          @if (r.option; as o) {
+            <span
+              class="w-full truncate font-slim text-sm font-semibold"
+              [class.text-alarm]="o.state === 'blocked' || (o.state === 'holds' && o.blocks.length)"
+              [class.text-good]="o.state === 'free' || o.state === 'swap'"
+              [class.text-muted]="o.state === 'moves' || (o.state === 'holds' && !o.blocks.length)"
+              [title]="o.text || store.why(o.blocks)[0]"
+              >{{ o.text || store.why(o.blocks)[0] }}</span
+            >
+          } @else {
+            <span class="w-full truncate font-slim text-sm font-medium text-muted">
+              <span [class.text-alarm]="r.over"
+                >{{ hours(r.minutes) }} of {{ r.person.target }} h</span
+              ><span class="max-sm:hidden">
+                · {{ r.person.skills.join(', ') || 'No skills yet' }}</span
+              >
+            </span>
+          }
+        </button>
+        <div
+          class="relative h-[46px] flex-1"
+          [class.opacity-35]="r.option?.state === 'blocked' && store.probe()"
+        >
+          @for (d of r.days; track d.left) {
+            <div
+              class="absolute inset-y-0"
+              [class]="d.wish === 'off' ? 'away' : 'rather'"
+              [title]="d.wish === 'off' ? 'Away' : 'Would rather not work'"
+              [style.left.%]="d.left"
+              [style.width.%]="dayWidth"
+            ></div>
+          }
+          @for (w of r.spill; track $index) {
+            <div
+              class="absolute top-1 left-0 h-[38px] rounded-r-[5px] bg-muted/35"
+              title="Night shift from the week before"
+              [style.width.%]="w"
+            ></div>
+          }
+          @for (b of r.bars; track b.slot.id) {
+            <button
+              type="button"
+              class="bar h-[38px]"
+              cdkDrag
+              cdkDragLockAxis="y"
+              [cdkDragStartDelay]="{ touch: 180, mouse: 0 }"
+              [cdkDragDisabled]="!!store.stage()"
+              (cdkDragStarted)="startDrag(b.slot.id)"
+              (cdkDragMoved)="moveDrag($event)"
+              (cdkDragEnded)="endDrag($event, b.slot.id)"
+              [attr.data-light]="b.light"
+              [attr.data-broken]="b.broken.length > 0"
+              [style.left.%]="b.left"
+              [style.width.%]="b.width"
+              [style.top.px]="b.top"
+              [attr.aria-label]="b.label"
+              [attr.aria-pressed]="isSelected('slot', b.slot.id)"
+              [title]="b.label"
+              (click)="select('slot', b.slot.id)"
+            >
+              <span>{{ b.slot.name }}</span><span class="font-medium">{{ b.slot.skill }}</span>
+              @if (b.locked) {
+                <app-icon
+                  class="absolute right-0.5 bottom-0.5 rounded-sm bg-bar"
+                  name="lock"
+                  [size]="12"
+                />
+              }
+            </button>
+          }
+        </div>
+      </div>
+    } @empty {
+      <div class="relative px-4 py-12 text-center">
+        <p class="font-semibold">Nobody in the team yet</p>
+        <p class="mt-1 text-muted">Add people, then let the planner fill the week.</p>
+        <button type="button" class="btn btn-main mt-4" (click)="store.addPerson()">
+          Add a person
+        </button>
+      </div>
+    }
+  </div>
+</div>
