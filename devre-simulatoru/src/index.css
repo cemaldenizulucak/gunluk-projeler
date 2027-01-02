@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Red is a signal that is on, blue is the chain of causes. Nothing else has a colour. */
+:root {
+  color-scheme: light;
+  --bg: #eef2f1;
+  --dot: #c5d0cd;
+  --panel: #ffffff;
+  --sunken: #eff3f2;
+  --line: #dae2e0;
+  --edge: #9fb0ab;
+  --ink: #14211e;
+  --muted: #536460;
+  --on: #d6281a;
+  --on-soft: #fbdfdb;
+  --off: #7d8f8a;
+  --cause: #1b5fd1;
+  --cause-soft: #e2ebfb;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #0e1514;
+  --dot: #2a3835;
+  --panel: #161f1d;
+  --sunken: #1f2b28;
+  --line: #273532;
+  --edge: #4c605a;
+  --ink: #e6efec;
+  --muted: #9fb2ac;
+  --on: #ff5c47;
+  --on-soft: #46211c;
+  --off: #748a84;
+  --cause: #7cabff;
+  --cause-soft: #1b2c4a;
+}
+
+@theme inline {
+  --font-sans: 'Barlow', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-on: var(--on);
+  --color-on-soft: var(--on-soft);
+  --color-off: var(--off);
+  --color-cause: var(--cause);
+  --color-cause-soft: var(--cause-soft);
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-[15px] text-ink antialiased;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-1 outline-cause;
+  }
+  h2 {
+    @apply font-semibold;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-edge bg-panel px-3 font-medium whitespace-nowrap hover:bg-sunken disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn-main {
+    @apply border-ink bg-ink text-panel hover:bg-ink hover:opacity-85;
+  }
+  .btn-quiet {
+    @apply border-transparent bg-transparent;
+  }
+  .btn-icon {
+    @apply w-9 px-0;
+  }
+  .field {
+    @apply h-9 w-full rounded-md border border-edge bg-panel px-2 text-base md:text-[15px];
+  }
+}
+
+.canvas {
+  cursor: grab;
+  outline-offset: -2px;
+}
+.canvas:active {
+  cursor: grabbing;
+}
+.canvas .node {
+  cursor: move;
+  outline: none;
+}
+.canvas .node[data-kind='input'] {
+  cursor: pointer;
+}
+.canvas .node:focus-visible .halo {
+  stroke: var(--cause);
+  stroke-width: 2;
+}
+.canvas .pin {
+  cursor: crosshair;
+}
+.canvas .pin:hover circle:last-child {
+  stroke: var(--cause);
+  stroke-width: 3;
+}
+.canvas .wire {
+  cursor: pointer;
+}
+.canvas .wire:hover .line {
+  stroke-width: 4.5;
+}
+.canvas[data-wiring],
+.canvas[data-wiring] * {
+  cursor: crosshair;
+}
+.canvas text {
+  user-select: none;
+}

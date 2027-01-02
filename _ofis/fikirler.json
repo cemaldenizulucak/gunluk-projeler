@@ -393,10 +393,11 @@
    "kategori": "eğitim",
    "ozet": "Mantık kapılarıyla devre kurma: canlı sinyal, doğruluk tablosu, zaman çizelgesi, devreyi tek parça olarak yeniden kullanma.",
    "teknoloji": "React 19 + TypeScript + Vite + Tailwind CSS, SVG, Zustand",
-   "durum": "bekliyor",
+   "durum": "yapildi",
    "yigin": "react",
    "gosterir": "Olay tabanlı simülasyon, graf, SVG etkileşimi.",
-   "ozet_en": "Build circuits from logic gates with live signals, truth tables, timing diagrams and reusable parts."
+   "ozet_en": "Build circuits from logic gates with live signals, truth tables, timing diagrams and reusable parts.",
+   "tarih": "2027-01-02"
   },
   {
    "id": "ortak-harcama",

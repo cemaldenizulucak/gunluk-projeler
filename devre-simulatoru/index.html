@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Latchwork: build circuits from logic gates, watch signals travel tick by tick and ask why any of them changed. Built with React, TypeScript and SVG." />
+    <title>Latchwork · Logic Circuit Simulator</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M1 8h6M1 16h6M17 12h6' stroke='%23d6281a' stroke-width='2.5'/><path d='M6 4h5a8 8 0 0 1 0 16H6Z' fill='%2314211e'/></svg>" />
+    <script>
+      try {
+        const saved = localStorage.getItem('latchwork:theme');
+        if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

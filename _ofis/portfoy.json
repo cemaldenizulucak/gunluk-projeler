@@ -488,5 +488,19 @@
   "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/vardiya-plani/",
   "test": "27/27 geçti",
   "durum": "yayinda"
+ },
+ {
+  "tarih": "2027-01-02",
+  "id": "devre-simulatoru",
+  "ad": "Logic Circuit Simulator",
+  "kategori": "eğitim",
+  "yigin": "react",
+  "ozet": "Mantık devresi simülatörü \"Latchwork\" (React + TypeScript): kapı gecikmeli olay tabanlı simülasyon, \"bu sinyal neden kapalı?\" sorusuna neden zinciri, glitch bulucu, geçmişe dönüp yavaş izleme, doğruluk tablosu, iç içe parçalar, linkle paylaşma.",
+  "ozet_en": "Builds circuits from logic gates with real delays. Click any signal to see the chain of causes behind it, find lamps that flicker, replay the past slowly and turn gates into parts that can be opened while they run.",
+  "teknoloji": "React 19, TypeScript, Vite, Tailwind CSS, SVG, Zustand, Zod, Vitest",
+  "repo_link": "https://github.com/cemaldenizulucak/gunluk-projeler/tree/main/devre-simulatoru",
+  "demo_link": "https://cemaldenizulucak.github.io/gunluk-projeler/devre-simulatoru/",
+  "test": "49/49 geçti",
+  "durum": "yayinda"
  }
 ]
